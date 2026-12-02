@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071225">
+<meta name="description" content="ALTAF AI - Your personal Hindi and English voice assistant">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>ALTAF AI — Personal Assistant</title>
+<style>
+:root{color-scheme:dark;--bg:#071225;--panel:#101e36;--line:#263b5d;--cyan:#52dcff;--muted:#9aacc8;--white:#f4f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#17365b 0,#071225 48%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);min-height:100vh}
+.wrap{max-width:820px;margin:auto;padding:18px 14px calc(22px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;padding:8px 2px 18px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#1c597c,#18254b);display:grid;place-items:center;border:1px solid #54dfff88;font-size:25px;box-shadow:0 0 25px #32cfff22}
+h1{font-size:20px;margin:0;letter-spacing:1.5px}header p{margin:3px 0 0;color:var(--muted);font-size:12px}.status{margin-left:auto;color:#81efc2;font-size:11px}
+.hero{border:1px solid var(--line);background:linear-gradient(145deg,#122744dd,#0c1830);border-radius:24px;padding:20px 16px;text-align:center}
+.orb{width:94px;height:94px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 35% 25%,#4ce5ff,#235a91 55%,#172447);box-shadow:0 0 0 8px #52dcff12,0 0 35px #52dcff44}
+.hero h2{font-size:22px;margin:0}.hero p{color:var(--muted);margin:6px 0 0;font-size:13px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.quick{border:1px solid var(--line);border-radius:14px;background:#101e36;color:#dceaff;padding:12px 5px;font-size:12px;min-height:66px}
+.quick span{display:block;font-size:20px;margin-bottom:4px}
+.chat{height:min(43vh,420px);min-height:230px;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#09162a99;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:11px 13px;border-radius:16px;line-height:1.45;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#142946;border:1px solid #284466}.user{align-self:flex-end;background:#07506a;border:1px solid #1683a3}
+.composer{display:flex;gap:8px;margin-top:10px}.composer input{min-width:0;flex:1;background:#101e36;border:1px solid var(--line);border-radius:16px;color:white;padding:14px;font-size:15px;outline:none}
+.btn{border:0;border-radius:15px;background:linear-gradient(135deg,#2bc7ec,#3989e8);color:#031323;font-weight:700;padding:0 15px;font-size:18px;min-width:50px}
+.btn.secondary{background:#172a48;color:#d9f5ff;border:1px solid #345477}
+.settings{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin:12px 2px}
+select{background:#142640;color:white;border:1px solid var(--line);padding:7px;border-radius:9px}
+.note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
+@media(max-width:430px){.actions{grid-template-columns:repeat(4,1fr)}.quick{font-size:10px}.quick span{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">✦</div><div><h1>ALTAF AI</h1><p>Your personal voice assistant</p></div><div class="status">● READY</div></header>
+<section class="hero"><div class="orb">✧</div><h2>Assalamualaikum, Altaf!</h2><p>Main aapka AI assistant hoon. Hindi ya English mein poochhiye.</p></section>
+<div class="actions">
+<button class="quick" data-action="youtube"><span>▶️</span>YouTube</button>
+<button class="quick" data-action="instagram"><span>📸</span>Instagram</button>
+<button class="quick" data-action="time"><span>🕒</span>Time</button>
+<button class="quick" data-action="location"><span>📍</span>Location</button>
+</div>
+<div id="chat" class="chat" aria-live="polite"><div class="msg bot">Namaste Altaf! Main ALTAF AI hoon. Aap mujhse kuch bhi pooch sakte hain. Mic dabakar boliye ya message likhiye. 😊</div></div>
+<div class="composer"><button id="mic" class="btn secondary" aria-label="Speak">🎙️</button><input id="prompt" placeholder="Yahan likhein ya mic se bolein..." autocomplete="off"><button id="send" class="btn" aria-label="Send">➤</button></div>
+<div class="settings"><label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label><label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label></div>
+<div class="note">Female voice aapke Android/Chrome mein available Hindi voice par depend karti hai. Mic aur voice ke liye browser permission/first tap zaroori ho sakta hai.</div>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('prompt'), send=document.getElementById('send'), mic=document.getElementById('mic');
+let history=[];
+function bubble(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function pickVoice(){const voices=speechSynthesis.getVoices();const hindi=voices.filter(v=>/^hi(-|_)?/i.test(v.lang));if(document.getElementById('voice').value==='female'){return hindi.find(v=>/female|woman|lekha|heera|kalpana|aditi/i.test(v.name))||hindi[0]||voices.find(v=>/female|woman/i.test(v.name))||voices[0]}return hindi[0]||voices[0]}
+function speak(text){if(!document.getElementById('speak').checked||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';const v=pickVoice();if(v)u.voice=v;u.rate=0.96;u.pitch=1.08;speechSynthesis.speak(u)}
+async function ask(text){if(!text.trim())return; bubble(text,'user');input.value='';const wait=bubble('Soch raha hoon…','bot');send.disabled=true;
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,messages:history})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Request fail hua');wait.textContent=data.reply;history.push({role:'user',text},{role:'model',text:data.reply});history=history.slice(-12);speak(data.reply)}
+catch(e){wait.textContent='Maaf kijiye: '+e.message+'\\nBackend setup aur internet connection check karein.'}
+finally{send.disabled=false;chat.scrollTop=chat.scrollHeight}}
+send.addEventListener('click',()=>ask(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){const rec=new SpeechRecognition();rec.lang='hi-IN';rec.interimResults=false;rec.maxAlternatives=1;mic.addEventListener('click',()=>{try{rec.start();mic.textContent='🔴'}catch(e){}});rec.onresult=e=>{input.value=e.results[0][0].transcript;ask(input.value)};rec.onend=()=>mic.textContent='🎙️';rec.onerror=()=>{mic.textContent='🎙️';bubble('Mic kaam nahi kar raha. Chrome mein microphone permission allow karein.','bot')}}
+else{mic.addEventListener('click',()=>bubble('Is browser mein voice recognition supported nahi hai. Android Chrome use karein.','bot'))}
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.dataset.action;
+ if(a==='youtube')window.open('https://www.youtube.com/','_blank');
+ if(a==='instagram')window.open('https://www.instagram.com/','_blank');
+ if(a==='time'){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.','bot');speak('Abhi '+t+' hai.')}
+ if(a==='location'){if(!navigator.geolocation){bubble('Location is browser mein available nahi hai.','bot');return}navigator.geolocation.getCurrentPosition(p=>{const url=`https://www.google.com/maps?q=${p.coords.latitude},${p.coords.longitude}`;bubble('Aapki location mil gayi. Map: '+url,'bot');window.open(url,'_blank')},()=>bubble('Location permission nahi mili. Browser settings mein location allow karein.','bot'))}
+}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script>
+</body></html>

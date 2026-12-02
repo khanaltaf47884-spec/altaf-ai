@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "ALTAF AI Personal Assistant",
+  "short_name": "ALTAF AI",
+  "description": "Hindi and English personal AI voice assistant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071225",
+  "theme_color": "#071225",
+  "orientation": "portrait",
+  "icons": [
+    {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
