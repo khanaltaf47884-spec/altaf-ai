@@ -47,7 +47,7 @@ select{background:#142640;color:white;border:1px solid var(--line);padding:7px;b
 <div class="settings"><label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label><label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label></div>
 <div class="note">Female voice aapke Android/Chrome mein available Hindi voice par depend karti hai. Mic aur voice ke liye browser permission/first tap zaroori ho sakta hai.</div>
 </div>
-<script>
+<script> const _f=window.fetch;window.fetch=(u,o)=>_f(u==='/api/chat'?'https://altaf-ai-backend.khanaltaf47884.workers.dev':u,o);
 const chat=document.getElementById('chat'), input=document.getElementById('prompt'), send=document.getElementById('send'), mic=document.getElementById('mic');
 let history=[];
 function bubble(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
