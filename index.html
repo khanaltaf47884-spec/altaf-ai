@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
@@ -81,7 +81,23 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
 function setStatus(s){statusEl.textContent='● '+s.toUpperCase()}
 function bubble(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 function pickVoice(){const voices=speechSynthesis.getVoices(),hindi=voices.filter(v=>/^hi(-|_)?/i.test(v.lang));if(document.getElementById('voice').value==='female')return hindi.find(v=>/female|woman|lekha|heera|kalpana|aditi/i.test(v.name))||hindi[0]||voices.find(v=>/female|woman/i.test(v.name))||voices[0];return hindi[0]||voices[0]}
-function speak(text){if(!document.getElementById('speak').checked||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';const v=pickVoice();if(v)u.voice=v;u.rate=.96;u.pitch=1.08;speechSynthesis.speak(u)}
+let assistantBusy=false;
+function speak(text,onDone){
+  if(!document.getElementById('speak').checked||!('speechSynthesis'in window)){
+    if(onDone) onDone();
+    return;
+  }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='hi-IN';
+  const v=pickVoice();
+  if(v)u.voice=v;
+  u.rate=.96;
+  u.pitch=1.08;
+  u.onend=()=>{if(onDone)onDone();};
+  u.onerror=()=>{if(onDone)onDone();};
+  speechSynthesis.speak(u);
+}
 let recognitionStarting=false;
 function startRecognition(){
   if(!SpeechRecognition){bubble('Is browser mein voice recognition supported nahi hai. Android Chrome mein try karein.');document.getElementById('autoListen').checked=false;return;}
@@ -92,13 +108,40 @@ function startRecognition(){
     recognition.onstart=()=>{recognitionStarting=false;isListening=true;mic.textContent='🔴';setStatus('Listening');};
     recognition.onresult=e=>{const heard=e.results[e.results.length-1][0].transcript;input.value=heard;ask(heard);};
     recognition.onerror=e=>{recognitionStarting=false;if(e.error!=='no-speech'&&e.error!=='aborted'){bubble('Mic error: '+e.error+'. Chrome site settings mein microphone permission allow karein.');document.getElementById('autoListen').checked=false;}};
-    recognition.onend=()=>{recognitionStarting=false;isListening=false;mic.textContent='🎙️';if(document.getElementById('autoListen').checked&&!manualStop){setTimeout(()=>{if(!isListening&&!recognitionStarting&&document.getElementById('autoListen').checked)startRecognition();},1200);}else setStatus('Ready');};
+    recognition.onend=()=>{recognitionStarting=false;isListening=false;mic.textContent='🎙️';if(document.getElementById('autoListen').checked&&!manualStop&&!assistantBusy){setTimeout(()=>{if(!isListening&&!recognitionStarting&&!assistantBusy&&document.getElementById('autoListen').checked)startRecognition();},900);}else if(!assistantBusy)setStatus('Ready');};
   }
   try{recognitionStarting=true;recognition.start();}
   catch(e){recognitionStarting=false;mic.textContent='🎙️';setStatus('Ready');bubble('Mic abhi busy hai. Voice mode off karke 2 second baad mic dobara dabayein.');}
 }
 mic.addEventListener('click',()=>{if(isListening){manualStop=true;document.getElementById('autoListen').checked=false;try{recognition.stop()}catch(e){}}else startRecognition()});
-async function ask(text){if(!text.trim())return;bubble(text,'user');input.value='';const wait=bubble('Soch raha hoon…');send.disabled=true;setStatus('Thinking');try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,messages:history})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Request fail hua');const answer=data.reply||'Mujhe jawab nahi mila.';wait.textContent=answer;history.push({role:'user',text},{role:'model',text:answer});history=history.slice(-12);speak(answer)}catch(e){wait.textContent='Maaf kijiye: '+e.message+'\nBackend setup aur internet connection check karein.'}finally{send.disabled=false;setStatus('Ready')}}
+async function ask(text){
+ if(!text.trim())return;
+ assistantBusy=true;
+ bubble(text,'user');input.value='';
+ const wait=bubble('Soch raha hoon…');
+ send.disabled=true;setStatus('Thinking');
+ let answer='';
+ try{
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,messages:history})});
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error||('Server error '+r.status));
+  answer=data.reply||data.response||data.message||'Mujhe jawab nahi mila.';
+  wait.textContent=answer;
+  history.push({role:'user',text},{role:'model',text:answer});
+  history=history.slice(-12);
+ }catch(e){
+  answer='Maaf kijiye: '+e.message+'. Internet ya AI backend check karein.';
+  wait.textContent=answer;
+ }finally{
+  send.disabled=false;setStatus('Ready');
+  speak(answer,()=>{
+   assistantBusy=false;
+   if(document.getElementById('autoListen').checked&&!manualStop){
+    setTimeout(()=>{if(!isListening&&!recognitionStarting&&!assistantBusy)startRecognition();},700);
+   }
+  });
+ }
+}
 send.addEventListener('click',()=>ask(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
 function getLocation(){if(!navigator.geolocation){bubble('Is browser mein Location available nahi hai.');return}document.getElementById('locText').textContent='Location permission ka intezar…';navigator.geolocation.getCurrentPosition(p=>{lastCoords={lat:p.coords.latitude,lon:p.coords.longitude};const url=`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`;document.getElementById('locText').innerHTML='Location mil gayi. <a target="_blank" rel="noopener" href="'+url+'">Google Maps par dekhein</a>';bubble('Aapki location mil gayi hai. Google Maps button se map khol sakte hain.');speak('Aapki location mil gayi hai.')},e=>{const msg=e.code===1?'Location permission deny hui. Browser settings mein allow karein.':'Location nahi mil saki. GPS aur internet check karein.';document.getElementById('locText').textContent=msg;bubble(msg)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 function mediaSearch(kind){
@@ -108,8 +151,9 @@ function mediaSearch(kind){
  const url='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
  document.getElementById('playerWrap').style.display='none';
  bubble((kind==='music'?'Gaane':'Video')+' ke YouTube results khol raha hoon: '+q);
+ const tab=window.open(url,'_blank');
+ if(!tab) window.location.href=url;
  speak((kind==='music'?'Gaane':'Video')+' ke results khol raha hoon.');
- window.open(url,'_blank','noopener');
 }
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;if(a==='youtube')window.open('https://www.youtube.com/','_blank');if(a==='instagram')window.open('https://www.instagram.com/','_blank');if(a==='time'){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.')}if(a==='location')getLocation()}));
 document.getElementById('getLocation').onclick=getLocation;
@@ -118,11 +162,11 @@ document.getElementById('mediaSearch').onclick=()=>mediaSearch('video');
 document.getElementById('musicSearch').onclick=()=>mediaSearch('music');
 document.getElementById('videoSearch').onclick=()=>mediaSearch('video');
 document.getElementById('autoListen').addEventListener('change',e=>{
- if(e.target.checked){bubble('Voice mode on. Ab mic button ek baar dabayein; jawab ke baad assistant dobara sunne ki koshish karega.');}
+ if(e.target.checked){manualStop=false;bubble('Voice mode on. Ab mic button ek baar dabayein; jawab ke baad assistant dobara sunne ki koshish karega.');}
  else{manualStop=true;if(recognition&&isListening){try{recognition.stop()}catch(err){}}bubble('Voice mode off.');}
 });
 
-function handleCommand(text){const q=text.toLowerCase();if(/^(time|samay|समय|टाइम)$/.test(q)){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.');return true}if(/location|लोकेशन|meri jagah|मेरी जगह/.test(q)){getLocation();return true}if(/youtube kholo|open youtube|यूट्यूब खोलो/.test(q)){window.open('https://www.youtube.com/','_blank');return true}if(/instagram kholo|open instagram|इंस्टाग्राम खोलो/.test(q)){window.open('https://www.instagram.com/','_blank');return true}if(/music|song|गाना|गाने|म्यूजिक/.test(q)){document.getElementById('mediaQuery').value=text;mediaSearch('music');return true}if(/video|वीडियो/.test(q)){document.getElementById('mediaQuery').value=text;mediaSearch('video');return true}return false}
+function handleCommand(text){const q=text.toLowerCase();if(/^(time|samay|समय|टाइम)$/.test(q)){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.');return true}if(/location|लोकेशन|meri jagah|मेरी जगह/.test(q)){getLocation();return true}if(/youtube kholo|open youtube|यूट्यूब खोलो/.test(q)){window.open('https://www.youtube.com/','_blank');return true}if(/instagram kholo|open instagram|इंस्टाग्राम खोलो/.test(q)){window.open('https://www.instagram.com/','_blank');return true}if(/music|song|गाना|गाने|म्यूजिक/.test(q)){document.getElementById('mediaQuery').value=text;const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text+' official audio song');window.location.href=u;return true}if(/video|वीडियो/.test(q)){const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text);window.location.href=u;return true}return false}
 const originalAsk=ask;ask=async function(text){if(!text.trim())return;if(handleCommand(text)){bubble(text,'user');input.value='';return}return originalAsk(text)};
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
