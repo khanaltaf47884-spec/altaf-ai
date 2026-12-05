@@ -36,20 +36,66 @@ select{background:#142640;color:white;border:1px solid var(--line);padding:7px;b
 #locText{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
 .note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
 @media(max-width:430px){.actions{grid-template-columns:repeat(4,1fr)}.quick{font-size:10px}.quick span{font-size:18px}.settings{font-size:11px}}
+
+.privacy-card{margin:12px 0;padding:12px 14px;border:1px solid #29415f;border-radius:16px;background:#102039;color:#c8d8ee;font-size:13px;line-height:1.5}
+.privacy-card strong{color:#65e1ff}
+.privacy-card .privacy-title{font-size:15px;font-weight:800;margin-bottom:4px;color:#f4f8ff}
+
+
+/* Gemini / ChatGPT-inspired conversation layout */
+body{background:#080d18;color:#edf3ff}
+.wrap{max-width:900px;min-height:100vh;padding:0 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;margin:0 -14px;padding:13px 16px;background:#080d18ed;backdrop-filter:blur(16px);border-bottom:1px solid #1e2a40}
+.logo{width:40px;height:40px;border-radius:14px}
+h1{font-size:19px;letter-spacing:.5px}
+header p{font-size:11px}
+.status{font-size:10px}
+.hero{border:0;background:transparent;padding:28px 8px 18px;text-align:left;border-radius:0}
+.orb{display:none}
+.hero h2{font-size:25px;letter-spacing:-.5px}
+.hero p{font-size:14px;line-height:1.55}
+.privacy-card{order:8;margin:14px 0 4px;padding:9px 12px;font-size:11px;background:#0d1728;border-color:#1d2b42}
+.privacy-card .privacy-title{font-size:12px}
+.actions{order:2;display:flex;overflow-x:auto;gap:8px;margin:2px 0 12px;padding:2px 0 8px;scrollbar-width:none}
+.actions::-webkit-scrollbar{display:none}
+.quick{white-space:nowrap;min-height:42px;padding:8px 12px;border-radius:999px;font-size:12px;display:flex;align-items:center;gap:7px;background:#111c2e}
+.quick span{display:inline;font-size:15px;margin:0}
+#chat{order:3;flex:1;height:auto;min-height:42vh;max-height:none;overflow-y:auto;border:0;border-radius:0;background:transparent;padding:8px 2px 18px;gap:18px}
+.msg{max-width:92%;padding:13px 15px;border-radius:19px;font-size:15px;line-height:1.6}
+.bot{align-self:flex-start;background:#111c2e;border:1px solid #26354d;border-bottom-left-radius:7px}
+.user{align-self:flex-end;background:#173d59;border:1px solid #245777;border-bottom-right-radius:7px}
+.composer{order:4;position:sticky;bottom:0;z-index:4;margin:8px -2px 0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#080d1800,#080d18 18%)}
+.composer input{background:#121d2e;border:1px solid #2b3b55;border-radius:26px;padding:15px 16px;font-size:15px}
+.btn{border-radius:50%;min-width:50px;width:50px;height:50px;padding:0;display:grid;place-items:center}
+.btn.secondary{background:#17243a;border-color:#344967}
+.settings{order:5;margin:10px 2px 14px;padding:10px 12px;border:1px solid #1f2d43;border-radius:15px;background:#0d1728}
+.panel{order:6;background:#0d1728;border-color:#23334d;border-radius:18px}
+.note{order:9}
+@media(min-width:700px){#chat{min-height:48vh}.hero{padding-top:36px}.hero h2{font-size:29px}}
+@media(max-width:430px){.wrap{padding-left:12px;padding-right:12px}.hero{padding-top:23px}.hero h2{font-size:23px}.msg{max-width:95%;font-size:14px}.actions{margin-top:0}.quick{font-size:11px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">✦</div><div><h1>ALTAF AI</h1><p>Your personal voice assistant</p></div><div class="status" id="status">● READY</div></header>
-<section class="hero"><div class="orb">✧</div><h2>Assalamualaikum, Altaf!</h2><p>Main aapka AI assistant hoon. Hindi ya English mein poochhiye.</p></section>
+<header><div class="logo">✦</div><div><h1>ALTAF AI</h1><p>AI Chat • Voice Assistant</p></div><div class="status" id="status">● READY</div></header>
+<section class="hero"><div class="orb">✧</div><h2>Assalamualaikum! 👋</h2><p>Main Altaf AI hoon. Aaj main aapki kya madad kar sakta hoon?</p></section>
+
+<div class="privacy-card" role="note" aria-label="Privacy mode">
+  <div class="privacy-title">🔒 Privacy Mode: ON</div>
+  Altaf AI sirf aapki chat aur aapke khud start kiye hue mic input par kaam karta hai.
+  Yeh doosri apps ki screen nahi dekhta aur camera, gallery, files ya screen-sharing access nahi maangta.
+  Location sirf tab milegi jab aap Location button/command use karke permission denge.
+</div>
+
 <div class="actions">
 <button class="quick" data-action="youtube"><span>▶️</span>YouTube</button>
 <button class="quick" data-action="instagram"><span>📸</span>Instagram</button>
 <button class="quick" data-action="time"><span>🕒</span>Time</button>
 <button class="quick" data-action="location"><span>📍</span>Location</button>
 </div>
-<div id="chat" class="chat" aria-live="polite"><div class="msg bot">Namaste Altaf! Main ALTAF AI hoon. Mic dabakar baat shuru karein. Main aapko jawab awaaz mein suna sakta hoon. 😊</div></div>
-<div class="composer"><button id="mic" class="btn secondary" aria-label="Start voice">🎙️</button><input id="prompt" placeholder="Yahan likhein ya mic se bolein..." autocomplete="off"><button id="send" class="btn" aria-label="Send">➤</button></div>
+<div id="chat" class="chat" aria-live="polite"><div class="msg bot">Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.</div></div>
+<div class="composer"><button id="mic" class="btn secondary" aria-label="Start voice">🎙️</button><input id="prompt" placeholder="Message Altaf AI..." autocomplete="off"><button id="send" class="btn" aria-label="Send">➤</button></div>
 <div class="settings">
 <label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label>
 <label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label>
@@ -70,6 +116,8 @@ select{background:#142640;color:white;border:1px solid var(--line);padding:7px;b
 <div class="note">Mic aur Location ke liye Android/Chrome permission zaroori hai. Automatic listening sirf aap Voice mode on karke mic start karne ke baad chalegi. Background mein hamesha sunna browser support nahi karta.</div>
 </div>
 <script>
+/* PRIVACY NOTE: This page does not request camera, screen-capture, gallery, or file access. */
+
 /* Existing Altaf AI backend connection retained */
 const _nativeFetch=window.fetch.bind(window);
 window.fetch=(url,options)=>_nativeFetch(url==='/api/chat'?'https://altaf-ai-backend.khanaltaf47884.workers.dev':url,options);
