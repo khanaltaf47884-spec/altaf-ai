@@ -1,4 +1,4 @@
- <!doctype html>
+<!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
@@ -53,7 +53,7 @@ select{background:#142640;color:white;border:1px solid var(--line);padding:7px;b
 <div class="settings">
 <label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label>
 <label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label>
-<label><input id="autoListen" type="checkbox"> Voice mode (mic ko dobara sunna)</label>
+<label><input id="autoListen" type="checkbox" checked> Automatic voice conversation (mic ek baar start karein)</label>
 </div>
 <section class="panel">
 <h3>🎵 Music aur Music Video</h3>
@@ -113,7 +113,18 @@ function startRecognition(){
   try{recognitionStarting=true;recognition.start();}
   catch(e){recognitionStarting=false;mic.textContent='🎙️';setStatus('Ready');bubble('Mic abhi busy hai. Voice mode off karke 2 second baad mic dobara dabayein.');}
 }
-mic.addEventListener('click',()=>{if(isListening){manualStop=true;document.getElementById('autoListen').checked=false;try{recognition.stop()}catch(e){}}else startRecognition()});
+mic.addEventListener('click',()=>{
+  if(isListening){
+    manualStop=true;
+    document.getElementById('autoListen').checked=false;
+    try{recognition.stop()}catch(e){}
+    setStatus('Stopped');
+  }else{
+    manualStop=false;
+    document.getElementById('autoListen').checked=true;
+    startRecognition();
+  }
+});
 async function ask(text){
  if(!text.trim())return;
  assistantBusy=true;
@@ -162,7 +173,7 @@ document.getElementById('mediaSearch').onclick=()=>mediaSearch('video');
 document.getElementById('musicSearch').onclick=()=>mediaSearch('music');
 document.getElementById('videoSearch').onclick=()=>mediaSearch('video');
 document.getElementById('autoListen').addEventListener('change',e=>{
- if(e.target.checked){manualStop=false;bubble('Voice mode on. Ab mic button ek baar dabayein; jawab ke baad assistant dobara sunne ki koshish karega.');}
+ if(e.target.checked){manualStop=false;bubble('Automatic voice mode on. Mic button ek baar dabayein. Ab aap bol sakte hain; AI ke jawab ke baad mic khud dobara sunega.');if(!isListening&&!assistantBusy)startRecognition();}
  else{manualStop=true;if(recognition&&isListening){try{recognition.stop()}catch(err){}}bubble('Voice mode off.');}
 });
 
