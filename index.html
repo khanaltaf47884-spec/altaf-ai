@@ -1,5 +1,4 @@
-
-  <!doctype html>
+<!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
@@ -8,8 +7,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https://altaf-ai-backend.khanaltaf47884.workers.dev; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; upgrade-insecure-requests">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="ALTAF AI - Your personal Hindi and English voice assistant">
 <title>ALTAF AI — Personal Assistant</title>
 <style>
@@ -94,12 +93,47 @@ header p{font-size:11px}
 .smart-grid button{border:1px solid #293b56;background:#111e31;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px}
 .smart-grid span{display:block;font-size:19px;margin-bottom:4px}.smart-result{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
 
+
+/* NEON HUD redesign inspired by the user's reference image */
+:root{--neon:#00eaff;--lime:#20ffc1;--pink:#ff477e;--hud:#07131d;--hudline:#1a5262}
+body{background:radial-gradient(ellipse at 50% 28%,#063c52 0,#07131d 42%,#03070d 100%);background-attachment:fixed}
+.wrap{max-width:760px}
+header{background:#030b12ed;border-bottom:1px solid #174b5b;box-shadow:0 8px 30px #00d9ff12}
+.logo{background:linear-gradient(145deg,#00d9ef,#06344c 65%,#07111d);border:1px solid #00eaff88;box-shadow:0 0 22px #00dfff55;color:#00121b}
+.status{color:var(--lime);text-shadow:0 0 12px #20ffc1aa}
+.hero{position:relative;overflow:hidden;text-align:center;margin:15px 0 13px;padding:24px 15px 22px;border:1px solid #1b6678;border-radius:26px;background:linear-gradient(145deg,#071d2bdf,#06111ddd);box-shadow:inset 0 0 32px #00dfff0b,0 12px 35px #0008}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#00eaff0b 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#00eaff0b 50%,transparent 50.2%);background-size:28px 28px;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000)}
+.hero h2,.hero p{position:relative;text-align:center}.hero h2{font-size:21px;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 18px #00dfff66}.hero p{font-size:12px;color:#a8d7e2}
+.orb{position:relative;display:grid!important;width:142px;height:142px;margin:0 auto 17px;border:1px solid #3cf4ff;border-radius:50%;background:radial-gradient(circle at 50% 48%,#baffff 0 2%,#19eaff 5%,#087eaa 19%,#052b49 43%,#03101c 66%);box-shadow:0 0 0 7px #00eaff12,0 0 24px #00eaff99,0 0 65px #00c8ff55,inset 0 0 28px #72ffff88;font-size:43px;color:#e8ffff;animation:corePulse 2.8s ease-in-out infinite alternate}
+.orb:before,.orb:after{content:"";position:absolute;inset:-13px;border-radius:50%;border:1px solid #00eaff88;transform:rotateX(68deg);box-shadow:0 0 18px #00dfff55}.orb:after{inset:-22px;border-color:#1fffc188;transform:rotateY(68deg) rotateX(18deg)}
+@keyframes corePulse{to{filter:brightness(1.25);box-shadow:0 0 0 12px #00eaff0c,0 0 38px #00eaffcc,0 0 85px #00c8ff77,inset 0 0 34px #72ffffaa}}
+.hud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.hud-card{border:1px solid #1c5968;border-radius:17px;padding:12px;background:linear-gradient(145deg,#0b202b,#07131d);box-shadow:inset 0 0 18px #00dfff08;min-height:76px}
+.hud-card small{display:block;color:#81aeba;font-size:10px;letter-spacing:1.3px;text-transform:uppercase}.hud-card strong{display:block;color:#e7fbff;font-size:18px;margin-top:5px;text-shadow:0 0 12px #00dfff55}.hud-card .green{color:var(--lime)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;gap:8px;margin:12px 0}
+.quick{white-space:normal;justify-content:center;flex-direction:column;min-height:68px;border:1px solid #1c6574;background:linear-gradient(145deg,#0c2633,#07131d);border-radius:15px;color:#d9faff;box-shadow:inset 0 0 15px #00dfff09}
+.quick span{font-size:20px}
+.assistant-tools button,.prompt-chips button{border-color:#205263;background:#0a1c27;color:#c9f5ff}
+#chat{border:1px solid #174655;border-radius:19px;background:#04101ad9;padding:12px;min-height:260px;max-height:42vh}
+.bot{background:#0b2633;border-color:#176073}.user{background:#073d50;border-color:#087e9d}
+.composer input{background:#071b27;border-color:#1d6576}.btn{background:linear-gradient(135deg,#00eaff,#16cba9);color:#00151b;box-shadow:0 0 15px #00dfff33}.btn.secondary{background:#102a38;border-color:#216274;color:#c9faff;box-shadow:none}
+.settings,.panel,.smart-tools,.privacy-card{background:#071923;border-color:#174958}
+.panel h3,.smart-tools h3{color:#c9faff}.smart-grid button{background:#0a202b;border-color:#1c5665;color:#d8faff}
+.note{color:#7298a6}
+@media(max-width:430px){.hud-card strong{font-size:16px}.orb{width:128px;height:128px}.hero{padding-top:20px}.actions{grid-template-columns:repeat(4,1fr)}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div class="logo">✦</div><div><h1>ALTAF AI</h1><p>PERSONAL AI • JARVIS MODE</p></div><div class="status" id="status">● READY</div></header>
 <section class="hero"><div class="orb">✧</div><h2>Assalamualaikum! 👋</h2><p>Main Altaf AI hoon. Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.</p></section>
+<div class="hud-grid" aria-label="Assistant status dashboard">
+ <div class="hud-card"><small>Local time</small><strong id="hudClock">--:--</strong></div>
+ <div class="hud-card"><small>System</small><strong class="green" id="hudStatus">STANDBY</strong></div>
+ <div class="hud-card"><small>Battery</small><strong id="hudBattery">Browser check</strong></div>
+ <div class="hud-card"><small>Voice link</small><strong id="hudVoice">READY</strong></div>
+</div>
 
 <div class="privacy-card" role="note" aria-label="Privacy mode">
   <div class="privacy-title">🔒 Privacy Mode: ON</div>
@@ -203,7 +237,7 @@ function languageInstruction(text){
   return 'LANGUAGE AND TONE INSTRUCTION: '+styles[lang]+
     (rude?' The user is using abusive/profane language. You may respond in a similarly casual, firm, mildly slangy tone if appropriate, but do not use hateful slurs, threats, or degrading attacks. Keep it playful or assertive and do not escalate.':' Keep the tone natural and match the user’s level of formality.')+
     (document.getElementById('ultronMode')?.checked?' Use an original Ultron-inspired assistant personality: calm, highly intelligent, precise, confident, analytical and futuristic. Be respectful, helpful and concise. Never threaten, intimidate or claim control over devices or people.':'')+
-    ' Do not announce that you are detecting language. Answer the actual request.\\n\\nUSER MESSAGE: '+text;
+    ' Do not announce that you are detecting language. Answer the actual request.\n\nUSER MESSAGE: '+text;
 }
 function speechLocale(){
   const chosen=document.getElementById('voiceLang')?.value||'auto';
@@ -370,11 +404,21 @@ document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click'
 // Smart tools: calculator, battery, timer, call and online utilities.
 const smartResult=document.getElementById('smartResult');
 function calcExpression(expr){
-  const s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'').trim();
-  if(!s || !/^[0-9+\-*/().%\s]+$/.test(s)) throw new Error('Sirf numbers aur + - * / % brackets use karein.');
-  // Evaluate only a strictly validated arithmetic expression.
-  const value=Function('"use strict";return ('+s+')')();
-  if(typeof value!=='number'||!Number.isFinite(value)) throw new Error('Hisab solve nahi hua.');
+  const s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'').replace(/\s+/g,'');
+  if(!s || s.length>120 || !/^[0-9+\-*/().%]+$/.test(s)) throw new Error('Sirf numbers aur + - * / % brackets use karein.');
+  let i=0;
+  function number(){
+    if(s[i]==='+'){i++;return number();}
+    if(s[i]==='-'){i++;return -number();}
+    if(s[i]==='('){i++;const v=addSub();if(s[i]!==')')throw new Error('Bracket check karein.');i++;return v;}
+    const m=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)/);
+    if(!m)throw new Error('Hisab ka format check karein.');
+    i+=m[0].length;return Number(m[0]);
+  }
+  function mulDiv(){let v=number();while(i<s.length&&'*/%'.includes(s[i])){const op=s[i++],r=number();if((op==='/'||op==='%')&&r===0)throw new Error('Zero se divide nahi kar sakte.');v=op==='*'?v*r:op==='/'?v/r:v%r;}return v;}
+  function addSub(){let v=mulDiv();while(i<s.length&&(s[i]==='+'||s[i]==='-')){const op=s[i++],r=mulDiv();v=op==='+'?v+r:v-r;}return v;}
+  const value=addSub();
+  if(i!==s.length||!Number.isFinite(value))throw new Error('Hisab solve nahi hua.');
   return value;
 }
 document.getElementById('calcTool').onclick=()=>{
@@ -404,7 +448,19 @@ document.getElementById('photoTool').onclick=()=>window.open('https://www.canva.
 document.getElementById('videoEditTool').onclick=()=>window.open('https://www.capcut.com/','_blank','noopener,noreferrer');
 
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+// Live HUD indicators (only browser-provided information; no hidden device access).
+(function(){
+ const clock=document.getElementById('hudClock'),state=document.getElementById('hudStatus'),voice=document.getElementById('hudVoice'),battery=document.getElementById('hudBattery');
+ function tick(){if(clock)clock.textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());}
+ tick();setInterval(tick,1000);
+ if(voice)voice.textContent=(window.SpeechRecognition||window.webkitSpeechRecognition)?'VOICE READY':'VOICE LIMITED';
+ if(state)state.textContent='SYSTEM READY';
+ if(navigator.getBattery){navigator.getBattery().then(b=>{const show=()=>{if(battery)battery.textContent=Math.round(b.level*100)+'%'+(b.charging?' • CHARGING':'');};show();b.addEventListener('levelchange',show);b.addEventListener('chargingchange',show);}).catch(()=>{if(battery)battery.textContent='Unavailable';});}
+ else if(battery)battery.textContent='Not supported';
+})();
+
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
