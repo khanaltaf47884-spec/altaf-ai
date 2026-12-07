@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
@@ -74,12 +75,28 @@ header p{font-size:11px}
 @media(min-width:700px){#chat{min-height:48vh}.hero{padding-top:36px}.hero h2{font-size:29px}}
 @media(max-width:430px){.wrap{padding-left:12px;padding-right:12px}.hero{padding-top:23px}.hero h2{font-size:23px}.msg{max-width:95%;font-size:14px}.actions{margin-top:0}.quick{font-size:11px}}
 
+
+/* ALTAF AI professional assistant controls */
+.assistant-tools{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 10px;order:2}
+.assistant-tools button,.prompt-chips button{border:1px solid #293b56;background:#101b2c;color:#cbd9ee;border-radius:12px;padding:8px 11px;font-size:11px}
+.prompt-chips{display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:0 0 10px;order:2;scrollbar-width:none}
+.prompt-chips button{border-radius:999px;background:#0d192a}
+.assistant-tools button:active,.prompt-chips button:active{background:#1b3653}
+#chat{order:3}
+
+
+/* Added smart tools */
+.smart-tools{order:7;border:1px solid #23334d;background:#0d1728;border-radius:18px;padding:14px;margin-top:13px}
+.smart-tools h3{font-size:15px;margin:0 0 10px}.smart-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.smart-grid button{border:1px solid #293b56;background:#111e31;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px}
+.smart-grid span{display:block;font-size:19px;margin-bottom:4px}.smart-result{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">✦</div><div><h1>ALTAF AI</h1><p>AI Chat • Voice Assistant</p></div><div class="status" id="status">● READY</div></header>
-<section class="hero"><div class="orb">✧</div><h2>Assalamualaikum! 👋</h2><p>Main Altaf AI hoon. Aaj main aapki kya madad kar sakta hoon?</p></section>
+<header><div class="logo">✦</div><div><h1>ALTAF AI</h1><p>PERSONAL AI • JARVIS MODE</p></div><div class="status" id="status">● READY</div></header>
+<section class="hero"><div class="orb">✧</div><h2>Assalamualaikum! 👋</h2><p>Main Altaf AI hoon. Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.</p></section>
 
 <div class="privacy-card" role="note" aria-label="Privacy mode">
   <div class="privacy-title">🔒 Privacy Mode: ON</div>
@@ -94,11 +111,25 @@ header p{font-size:11px}
 <button class="quick" data-action="time"><span>🕒</span>Time</button>
 <button class="quick" data-action="location"><span>📍</span>Location</button>
 </div>
+
+<div class="assistant-tools" id="assistantTools">
+  <button type="button" id="newChat">＋ New chat</button>
+  <button type="button" id="copyLast">▣ Copy reply</button>
+  <button type="button" id="readLast">🔊 Read aloud</button>
+  <button type="button" id="clearChat">⌫ Clear</button>
+</div>
+<div class="prompt-chips" aria-label="Try asking">
+  <button type="button" data-prompt="Mujhe aaj ke liye ek productive plan banao">✨ Plan banao</button>
+  <button type="button" data-prompt="Is topic ko simple Hindi mein samjhao">📚 Samjhao</button>
+  <button type="button" data-prompt="Mere liye ek professional email likho">✍️ Email likho</button>
+  <button type="button" data-prompt="Mujhe ek creative idea do">💡 Ideas</button>
+</div>
 <div id="chat" class="chat" aria-live="polite"><div class="msg bot">Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.</div></div>
 <div class="composer"><button id="mic" class="btn secondary" aria-label="Start voice">🎙️</button><input id="prompt" placeholder="Message Altaf AI..." autocomplete="off"><button id="send" class="btn" aria-label="Send">➤</button></div>
 <div class="settings">
 <label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label>
 <label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label>
+<label>Voice language <select id="voiceLang"><option value="auto">Auto match</option><option value="hi-IN">Hindi</option><option value="en-IN">English</option><option value="ur-PK">Urdu</option></select></label>
 <label><input id="autoListen" type="checkbox" checked> Automatic voice conversation (mic ek baar start karein)</label>
 </div>
 <section class="panel">
@@ -113,7 +144,18 @@ header p{font-size:11px}
 <div class="media-buttons"><button class="btn secondary" id="getLocation">Get my location</button><button class="btn secondary" id="openMap">Open Google Maps</button></div>
 <div id="locText">Location sirf aapki permission ke baad milegi.</div>
 </section>
-<div class="note">Mic aur Location ke liye Android/Chrome permission zaroori hai. Automatic listening sirf aap Voice mode on karke mic start karne ke baad chalegi. Background mein hamesha sunna browser support nahi karta.</div>
+<section class="smart-tools" id="smartTools"><h3>⚡ Smart tools</h3><div class="smart-grid">
+<button type="button" id="calcTool"><span>🧮</span>Calculator</button>
+<button type="button" id="batteryTool"><span>🔋</span>Battery</button>
+<button type="button" id="alarmTool"><span>⏰</span>Alarm / Timer</button>
+<button type="button" id="callTool"><span>📞</span>Call</button>
+<button type="button" id="weatherTool"><span>🌦️</span>Weather</button>
+<button type="button" id="newsTool"><span>📰</span>News</button>
+<button type="button" id="photoTool"><span>🎨</span>Photo edit</button>
+<button type="button" id="videoEditTool"><span>🎬</span>Video edit</button>
+</div><div id="smartResult" class="smart-result">Calculator aur battery supported browser mein yahin chalenge. Baaki tools online services kholenge.</div>
+<p class="note">Note: Browser alarm tabhi chal sakta hai jab page active/open ho. Phone ke native alarm, contacts aur background voice ke liye dedicated Android APK integration chahiye.</p></section>
+<div class="note">Mic aur Location ke liye Android/Chrome permission zaroori hai. Voice input ke liye Hindi/English/Urdu select kar sakte hain; Auto mode mein Hindi default rahega. Automatic voice conversation ke liye mic ek baar start karein. Browser/Android kabhi-kabhi listening rok sakta hai; background mein 24/7 sunna guaranteed nahi hai.</div>
 </div>
 <script>
 /* PRIVACY NOTE: This page does not request camera, screen-capture, gallery, or file access. */
@@ -128,7 +170,46 @@ let history=[],recognition=null,isListening=false,manualStop=false,lastCoords=nu
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 function setStatus(s){statusEl.textContent='● '+s.toUpperCase()}
 function bubble(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-function pickVoice(){const voices=speechSynthesis.getVoices(),hindi=voices.filter(v=>/^hi(-|_)?/i.test(v.lang));if(document.getElementById('voice').value==='female')return hindi.find(v=>/female|woman|lekha|heera|kalpana|aditi/i.test(v.name))||hindi[0]||voices.find(v=>/female|woman/i.test(v.name))||voices[0];return hindi[0]||voices[0]}
+
+let lastUserLanguage='hi';
+function detectLanguage(text){
+  const s=String(text||'');
+  if(/[\u0600-\u06FF]/.test(s)) return 'ur';
+  if(/[\u0900-\u097F]/.test(s)) return 'hi';
+  const low=s.toLowerCase();
+  if(/\b(hello|hey|please|thank you|what|why|how|where|when|can you|tell me|good morning|good night)\b/.test(low) &&
+     !/\b(kya|kaise|hai|ho|bhai|yaar|mujhe|mera|tum|aap|kar|batao|haan|nahi)\b/.test(low)) return 'en';
+  if(/\b(yo|bro|bhai|apun|tera|mereko|kaiko|kya re|jhakaas|ekdum|bawa|scene|boss|baap)\b/.test(low)) return 'tapori';
+  if(/\b(hello|hey|please|thank|what|why|how|where|when|can you|good morning|good night)\b/.test(low) &&
+     !/\b(kya|kaise|hai|ho|bhai|yaar|mujhe|mera|tum|aap|kar|batao|haan|nahi)\b/.test(low)) return 'en';
+  if(/\b(salam|assalamualaikum|shukriya|aap kaise|mujhe bataiye)\b/.test(low)) return 'ur';
+  if(/\b(bhai|yaar|kya|kaise|hai|ho|mujhe|mera|tum|aap|kar|batao|haan|nahi|accha|theek)\b/.test(low)) return 'hi';
+  return 'auto';
+}
+function languageInstruction(text){
+  const lang=detectLanguage(text);
+  lastUserLanguage=lang;
+  const styles={
+    hi:'Reply naturally in the same Hindi/Hinglish style and script the user used.',
+    en:'Reply in natural English.',
+    ur:'Reply in Urdu. If the user wrote Urdu in Roman script, use Roman Urdu; if Urdu script, use Urdu script.',
+    tapori:'Reply in friendly Mumbai-style Tapori/Hinglish slang, casual and respectful, without overdoing it.',
+    auto:'Identify the language of the user message and reply in that same language. Support the language the user uses, not only Hindi or English.'
+  };
+  const rude=/\b(gaali|gali|madarchod|bhenchod|behenchod|chutiya|mc|bc|fuck|shit|idiot|stupid|asshole)\b/i.test(text);
+  return 'LANGUAGE AND TONE INSTRUCTION: '+styles[lang]+
+    (rude?' The user is using abusive/profane language. You may respond in a similarly casual, firm, mildly slangy tone if appropriate, but do not use hateful slurs, threats, or degrading attacks. Keep it playful or assertive and do not escalate.':' Keep the tone natural and match the user’s level of formality.')+
+    ' Do not announce that you are detecting language. Answer the actual request.\\n\\nUSER MESSAGE: '+text;
+}
+function speechLocale(){
+  const chosen=document.getElementById('voiceLang')?.value||'auto';
+  if(chosen!=='auto') return chosen;
+  if(lastUserLanguage==='en') return 'en-IN';
+  if(lastUserLanguage==='ur') return 'ur-PK';
+  return 'hi-IN';
+}
+
+function pickVoice(){const voices=speechSynthesis.getVoices(),loc=speechLocale().toLowerCase(),matching=voices.filter(v=>v.lang.toLowerCase().startsWith(loc.split('-')[0]));if(document.getElementById('voice').value==='female')return matching.find(v=>/female|woman|lekha|heera|kalpana|aditi/i.test(v.name))||matching[0]||voices.find(v=>/female|woman/i.test(v.name))||voices[0];return matching[0]||voices[0]}
 let assistantBusy=false;
 function speak(text,onDone){
   if(!document.getElementById('speak').checked||!('speechSynthesis'in window)){
@@ -137,7 +218,7 @@ function speak(text,onDone){
   }
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
-  u.lang='hi-IN';
+  u.lang=speechLocale();
   const v=pickVoice();
   if(v)u.voice=v;
   u.rate=.96;
@@ -152,7 +233,7 @@ function startRecognition(){
   if(isListening||recognitionStarting)return;
   if(!recognition){
     recognition=new SpeechRecognition();
-    recognition.lang='hi-IN'; recognition.interimResults=false; recognition.maxAlternatives=1;
+    recognition.lang=(document.getElementById('voiceLang')?.value||'auto')==='auto'?'hi-IN':document.getElementById('voiceLang').value; recognition.interimResults=false; recognition.maxAlternatives=1;
     recognition.onstart=()=>{recognitionStarting=false;isListening=true;mic.textContent='🔴';setStatus('Listening');};
     recognition.onresult=e=>{const heard=e.results[e.results.length-1][0].transcript;input.value=heard;ask(heard);};
     recognition.onerror=e=>{recognitionStarting=false;if(e.error!=='no-speech'&&e.error!=='aborted'){bubble('Mic error: '+e.error+'. Chrome site settings mein microphone permission allow karein.');document.getElementById('autoListen').checked=false;}};
@@ -181,7 +262,7 @@ async function ask(text){
  send.disabled=true;setStatus('Thinking');
  let answer='';
  try{
-  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,messages:history})});
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:languageInstruction(text),messages:history,language:detectLanguage(text)})});
   const data=await r.json();
   if(!r.ok)throw new Error(data.error||('Server error '+r.status));
   answer=data.reply||data.response||data.message||'Mujhe jawab nahi mila.';
@@ -227,6 +308,73 @@ document.getElementById('autoListen').addEventListener('change',e=>{
 
 function handleCommand(text){const q=text.toLowerCase();if(/^(time|samay|समय|टाइम)$/.test(q)){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.');return true}if(/location|लोकेशन|meri jagah|मेरी जगह/.test(q)){getLocation();return true}if(/youtube kholo|open youtube|यूट्यूब खोलो/.test(q)){window.open('https://www.youtube.com/','_blank');return true}if(/instagram kholo|open instagram|इंस्टाग्राम खोलो/.test(q)){window.open('https://www.instagram.com/','_blank');return true}if(/music|song|गाना|गाने|म्यूजिक/.test(q)){document.getElementById('mediaQuery').value=text;const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text+' official audio song');window.location.href=u;return true}if(/video|वीडियो/.test(q)){const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text);window.location.href=u;return true}return false}
 const originalAsk=ask;ask=async function(text){if(!text.trim())return;if(handleCommand(text)){bubble(text,'user');input.value='';return}return originalAsk(text)};
+
+// Professional chat helpers: local chat history stays on this device.
+let lastAssistantReply='';
+const originalBubble=bubble;
+bubble=function(text,who='bot'){
+  const node=originalBubble(text,who);
+  if(who==='bot' && text && text!=='Soch raha hoon…') lastAssistantReply=text;
+  return node;
+};
+function clearVisibleChat(){
+  chat.innerHTML='';
+  history=[];
+  lastAssistantReply='';
+  bubble('Nayi chat shuru! 😊 Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.');
+}
+document.getElementById('newChat')?.addEventListener('click',clearVisibleChat);
+document.getElementById('clearChat')?.addEventListener('click',()=>{
+  if(confirm('Is chat ko clear karna hai?')) clearVisibleChat();
+});
+document.getElementById('copyLast')?.addEventListener('click',async()=>{
+  if(!lastAssistantReply){bubble('Abhi copy karne ke liye AI ka jawab nahi hai.');return;}
+  try{await navigator.clipboard.writeText(lastAssistantReply);bubble('AI ka aakhri jawab copy ho gaya.');}
+  catch(e){bubble('Copy permission nahi mili. Jawab ko long-press karke copy karein.');}
+});
+document.getElementById('readLast')?.addEventListener('click',()=>{
+  if(lastAssistantReply) speak(lastAssistantReply);
+  else bubble('Abhi sunane ke liye AI ka jawab nahi hai.');
+});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.prompt)));
+
+
+// Smart tools: calculator, battery, timer, call and online utilities.
+const smartResult=document.getElementById('smartResult');
+function calcExpression(expr){
+  const s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'').trim();
+  if(!s || !/^[0-9+\-*/().%\s]+$/.test(s)) throw new Error('Sirf numbers aur + - * / % brackets use karein.');
+  // Evaluate only a strictly validated arithmetic expression.
+  const value=Function('"use strict";return ('+s+')')();
+  if(typeof value!=='number'||!Number.isFinite(value)) throw new Error('Hisab solve nahi hua.');
+  return value;
+}
+document.getElementById('calcTool').onclick=()=>{
+  const q=prompt('Hisab likhein, jaise 125*4+20'); if(!q)return;
+  try{const ans=calcExpression(q);smartResult.textContent=q+' = '+ans;bubble(q+' = '+ans);speak('Jawab '+ans+' hai.');}
+  catch(e){smartResult.textContent=e.message;}
+};
+document.getElementById('batteryTool').onclick=async()=>{
+  if(!navigator.getBattery){smartResult.textContent='Is browser mein battery status support nahi hai.';return;}
+  try{const b=await navigator.getBattery();const p=Math.round(b.level*100);const msg='Battery '+p+' percent hai. '+(b.charging?'Phone charging ho raha hai.':'Phone charging par nahi hai.');smartResult.textContent=msg;bubble(msg);speak(msg);}
+  catch(e){smartResult.textContent='Battery status nahi mil saka.';}
+};
+document.getElementById('alarmTool').onclick=()=>{
+  const raw=prompt('Kitne minute baad reminder/alarm? (1 se 1440)');if(raw===null)return;
+  const mins=Number(raw);if(!Number.isFinite(mins)||mins<1||mins>1440){smartResult.textContent='1 se 1440 minute ke beech number daalein.';return;}
+  smartResult.textContent='Timer set: '+mins+' minute. Altaf AI page khula rakhein.';
+  setTimeout(()=>{alert('⏰ ALTAF AI reminder!');speak('Altaf, aapka reminder time ho gaya hai.');},mins*60000);
+};
+document.getElementById('callTool').onclick=()=>{
+  const n=prompt('Jis number par call karna hai woh enter karein:');if(!n)return;
+  if(!/^\+?[0-9][0-9 -]{5,17}$/.test(n)){smartResult.textContent='Valid phone number enter karein.';return;}
+  if(confirm('Is number par phone dialer kholna hai? '+n)){location.href='tel:'+n.replace(/[ -]/g,'');}
+};
+document.getElementById('weatherTool').onclick=()=>window.open('https://www.google.com/search?q=weather+today','_blank','noopener');
+document.getElementById('newsTool').onclick=()=>window.open('https://news.google.com/','_blank','noopener');
+document.getElementById('photoTool').onclick=()=>window.open('https://www.canva.com/photo-editor/','_blank','noopener');
+document.getElementById('videoEditTool').onclick=()=>window.open('https://www.capcut.com/','_blank','noopener');
+
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
