@@ -1,4 +1,5 @@
-<!doctype html>
+
+  <!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
@@ -131,6 +132,7 @@ header p{font-size:11px}
 <div class="settings">
 <label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label>
 <label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label>
+<label><input id="ultronMode" type="checkbox" checked> Ultron-inspired futuristic style</label>
 <label>Voice language <select id="voiceLang"><option value="auto">Auto match</option><option value="hi-IN">Hindi</option><option value="en-IN">English</option><option value="ur-PK">Urdu</option></select></label>
 <label><input id="autoListen" type="checkbox" checked> Automatic voice conversation (mic ek baar start karein)</label>
 </div>
@@ -200,6 +202,7 @@ function languageInstruction(text){
   const rude=/\b(gaali|gali|madarchod|bhenchod|behenchod|chutiya|mc|bc|fuck|shit|idiot|stupid|asshole)\b/i.test(text);
   return 'LANGUAGE AND TONE INSTRUCTION: '+styles[lang]+
     (rude?' The user is using abusive/profane language. You may respond in a similarly casual, firm, mildly slangy tone if appropriate, but do not use hateful slurs, threats, or degrading attacks. Keep it playful or assertive and do not escalate.':' Keep the tone natural and match the user’s level of formality.')+
+    (document.getElementById('ultronMode')?.checked?' Use an original Ultron-inspired assistant personality: calm, highly intelligent, precise, confident, analytical and futuristic. Be respectful, helpful and concise. Never threaten, intimidate or claim control over devices or people.':'')+
     ' Do not announce that you are detecting language. Answer the actual request.\\n\\nUSER MESSAGE: '+text;
 }
 function speechLocale(){
@@ -222,8 +225,9 @@ function speak(text,onDone){
   u.lang=speechLocale();
   const v=pickVoice();
   if(v)u.voice=v;
-  u.rate=.90;
-  u.pitch=1.04;
+  const futuristic=document.getElementById('ultronMode')?.checked;
+  u.rate=futuristic?.94:.90;
+  u.pitch=futuristic?.86:1.04;
   u.volume=1.0;
   u.onend=()=>{if(onDone)onDone();};
   u.onerror=()=>{if(onDone)onDone();};
