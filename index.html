@@ -1,10 +1,12 @@
-
 <!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071225">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https://altaf-ai-backend.khanaltaf47884.workers.dev; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="description" content="ALTAF AI - Your personal Hindi and English voice assistant">
@@ -125,7 +127,7 @@ header p{font-size:11px}
   <button type="button" data-prompt="Mujhe ek creative idea do">💡 Ideas</button>
 </div>
 <div id="chat" class="chat" aria-live="polite"><div class="msg bot">Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.</div></div>
-<div class="composer"><button id="mic" class="btn secondary" aria-label="Start voice">🎙️</button><input id="prompt" placeholder="Message Altaf AI..." autocomplete="off"><button id="send" class="btn" aria-label="Send">➤</button></div>
+<div class="composer"><button id="mic" class="btn secondary" aria-label="Start voice">🎙️</button><input id="prompt" placeholder="Message Altaf AI..." autocomplete="off" maxlength="4000"><button id="send" class="btn" aria-label="Send">➤</button></div>
 <div class="settings">
 <label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label>
 <label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label>
@@ -161,8 +163,7 @@ header p{font-size:11px}
 /* PRIVACY NOTE: This page does not request camera, screen-capture, gallery, or file access. */
 
 /* Existing Altaf AI backend connection retained */
-const _nativeFetch=window.fetch.bind(window);
-window.fetch=(url,options)=>_nativeFetch(url==='/api/chat'?'https://altaf-ai-backend.khanaltaf47884.workers.dev':url,options);
+const AI_API_URL='https://altaf-ai-backend.khanaltaf47884.workers.dev';
 
 const chat=document.getElementById('chat'),input=document.getElementById('prompt'),send=document.getElementById('send'),mic=document.getElementById('mic');
 const statusEl=document.getElementById('status');
@@ -221,8 +222,9 @@ function speak(text,onDone){
   u.lang=speechLocale();
   const v=pickVoice();
   if(v)u.voice=v;
-  u.rate=.96;
-  u.pitch=1.08;
+  u.rate=.90;
+  u.pitch=1.04;
+  u.volume=1.0;
   u.onend=()=>{if(onDone)onDone();};
   u.onerror=()=>{if(onDone)onDone();};
   speechSynthesis.speak(u);
@@ -262,8 +264,23 @@ async function ask(text){
  send.disabled=true;setStatus('Thinking');
  let answer='';
  try{
-  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:languageInstruction(text),messages:history,language:detectLanguage(text)})});
-  const data=await r.json();
+  if(text.length>4000) throw new Error('Message bahut lamba hai. 4000 characters ke andar bhejein.');
+  const controller=new AbortController();
+  const timeoutId=setTimeout(()=>controller.abort(),25000);
+  let responseText='';
+  let r;
+  try {
+   r=await fetch(AI_API_URL+'/api/chat',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({message:languageInstruction(text),messages:history,language:detectLanguage(text)}),
+    mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal
+   });
+   responseText=await r.text();
+  } finally { clearTimeout(timeoutId); }
+  if(responseText.length>200000) throw new Error('AI response bahut badi hai; request rok di gayi.');
+  let data;
+  try { data=JSON.parse(responseText); } catch(_e) { throw new Error('AI server ne valid JSON response nahi diya.'); }
   if(!r.ok)throw new Error(data.error||('Server error '+r.status));
   answer=data.reply||data.response||data.message||'Mujhe jawab nahi mila.';
   wait.textContent=answer;
@@ -283,7 +300,14 @@ async function ask(text){
  }
 }
 send.addEventListener('click',()=>ask(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
-function getLocation(){if(!navigator.geolocation){bubble('Is browser mein Location available nahi hai.');return}document.getElementById('locText').textContent='Location permission ka intezar…';navigator.geolocation.getCurrentPosition(p=>{lastCoords={lat:p.coords.latitude,lon:p.coords.longitude};const url=`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`;document.getElementById('locText').innerHTML='Location mil gayi. <a target="_blank" rel="noopener" href="'+url+'">Google Maps par dekhein</a>';bubble('Aapki location mil gayi hai. Google Maps button se map khol sakte hain.');speak('Aapki location mil gayi hai.')},e=>{const msg=e.code===1?'Location permission deny hui. Browser settings mein allow karein.':'Location nahi mil saki. GPS aur internet check karein.';document.getElementById('locText').textContent=msg;bubble(msg)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+function getLocation(){if(!navigator.geolocation){bubble('Is browser mein Location available nahi hai.');return}document.getElementById('locText').textContent='Location permission ka intezar…';navigator.geolocation.getCurrentPosition(p=>{lastCoords={lat:p.coords.latitude,lon:p.coords.longitude};const url=`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`;const locBox=document.getElementById('locText');
+locBox.textContent='Location mil gayi. ';
+const mapLink=document.createElement('a');
+mapLink.textContent='Google Maps par dekhein';
+mapLink.href=url;
+mapLink.target='_blank';
+mapLink.rel='noopener noreferrer';
+locBox.appendChild(mapLink);bubble('Aapki location mil gayi hai. Google Maps button se map khol sakte hain.');speak('Aapki location mil gayi hai.')},e=>{const msg=e.code===1?'Location permission deny hui. Browser settings mein allow karein.':'Location nahi mil saki. GPS aur internet check karein.';document.getElementById('locText').textContent=msg;bubble(msg)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 function mediaSearch(kind){
  const q=document.getElementById('mediaQuery').value.trim();
  if(!q){bubble('Pehle song ya video ka naam likhein.');document.getElementById('mediaQuery').focus();return;}
@@ -291,13 +315,13 @@ function mediaSearch(kind){
  const url='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
  document.getElementById('playerWrap').style.display='none';
  bubble((kind==='music'?'Gaane':'Video')+' ke YouTube results khol raha hoon: '+q);
- const tab=window.open(url,'_blank');
+ const tab=window.open(url,'_blank','noopener,noreferrer');
  if(!tab) window.location.href=url;
  speak((kind==='music'?'Gaane':'Video')+' ke results khol raha hoon.');
 }
-document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;if(a==='youtube')window.open('https://www.youtube.com/','_blank');if(a==='instagram')window.open('https://www.instagram.com/','_blank');if(a==='time'){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.')}if(a==='location')getLocation()}));
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;if(a==='youtube')window.open('https://www.youtube.com/','_blank','noopener,noreferrer');if(a==='instagram')window.open('https://www.instagram.com/','_blank','noopener,noreferrer');if(a==='time'){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.')}if(a==='location')getLocation()}));
 document.getElementById('getLocation').onclick=getLocation;
-document.getElementById('openMap').onclick=()=>window.open(lastCoords?`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`:'https://www.google.com/maps','_blank');
+document.getElementById('openMap').onclick=()=>window.open(lastCoords?`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`:'https://www.google.com/maps','_blank','noopener,noreferrer');
 document.getElementById('mediaSearch').onclick=()=>mediaSearch('video');
 document.getElementById('musicSearch').onclick=()=>mediaSearch('music');
 document.getElementById('videoSearch').onclick=()=>mediaSearch('video');
@@ -306,7 +330,7 @@ document.getElementById('autoListen').addEventListener('change',e=>{
  else{manualStop=true;if(recognition&&isListening){try{recognition.stop()}catch(err){}}bubble('Voice mode off.');}
 });
 
-function handleCommand(text){const q=text.toLowerCase();if(/^(time|samay|समय|टाइम)$/.test(q)){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.');return true}if(/location|लोकेशन|meri jagah|मेरी जगह/.test(q)){getLocation();return true}if(/youtube kholo|open youtube|यूट्यूब खोलो/.test(q)){window.open('https://www.youtube.com/','_blank');return true}if(/instagram kholo|open instagram|इंस्टाग्राम खोलो/.test(q)){window.open('https://www.instagram.com/','_blank');return true}if(/music|song|गाना|गाने|म्यूजिक/.test(q)){document.getElementById('mediaQuery').value=text;const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text+' official audio song');window.location.href=u;return true}if(/video|वीडियो/.test(q)){const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text);window.location.href=u;return true}return false}
+function handleCommand(text){const q=text.toLowerCase();if(/^(time|samay|समय|टाइम)$/.test(q)){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.');return true}if(/location|लोकेशन|meri jagah|मेरी जगह/.test(q)){getLocation();return true}if(/youtube kholo|open youtube|यूट्यूब खोलो/.test(q)){window.open('https://www.youtube.com/','_blank','noopener,noreferrer');return true}if(/instagram kholo|open instagram|इंस्टाग्राम खोलो/.test(q)){window.open('https://www.instagram.com/','_blank','noopener,noreferrer');return true}if(/music|song|गाना|गाने|म्यूजिक/.test(q)){document.getElementById('mediaQuery').value=text;const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text+' official audio song');window.location.href=u;return true}if(/video|वीडियो/.test(q)){const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text);window.location.href=u;return true}return false}
 const originalAsk=ask;ask=async function(text){if(!text.trim())return;if(handleCommand(text)){bubble(text,'user');input.value='';return}return originalAsk(text)};
 
 // Professional chat helpers: local chat history stays on this device.
@@ -370,10 +394,10 @@ document.getElementById('callTool').onclick=()=>{
   if(!/^\+?[0-9][0-9 -]{5,17}$/.test(n)){smartResult.textContent='Valid phone number enter karein.';return;}
   if(confirm('Is number par phone dialer kholna hai? '+n)){location.href='tel:'+n.replace(/[ -]/g,'');}
 };
-document.getElementById('weatherTool').onclick=()=>window.open('https://www.google.com/search?q=weather+today','_blank','noopener');
-document.getElementById('newsTool').onclick=()=>window.open('https://news.google.com/','_blank','noopener');
-document.getElementById('photoTool').onclick=()=>window.open('https://www.canva.com/photo-editor/','_blank','noopener');
-document.getElementById('videoEditTool').onclick=()=>window.open('https://www.capcut.com/','_blank','noopener');
+document.getElementById('weatherTool').onclick=()=>window.open('https://www.google.com/search?q=weather+today','_blank','noopener,noreferrer');
+document.getElementById('newsTool').onclick=()=>window.open('https://news.google.com/','_blank','noopener,noreferrer');
+document.getElementById('photoTool').onclick=()=>window.open('https://www.canva.com/photo-editor/','_blank','noopener,noreferrer');
+document.getElementById('videoEditTool').onclick=()=>window.open('https://www.capcut.com/','_blank','noopener,noreferrer');
 
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
