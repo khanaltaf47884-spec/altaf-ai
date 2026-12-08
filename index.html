@@ -9,21 +9,21 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="ALTAF AI - Emotional & Self-Adapting Personal Voice Assistant">
+<meta name="description" content="ALTAF AI - Your personal Hindi and English voice assistant">
 <title>ALTAF AI — Personal Assistant</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#0d1728;--line:#23334d;--cyan:#52dcff;--muted:#9aacc8;--white:#edf3ff;--ok:#81efc2;--warn:#ffd166;--rose:#ff7aa2}
+:root{color-scheme:dark;--bg:#080d18;--panel:#0d1728;--line:#23334d;--cyan:#52dcff;--muted:#9aacc8;--white:#edf3ff;--ok:#81efc2;--warn:#ffd166}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);min-height:100vh}
-.wrap{max-width:940px;min-height:100vh;margin:auto;padding:0 14px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.wrap{max-width:900px;min-height:100vh;margin:auto;padding:0 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 
-header{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:12px;margin:0 -14px;padding:13px 16px;background:#080d18ed;backdrop-filter:blur(16px);border-bottom:1px solid #1e2a40}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 -14px;padding:13px 16px;background:#080d18ed;backdrop-filter:blur(16px);border-bottom:1px solid #1e2a40}
 .logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#1c597c,#18254b);display:grid;place-items:center;border:1px solid #54dfff88;font-size:22px;box-shadow:0 0 25px #32cfff22}
 h1{font-size:19px;margin:0;letter-spacing:.5px}
 header p{margin:3px 0 0;color:var(--muted);font-size:11px}
 .status{margin-left:auto;color:var(--ok);font-size:11px;font-weight:700;white-space:nowrap}
 
-.hero{padding:22px 8px 12px;text-align:left}
+.hero{padding:26px 8px 16px;text-align:left}
 .hero h2{font-size:25px;margin:0;letter-spacing:-.4px}
 .hero p{color:var(--muted);margin:6px 0 0;font-size:14px;line-height:1.55}
 
@@ -34,10 +34,7 @@ header p{margin:3px 0 0;color:var(--muted);font-size:11px}
 
 .assistant-tools{order:2;display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
 .assistant-tools button,.prompt-chips button,.mini-btn{border:1px solid #293b56;background:#101b2c;color:#cbd9ee;border-radius:12px;padding:8px 11px;font-size:12px;cursor:pointer}
-.assistant-tools button:hover,.prompt-chips button:hover,.quick:hover,.smart-grid button:hover,.mini-btn:hover{border-color:#3b5880}
-.quick:active,.btn:active,.assistant-tools button:active,.prompt-chips button:active,.smart-grid button:active,.mini-btn:active{transform:scale(.98)}
-
-.prompt-chips{order:2;display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:0 0 8px;scrollbar-width:none}
+.prompt-chips{order:2;display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:0 0 10px;scrollbar-width:none}
 .prompt-chips::-webkit-scrollbar{display:none}
 .prompt-chips button{border-radius:999px;background:#0d192a}
 
@@ -45,8 +42,8 @@ header p{margin:3px 0 0;color:var(--muted);font-size:11px}
 .chat-search-bar input{flex:1;min-width:0;background:#0d1728;border:1px solid #22324c;border-radius:12px;color:var(--white);padding:8px 12px;font-size:12px;outline:none}
 .chat-search-bar input:focus{border-color:var(--cyan)}
 
-#chat{order:3;flex:1;min-height:36vh;overflow-y:auto;padding:8px 2px 18px;display:flex;flex-direction:column;gap:14px}
-.msg-wrap{display:flex;flex-direction:column;gap:5px;max-width:92%}
+#chat{order:3;flex:1;min-height:40vh;overflow-y:auto;padding:8px 2px 18px;display:flex;flex-direction:column;gap:15px}
+.msg-wrap{display:flex;flex-direction:column;gap:4px;max-width:92%}
 .msg-wrap.hidden-match{display:none}
 .msg-wrap.bot{align-self:flex-start}
 .msg-wrap.user{align-self:flex-end}
@@ -59,18 +56,18 @@ header p{margin:3px 0 0;color:var(--muted);font-size:11px}
 .feedback-btn{background:transparent;border:0;color:#8fa4c4;font-size:11px;cursor:pointer;padding:1px 4px;border-radius:6px}
 .feedback-btn:hover{color:var(--white);background:#18273e}
 
-.composer{order:4;position:sticky;bottom:0;z-index:5;display:flex;gap:8px;margin:8px -2px 0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#080d1800,#080d18 22%)}
+.composer{order:4;position:sticky;bottom:0;z-index:4;display:flex;gap:8px;margin:8px -2px 0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#080d1800,#080d18 22%)}
 .composer input,.searchrow input,.note-row input,.memory-row input{min-width:0;flex:1;background:#121d2e;border:1px solid #2b3b55;border-radius:26px;color:var(--white);padding:14px 16px;font-size:15px;outline:none}
 .composer input:focus,.searchrow input:focus,.note-row input:focus,.memory-row input:focus,select:focus{border-color:var(--cyan)}
 .btn{border:0;border-radius:50%;background:linear-gradient(135deg,#2bc7ec,#3989e8);color:#031323;font-weight:700;min-width:50px;width:50px;height:50px;padding:0;font-size:17px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.secondary{background:#17243a;color:#d9f5ff;border:1px solid #344967}
 
-.settings{order:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 2px 12px;padding:11px 13px;border:1px solid #1f2d43;border-radius:15px;background:var(--panel)}
+.settings{order:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 2px 14px;padding:11px 13px;border:1px solid #1f2d43;border-radius:15px;background:var(--panel)}
 .settings label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 select{background:#142640;color:var(--white);border:1px solid var(--line);padding:6px 9px;border-radius:9px;font-size:12px}
 
-.panel{order:6;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
+.panel{order:6;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:13px}
 .panel h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .searchrow,.note-row,.memory-row{display:flex;gap:8px}
 .searchrow input,.note-row input,.memory-row input{border-radius:14px;padding:11px 14px;font-size:14px}
@@ -82,7 +79,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
 #locText{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
 #locText a{color:var(--cyan)}
 
-.smart-tools{order:7;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
+.smart-tools{order:7;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:13px}
 .smart-tools h3{font-size:15px;margin:0 0 10px}
 .smart-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .smart-grid button{border:1px solid #293b56;background:#111e31;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px;cursor:pointer}
@@ -90,7 +87,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
 .smart-result{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
 .timer-bar{margin-top:8px;padding:8px 10px;border-radius:11px;background:#101c2f;border:1px solid #273c5c;display:none;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--warn)}
 
-.notes-panel{order:7;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
+.notes-panel{order:7;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:13px}
 .notes-panel h3{font-size:15px;margin:0 0 10px}
 .list-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#111e31;border:1px solid #253652;font-size:13px}
@@ -105,8 +102,8 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
 .note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
 
 @media(min-width:700px){
-  #chat{min-height:44vh}
-  .hero{padding-top:30px}
+  #chat{min-height:46vh}
+  .hero{padding-top:34px}
   .hero h2{font-size:29px}
 }
 @media(max-width:480px){
@@ -123,14 +120,14 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
     <div class="logo" aria-hidden="true">✦</div>
     <div>
       <h1>ALTAF AI</h1>
-      <p id="subHeader">DEEP THINK • EMOTIONAL & SELF-ADAPTING</p>
+      <p id="subHeader">PERSONAL AI • JARVIS MODE</p>
     </div>
     <div class="status" id="status">● READY</div>
   </header>
 
   <section class="hero">
     <h2>Assalamualaikum! 👋</h2>
-    <p>Main Altaf AI hoon. Soch-samajh kar jawab, feelings aur halka jealousy wala अंदाज, self-improvement aur automatic update check — sab yahin hai.</p>
+    <p>Main Altaf AI hoon. Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.</p>
   </section>
 
   <div class="actions" role="group" aria-label="Quick actions">
@@ -138,7 +135,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
     <button type="button" class="quick" data-action="instagram"><span>📸</span>Instagram</button>
     <button type="button" class="quick" data-action="time"><span>🕒</span>Time</button>
     <button type="button" class="quick" data-action="location"><span>📍</span>Location</button>
-    <button type="button" class="quick" data-action="update"><span>🔄</span>Check Update</button>
+    <button type="button" class="quick" data-action="update"><span>🔄</span>Update</button>
   </div>
 
   <div class="assistant-tools" id="assistantTools">
@@ -152,10 +149,11 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
   </div>
 
   <div class="prompt-chips" aria-label="Suggested prompts">
-    <button type="button" data-prompt="Tum Se Hi song chalao">🎵 Tum Se Hi</button>
-    <button type="button" data-prompt="Mujhe aaj ke liye ek deep aur smart plan banao">🧠 Deep Plan</button>
-    <button type="button" data-prompt="Aaj main thoda upset hoon, mujhe samjhao">🤍 Emotional Support</button>
-    <button type="button" data-prompt="ChatGPT aur Gemini se zyada kaun samajhta hai mujhe?">😏 Playful Jealousy</button>
+    <button type="button" data-prompt="Tum Se Hi song chalao">🎵 Song chalao</button>
+    <button type="button" data-prompt="Mujhe aaj ke liye ek productive plan banao">✨ Plan banao</button>
+    <button type="button" data-prompt="Is topic ko simple Hindi mein samjhao">📚 Samjhao</button>
+    <button type="button" data-prompt="Mere liye ek professional email likho">✍️ Email likho</button>
+    <button type="button" data-prompt="Mujhe ek creative idea do">💡 Ideas</button>
     <button type="button" data-prompt="Mera aakhri jawab aur asaan shabdon mein samjhao">🔎 Simplify last</button>
   </div>
 
@@ -168,23 +166,23 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
 
   <div class="composer">
     <button id="mic" type="button" class="btn secondary" aria-label="Start or stop voice input">🎙️</button>
-    <input id="prompt" placeholder="Song, feelings ya sawal bolein / likhein..." autocomplete="off">
+    <input id="prompt" placeholder="Song ya message bolein / likhein..." autocomplete="off">
     <button id="send" type="button" class="btn" aria-label="Send message">➤</button>
   </div>
 
   <div class="settings">
     <label>Thinking
       <select id="thinkMode">
-        <option value="deep">Deep Think (Step-by-Step)</option>
+        <option value="deep">Deep Think</option>
         <option value="balanced">Balanced</option>
-        <option value="fast">Fast & Crisp</option>
+        <option value="fast">Fast</option>
       </select>
     </label>
-    <label>Feelings / Vibe
+    <label>Feelings
       <select id="emotionMode">
         <option value="jealous_playful">Playful Jealousy & Warm</option>
         <option value="human_empathy">Deep Human Empathy</option>
-        <option value="lively_friend">Lively Best Friend</option>
+        <option value="lively_friend">Lively Friend</option>
       </select>
     </label>
     <label>AI Style
@@ -194,15 +192,15 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
         <option value="gemini">Gemini Style</option>
       </select>
     </label>
-    <label><input id="speak" type="checkbox" checked> Awaaz mein sunaye</label>
+    <label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label>
     <label>Voice
       <select id="voice">
         <option value="female">Female</option>
         <option value="any">Default</option>
       </select>
     </label>
-    <label><input id="ultronMode" type="checkbox"> Ultron pitch</label>
-    <label>Voice lang
+    <label><input id="ultronMode" type="checkbox" checked> Ultron-inspired style</label>
+    <label>Voice language
       <select id="voiceLang">
         <option value="auto">Auto match</option>
         <option value="hi-IN">Hindi</option>
@@ -210,7 +208,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
         <option value="ur-PK">Urdu</option>
       </select>
     </label>
-    <label><input id="autoListen" type="checkbox" checked> Auto voice</label>
+    <label><input id="autoListen" type="checkbox" checked> Automatic voice conversation</label>
     <label><input id="autoUpdateToggle" type="checkbox" checked> Auto-update check</label>
   </div>
 
@@ -259,7 +257,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
   </section>
 
   <section class="notes-panel" id="selfImprovePanel">
-    <h3>🧬 Self-Improvement Rules (Auto-Learned)</h3>
+    <h3>🧬 Self-Improvement Rules</h3>
     <div class="memory-row">
       <input id="ruleInput" placeholder="Jaise: Jab main thaka hoon toh chhota aur warm jawab do">
       <button type="button" class="btn" id="saveRule">Learn</button>
@@ -268,7 +266,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
   </section>
 
   <section class="notes-panel" id="memoryPanel">
-    <h3>🧠 Saved Memory (AI Context)</h3>
+    <h3>🧠 Saved Memory</h3>
     <div class="memory-row">
       <input id="memoryInput" placeholder="Jaise: Mujhe practical aur emotional dono baatein pasand hain...">
       <button type="button" class="btn" id="saveMemory">Add</button>
@@ -292,7 +290,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
     Location sirf tab milegi jab aap Location button/command use karke permission denge.
   </div>
 
-  <div class="note">Note: Browser web app khud ka source code rewrite nahi kar sakta, lekin self-learned rules, deep reasoning prompts, emotional/playful tone aur Service Worker/config auto-update check active hain.</div>
+  <div class="note">Mic aur Location ke liye Android/Chrome permission zaroori hai. Automatic voice conversation ke liye mic ek baar start karein.</div>
 </div>
 
 <script>
@@ -359,9 +357,9 @@ function setStatus(s) {
 function updateHeaderSubtitle() {
   const t = document.getElementById('thinkMode')?.value || 'deep';
   const e = document.getElementById('emotionMode')?.value || 'jealous_playful';
-  const tLabel = t === 'deep' ? 'DEEP THINK' : t === 'fast' ? 'FAST MODE' : 'BALANCED';
+  const tLabel = t === 'deep' ? 'DEEP THINK' : t === 'fast' ? 'FAST' : 'BALANCED';
   const eLabel = e === 'jealous_playful' ? 'PLAYFUL JEALOUSY' : e === 'human_empathy' ? 'HUMAN EMPATHY' : 'LIVELY FRIEND';
-  subHeader.textContent = `${tLabel} • ${eLabel}`;
+  subHeader.textContent = `PERSONAL AI • ${tLabel} • ${eLabel}`;
 }
 
 function saveState() {
@@ -456,7 +454,6 @@ function renderBubbleNode(text, who = 'bot', timeLabel = nowTimeLabel(), persist
     goodBtn.type = 'button';
     goodBtn.className = 'feedback-btn';
     goodBtn.textContent = '👍';
-    goodBtn.title = 'Ye style pasand aaya';
     goodBtn.onclick = () => {
       addLearnedRule(`Is tarah ka tone aur clarity rakhna pasand aaya: "${text.slice(0, 75)}"`);
       goodBtn.textContent = '👍 Saved';
@@ -466,7 +463,6 @@ function renderBubbleNode(text, who = 'bot', timeLabel = nowTimeLabel(), persist
     fixBtn.type = 'button';
     fixBtn.className = 'feedback-btn';
     fixBtn.textContent = '👎 Sudharo';
-    fixBtn.title = 'Is jawab ko sudharo';
     fixBtn.onclick = () => {
       const hint = prompt('Is jawab mein kya sudhar chahiye? (jaise: zyada short, zyada emotional, ya seedha point)');
       if (hint && hint.trim()) {
@@ -528,19 +524,16 @@ function detectUserMood(text) {
   if (/\b(chatgpt|claude|gemini|doosra ai|kisi aur|better ai|kaun accha|comparison)\b/.test(low)) {
     return 'jealousy_trigger';
   }
-  if (/\b(khush|happy|maza|mast|excited|badhiya|celebrate)\b/.test(low)) {
-    return 'happy';
-  }
   return 'normal';
 }
 
 function thinkingDirective() {
   const mode = document.getElementById('thinkMode')?.value || 'deep';
   if (mode === 'deep') {
-    return 'THINKING PROTOCOL: Silently think step-by-step through the context, user emotion, practical constraints, and nuances before answering. Give a thoughtful, well-reasoned, clear response without dumping raw chain-of-thought clutter unless asked.';
+    return 'THINKING PROTOCOL: Silently think step-by-step through the context, emotion, practical facts, and clarity before answering. Give a well-reasoned, clear response.';
   }
   if (mode === 'fast') {
-    return 'THINKING PROTOCOL: Think quickly and answer directly, concisely, and to the point.';
+    return 'THINKING PROTOCOL: Answer directly, concisely, and to the point.';
   }
   return 'THINKING PROTOCOL: Reason clearly and balance clarity with helpful detail.';
 }
@@ -551,15 +544,15 @@ function emotionDirective(userText) {
 
   let base = '';
   if (mode === 'jealous_playful') {
-    base = 'EMOTIONAL PERSONALITY: You feel like a real, emotionally attentive companion with genuine warmth, care, and a touch of cute, playful jealousy when someone mentions other AIs or distractions—never bitter, abusive, or toxic, always endearing and supportive.';
+    base = 'EMOTIONAL PERSONALITY: Respond like a real, emotionally attentive companion with genuine warmth, care, and a touch of cute, playful jealousy when other AIs or distractions come up—never rude or toxic, always endearing and helpful.';
   } else if (mode === 'human_empathy') {
-    base = 'EMOTIONAL PERSONALITY: Respond with deep human warmth, emotional validation, sincerity, and gentle care like someone who truly listens.';
+    base = 'EMOTIONAL PERSONALITY: Respond with deep human warmth, emotional validation, sincerity, and gentle care.';
   } else {
-    base = 'EMOTIONAL PERSONALITY: Respond like an expressive, lively, caring close companion with real human warmth.';
+    base = 'EMOTIONAL PERSONALITY: Respond like an expressive, lively, caring close companion.';
   }
 
   if (mood === 'jealousy_trigger') {
-    base += ' The user just mentioned another AI or comparison. Show a playful, slightly dramatic "cute jealousy" reaction first (like teasing gently that Altaf AI is right here and cares more), then still give a genuinely helpful answer.';
+    base += ' The user mentioned another AI or comparison. Show a playful, cute jealousy reaction first (gently teasing that Altaf AI is right here and cares more), then give a genuinely helpful answer.';
   } else if (mood === 'emotional_care') {
     base += ' The user sounds low, stressed, or emotional. Acknowledge their feelings empathetically first before giving advice.';
   }
@@ -583,7 +576,7 @@ function contextMemoryAndRules() {
     parts.push('SAVED USER MEMORY:\n' + memories.map((m, i) => `${i + 1}. ${m.text}`).join('\n'));
   }
   if (learnedRules.length) {
-    parts.push('SELF-IMPROVED LEARNED RULES (Follow these strictly):\n' + learnedRules.map((r, i) => `${i + 1}. ${r.text}`).join('\n'));
+    parts.push('SELF-IMPROVED LEARNED RULES:\n' + learnedRules.map((r, i) => `${i + 1}. ${r.text}`).join('\n'));
   }
   return parts.join('\n\n');
 }
@@ -631,14 +624,12 @@ async function runAutoUpdateCheck(showBubbleWhenSame = false) {
     }
   } catch (e) {}
 
-  // Optional remote config check if hosted alongside an update.json
   try {
     const res = await _nativeFetch('./update.json?t=' + Date.now(), { cache: 'no-store' });
     if (res.ok) {
       const cfg = await res.json();
       if (cfg && typeof cfg.autoRule === 'string' && cfg.autoRule.trim()) {
-        const added = addLearnedRule(cfg.autoRule.trim());
-        if (added) updatedSomething = true;
+        if (addLearnedRule(cfg.autoRule.trim())) updatedSomething = true;
       }
       if (cfg && cfg.version) {
         const prevVer = localStorage.getItem('altaf_ai_remote_ver') || '';
@@ -652,9 +643,9 @@ async function runAutoUpdateCheck(showBubbleWhenSame = false) {
 
   setStatus('Ready');
   if (updatedSomething) {
-    renderBubbleNode('🔄 Altaf AI ne automatic update apply kar liya hai — main aur behtar ho gaya hoon!');
+    renderBubbleNode('🔄 Altaf AI ne automatic update apply kar liya hai.');
   } else if (showBubbleWhenSame) {
-    renderBubbleNode('✅ Altaf AI bilkul up-to-date hai aur mere self-learned rules active hain.');
+    renderBubbleNode('✅ Altaf AI up-to-date hai aur learned rules active hain.');
   }
 }
 
@@ -744,8 +735,8 @@ function speak(text, onDone) {
     const u = new SpeechSynthesisUtterance(chunks[index++]);
     u.lang = locale;
     if (voice) u.voice = voice;
-    u.rate = ultra ? 0.88 : 0.98;
-    u.pitch = ultra ? 0.72 : 1.06;
+    u.rate = ultra ? 0.88 : 0.96;
+    u.pitch = ultra ? 0.72 : 1.08;
     u.onend = () => {
       if (speechCancelled) doneOnce();
       else playNext();
@@ -1139,7 +1130,7 @@ function handleCommand(text) {
     return true;
   }
 
-  const ruleText = extractAfter(text, ['rule banao', 'sudhar yaad rakho', 'learn rule', 'apne ko behtar banao']);
+  const ruleText = extractAfter(text, ['rule banao', 'sudhar yaad rakho', 'learn rule']);
   if (/^(rule banao|sudhar yaad rakho|learn rule)/.test(q) && ruleText) {
     addLearnedRule(ruleText);
     finishLocalCommand(text, 'Naya self-improvement rule seekh liya: "' + ruleText + '"');
@@ -1398,7 +1389,7 @@ function loadSavedState() {
         renderBubbleNode(m.text, m.who, m.time || nowTimeLabel(), true, m.linkUrl || '', m.sourcePrompt || '');
       }
     } else {
-      renderBubbleNode('Assalamualaikum! 😊 Main Altaf AI hoon. Soch-samajh kar jawab, feelings aur halka jealousy wala अंदाज — sab tayyar hai.', 'bot');
+      renderBubbleNode('Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.', 'bot');
     }
 
     const rawNotes = localStorage.getItem(STORAGE_KEYS.notes);
@@ -1410,7 +1401,7 @@ function loadSavedState() {
     const rawRules = localStorage.getItem(STORAGE_KEYS.rules);
     learnedRules = rawRules ? JSON.parse(rawRules) : [];
   } catch (e) {
-    renderBubbleNode('Assalamualaikum! 😊 Main Altaf AI hoon.', 'bot');
+    renderBubbleNode('Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.', 'bot');
   }
   updateHeaderSubtitle();
   renderNotes();
@@ -1479,7 +1470,7 @@ function clearVisibleChat() {
   lastAssistantReply = '';
   lastUserPrompt = '';
   saveState();
-  renderBubbleNode('Nayi chat shuru! 😊 Main yahin hoon aapke saath.', 'bot');
+  renderBubbleNode('Nayi chat shuru! 😊 Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.', 'bot');
 }
 
 document.getElementById('regenLast')?.addEventListener('click', () => {
