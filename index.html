@@ -3,72 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071225">
+<meta name="theme-color" content="#040b16">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https://altaf-ai-backend.khanaltaf47884.workers.dev; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; upgrade-insecure-requests">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="ALTAF AI - Your personal Hindi and English voice assistant">
-<title>ALTAF AI — Personal Assistant</title>
+<meta name="description" content="ALTAF AI - Futuristic Voice Companion & Personal Assistant">
+<title>ALTAF AI — Voice Companion</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#0d1728;--line:#23334d;--cyan:#52dcff;--muted:#9aacc8;--white:#edf3ff;--ok:#81efc2;--warn:#ffd166}
+:root{
+  color-scheme:dark;
+  --bg:#040913;
+  --bg2:#071526;
+  --panel:#0b1729d9;
+  --line:#1f3859;
+  --cyan:#38e2ff;
+  --blue:#1c8cff;
+  --muted:#8fa9c9;
+  --white:#eef6ff;
+  --ok:#6ef7c2;
+  --warn:#ffd166;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);min-height:100vh}
-.wrap{max-width:900px;min-height:100vh;margin:auto;padding:0 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+body{
+  margin:0;
+  background:radial-gradient(circle at 50% 24%, #0b2946 0%, #050d1a 52%, #030710 100%);
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.wrap{
+  max-width:920px;
+  min-height:100vh;
+  margin:auto;
+  padding:0 14px calc(28px + env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+}
 
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 -14px;padding:13px 16px;background:#080d18ed;backdrop-filter:blur(16px);border-bottom:1px solid #1e2a40}
-.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#1c597c,#18254b);display:grid;place-items:center;border:1px solid #54dfff88;font-size:22px;box-shadow:0 0 25px #32cfff22}
-h1{font-size:19px;margin:0;letter-spacing:.5px}
-header p{margin:3px 0 0;color:var(--muted);font-size:11px}
-.status{margin-left:auto;color:var(--ok);font-size:11px;font-weight:700;white-space:nowrap}
+header{
+  position:sticky;top:0;z-index:8;
+  display:flex;align-items:center;gap:10px;
+  margin:0 -14px;padding:11px 14px;
+  background:#040b16e6;backdrop-filter:blur(16px);
+  border-bottom:1px solid #162b47;
+}
+.logo{
+  width:38px;height:38px;border-radius:13px;
+  background:radial-gradient(circle at 35% 30%, #6ceeff, #1668b8 70%, #0c2342);
+  display:grid;place-items:center;
+  border:1px solid #6aeaff88;font-size:19px;color:#031221;font-weight:900;
+  box-shadow:0 0 22px #29d8ff44;
+}
+h1{font-size:17px;margin:0;letter-spacing:.6px}
+header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
+.status{
+  margin-left:auto;color:var(--ok);font-size:11px;font-weight:700;
+  white-space:nowrap;padding:5px 9px;border-radius:999px;
+  background:#0c2233;border:1px solid #1e4b5c;
+}
 
-.hero{padding:26px 8px 16px;text-align:left}
-.hero h2{font-size:25px;margin:0;letter-spacing:-.4px}
-.hero p{color:var(--muted);margin:6px 0 0;font-size:14px;line-height:1.55}
+/* Futuristic Voice Companion Stage (inspired by reference image) */
+.orb-stage{
+  margin:14px 0 10px;
+  padding:16px 12px 18px;
+  border-radius:26px;
+  background:linear-gradient(180deg, #07192d99 0%, #050f1d99 100%);
+  border:1px solid #1b3656;
+  box-shadow:inset 0 0 40px #0d3b6633, 0 14px 36px #00000088;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.top-pill{
+  width:100%;max-width:440px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 14px;border-radius:999px;
+  background:#091729;border:1px solid #244369;
+  font-size:12px;color:#d6e9ff;
+}
+.top-pill .live-transcript{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;
+}
 
-.actions{order:2;display:flex;overflow-x:auto;gap:8px;margin:2px 0 10px;padding:2px 0 6px;scrollbar-width:none}
+.orb-arena{
+  position:relative;
+  width:236px;height:236px;
+  display:grid;place-items:center;
+  margin:4px 0;
+}
+.ring-outer{
+  position:absolute;inset:0;border-radius:50%;
+  border:1.5px dashed #38d8ff66;
+  animation:spinSlow 26s linear infinite;
+}
+.ring-ticks{
+  position:absolute;inset:12px;border-radius:50%;
+  background:repeating-conic-gradient(
+    from 0deg,
+    #4be7ff88 0deg 2deg,
+    transparent 2deg 10deg
+  );
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  opacity:.75;
+}
+.orb-core{
+  position:relative;
+  width:166px;height:166px;border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 28%, #a6f6ff 0%, #2fd8ff 28%, #1069c7 65%, #071c3a 100%);
+  box-shadow:
+    0 0 38px #28d7ff77,
+    0 0 80px #1577e044,
+    inset 0 0 28px #b8fbff88;
+  display:grid;place-items:center;
+  transition:transform .25s ease, box-shadow .25s ease;
+  overflow:hidden;
+}
+.orb-core::before{
+  content:"";
+  position:absolute;inset:-25%;
+  background:conic-gradient(from 40deg, transparent, #9ff6ff88, #1f8bff66, transparent, #6beeff77, transparent);
+  animation:spinReverse 7s linear infinite;
+  filter:blur(6px);
+}
+.orb-inner-btn{
+  position:relative;z-index:2;
+  width:64px;height:64px;border-radius:50%;
+  background:#07192dcc;border:1.5px solid #86efff99;
+  color:#e9fbff;font-size:22px;
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 20px #00000066;
+}
+.orb-stage.is-active .orb-core{
+  transform:scale(1.06);
+  box-shadow:0 0 52px #44e6ffaa, 0 0 105px #1e8cff77, inset 0 0 34px #d7fcffcc;
+}
+.orb-stage.is-active .ring-outer{
+  border-color:#68ecff;
+  animation:spinSlow 8s linear infinite;
+}
+
+.companion-title{
+  font-size:22px;font-weight:800;letter-spacing:2.5px;
+  color:#e7f6ff;text-transform:uppercase;
+}
+.companion-sub{
+  font-size:12px;color:#7fdcff;display:flex;align-items:center;gap:8px;
+}
+.wave-bars{display:inline-flex;align-items:center;gap:3px;height:16px}
+.wave-bars i{
+  display:block;width:3px;height:6px;border-radius:99px;background:#45e3ff;
+  transition:height .2s ease;
+}
+.orb-stage.is-active .wave-bars i{animation:waveAnim .9s ease-in-out infinite}
+.orb-stage.is-active .wave-bars i:nth-child(2){animation-delay:.15s}
+.orb-stage.is-active .wave-bars i:nth-child(3){animation-delay:.3s}
+.orb-stage.is-active .wave-bars i:nth-child(4){animation-delay:.45s}
+.orb-stage.is-active .wave-bars i:nth-child(5){animation-delay:.6s}
+
+.dock-row{
+  width:100%;max-width:460px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px;
+}
+.dock-btn{
+  border:1px solid #254368;border-radius:16px;
+  background:#0a182b;color:#dceeff;
+  padding:9px 6px;font-size:11px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.dock-btn span{font-size:16px}
+.dock-btn.active-pill{
+  border-color:var(--cyan);background:#0f2842;color:#ffffff;
+  box-shadow:0 0 14px #2cd9ff2b;
+}
+
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+@keyframes waveAnim{
+  0%,100%{height:4px}
+  50%{height:16px}
+}
+
+.hero{padding:10px 6px 8px;text-align:left}
+.hero h2{font-size:21px;margin:0;letter-spacing:-.3px}
+.hero p{color:var(--muted);margin:4px 0 0;font-size:13px;line-height:1.5}
+
+.actions{order:2;display:flex;overflow-x:auto;gap:8px;margin:4px 0 8px;padding:2px 0 4px;scrollbar-width:none}
 .actions::-webkit-scrollbar{display:none}
-.quick{border:1px solid var(--line);border-radius:999px;background:#111c2e;color:#dceaff;padding:8px 13px;font-size:12px;min-height:40px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
-.quick span{font-size:15px}
+.quick{border:1px solid var(--line);border-radius:999px;background:#0e1c30;color:#dceaff;padding:8px 13px;font-size:12px;min-height:38px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.quick span{font-size:14px}
 
-.assistant-tools{order:2;display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
-.assistant-tools button,.prompt-chips button,.mini-btn{border:1px solid #293b56;background:#101b2c;color:#cbd9ee;border-radius:12px;padding:8px 11px;font-size:12px;cursor:pointer}
-.prompt-chips{order:2;display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:0 0 10px;scrollbar-width:none}
+.assistant-tools{order:2;display:flex;gap:7px;flex-wrap:wrap;margin:0 0 8px}
+.assistant-tools button,.prompt-chips button,.mini-btn{border:1px solid #263e5e;background:#0d1a2d;color:#cbd9ee;border-radius:12px;padding:7px 11px;font-size:12px;cursor:pointer}
+.prompt-chips{order:2;display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:0 0 8px;scrollbar-width:none}
 .prompt-chips::-webkit-scrollbar{display:none}
-.prompt-chips button{border-radius:999px;background:#0d192a}
+.prompt-chips button{border-radius:999px;background:#0a1626}
 
 .chat-search-bar{order:2;display:flex;gap:8px;margin:0 0 8px}
-.chat-search-bar input{flex:1;min-width:0;background:#0d1728;border:1px solid #22324c;border-radius:12px;color:var(--white);padding:8px 12px;font-size:12px;outline:none}
+.chat-search-bar input{flex:1;min-width:0;background:#0a1525;border:1px solid #203552;border-radius:12px;color:var(--white);padding:8px 12px;font-size:12px;outline:none}
 .chat-search-bar input:focus{border-color:var(--cyan)}
 
-#chat{order:3;flex:1;min-height:40vh;overflow-y:auto;padding:8px 2px 18px;display:flex;flex-direction:column;gap:15px}
+#chat{order:3;flex:1;min-height:34vh;overflow-y:auto;padding:8px 2px 16px;display:flex;flex-direction:column;gap:14px}
 .msg-wrap{display:flex;flex-direction:column;gap:4px;max-width:92%}
 .msg-wrap.hidden-match{display:none}
 .msg-wrap.bot{align-self:flex-start}
 .msg-wrap.user{align-self:flex-end}
-.msg{padding:13px 15px;border-radius:19px;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg-wrap.bot .msg{background:#111c2e;border:1px solid #26354d;border-bottom-left-radius:7px}
-.msg-wrap.user .msg{background:#173d59;border:1px solid #245777;border-bottom-right-radius:7px}
+.msg{padding:13px 15px;border-radius:19px;font-size:15px;line-height:1.58;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-wrap.bot .msg{background:#0e1b2e;border:1px solid #243b59;border-bottom-left-radius:7px}
+.msg-wrap.user .msg{background:#123c61;border:1px solid #245d8c;border-bottom-right-radius:7px}
 .msg a{color:var(--cyan);font-weight:600}
-.msg-meta{font-size:10px;color:#7e92b2;padding:0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg-meta{font-size:10px;color:#7e95b5;padding:0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .msg-wrap.user .msg-meta{justify-content:flex-end}
-.feedback-btn{background:transparent;border:0;color:#8fa4c4;font-size:11px;cursor:pointer;padding:1px 4px;border-radius:6px}
-.feedback-btn:hover{color:var(--white);background:#18273e}
+.feedback-btn{background:transparent;border:0;color:#8fa7c7;font-size:11px;cursor:pointer;padding:1px 4px;border-radius:6px}
+.feedback-btn:hover{color:var(--white);background:#172942}
 
-.composer{order:4;position:sticky;bottom:0;z-index:4;display:flex;gap:8px;margin:8px -2px 0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#080d1800,#080d18 22%)}
-.composer input,.searchrow input,.note-row input,.memory-row input{min-width:0;flex:1;background:#121d2e;border:1px solid #2b3b55;border-radius:26px;color:var(--white);padding:14px 16px;font-size:15px;outline:none}
+.composer{order:4;position:sticky;bottom:0;z-index:5;display:flex;gap:8px;margin:8px -2px 0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#04091300,#040913 24%)}
+.composer input,.searchrow input,.note-row input,.memory-row input{min-width:0;flex:1;background:#0e1b2d;border:1px solid #294263;border-radius:26px;color:var(--white);padding:14px 16px;font-size:15px;outline:none}
 .composer input:focus,.searchrow input:focus,.note-row input:focus,.memory-row input:focus,select:focus{border-color:var(--cyan)}
-.btn{border:0;border-radius:50%;background:linear-gradient(135deg,#2bc7ec,#3989e8);color:#031323;font-weight:700;min-width:50px;width:50px;height:50px;padding:0;font-size:17px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.btn{border:0;border-radius:50%;background:linear-gradient(135deg,#2ce0ff,#2684ff);color:#02101e;font-weight:700;min-width:50px;width:50px;height:50px;padding:0;font-size:17px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.secondary{background:#17243a;color:#d9f5ff;border:1px solid #344967}
+.btn.secondary{background:#12233b;color:#d9f5ff;border:1px solid #2f4d73}
 
-.settings{order:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 2px 14px;padding:11px 13px;border:1px solid #1f2d43;border-radius:15px;background:var(--panel)}
+.settings{order:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 2px 12px;padding:11px 13px;border:1px solid #1c314d;border-radius:15px;background:var(--panel)}
 .settings label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-select{background:#142640;color:var(--white);border:1px solid var(--line);padding:6px 9px;border-radius:9px;font-size:12px}
+select{background:#10233c;color:var(--white);border:1px solid var(--line);padding:6px 9px;border-radius:9px;font-size:12px}
 
-.panel{order:6;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:13px}
-.panel h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel,.smart-tools,.notes-panel{order:6;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
+.panel h3,.smart-tools h3,.notes-panel h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .searchrow,.note-row,.memory-row{display:flex;gap:8px}
 .searchrow input,.note-row input,.memory-row input{border-radius:14px;padding:11px 14px;font-size:14px}
 .searchrow .btn,.note-row .btn,.memory-row .btn{border-radius:14px;width:auto;padding:0 16px;font-size:14px}
@@ -79,38 +242,27 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
 #locText{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
 #locText a{color:var(--cyan)}
 
-.smart-tools{order:7;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:13px}
-.smart-tools h3{font-size:15px;margin:0 0 10px}
 .smart-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.smart-grid button{border:1px solid #293b56;background:#111e31;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px;cursor:pointer}
+.smart-grid button{border:1px solid #263e5e;background:#0e1c30;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px;cursor:pointer}
 .smart-grid span{display:block;font-size:19px;margin-bottom:4px}
 .smart-result{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
-.timer-bar{margin-top:8px;padding:8px 10px;border-radius:11px;background:#101c2f;border:1px solid #273c5c;display:none;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--warn)}
+.timer-bar{margin-top:8px;padding:8px 10px;border-radius:11px;background:#0e1b2e;border:1px solid #254063;display:none;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--warn)}
 
-.notes-panel{order:7;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:13px}
-.notes-panel h3{font-size:15px;margin:0 0 10px}
 .list-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#111e31;border:1px solid #253652;font-size:13px}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#0e1c30;border:1px solid #223857;font-size:13px}
 .list-item span{overflow-wrap:anywhere;flex:1}
 .item-actions{display:flex;gap:6px;flex-shrink:0}
 .item-actions button{padding:5px 8px;font-size:11px;border-radius:8px}
 
-.privacy-card{order:8;margin:14px 0 4px;padding:10px 12px;border:1px solid #1d2b42;border-radius:14px;background:#0d1728;color:#b8c9e2;font-size:11px;line-height:1.5}
+.privacy-card{order:8;margin:14px 0 4px;padding:10px 12px;border:1px solid #1b304c;border-radius:14px;background:#0a1525;color:#b8c9e2;font-size:11px;line-height:1.5}
 .privacy-card strong{color:#65e1ff}
 .privacy-card .privacy-title{font-size:12px;font-weight:800;margin-bottom:3px;color:var(--white)}
-
 .note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
 
-@media(min-width:700px){
-  #chat{min-height:46vh}
-  .hero{padding-top:34px}
-  .hero h2{font-size:29px}
-}
 @media(max-width:480px){
   .smart-grid{grid-template-columns:repeat(2,1fr)}
-  .hero h2{font-size:23px}
-  .msg-wrap{max-width:95%}
-  .msg{font-size:14px}
+  .orb-arena{width:214px;height:214px}
+  .orb-core{width:150px;height:150px}
 }
 </style>
 </head>
@@ -120,14 +272,45 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
     <div class="logo" aria-hidden="true">✦</div>
     <div>
       <h1>ALTAF AI</h1>
-      <p id="subHeader">PERSONAL AI • JARVIS MODE</p>
+      <p id="subHeader">VOICE ORB • DEEP THINK • PLAYFUL JEALOUSY</p>
     </div>
     <div class="status" id="status">● READY</div>
   </header>
 
+  <section class="orb-stage" id="orbStage" aria-label="Voice companion orb">
+    <div class="top-pill">
+      <span>🎙️</span>
+      <span class="live-transcript" id="liveTranscript">Hey Altaf AI, kaise ho?</span>
+      <span>⌄</span>
+    </div>
+
+    <div class="orb-arena">
+      <div class="ring-outer"></div>
+      <div class="ring-ticks"></div>
+      <div class="orb-core">
+        <button type="button" class="orb-inner-btn" id="orbTrigger" aria-label="Toggle voice conversation">▶</button>
+      </div>
+    </div>
+
+    <div class="companion-title" id="companionName">ALTAF AI</div>
+    <div class="companion-sub">
+      <span id="orbSubText">Hearing you...</span>
+      <span class="wave-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </span>
+    </div>
+
+    <div class="dock-row">
+      <button type="button" class="dock-btn active-pill" id="dockMic"><span>🎙️</span>Voice</button>
+      <button type="button" class="dock-btn" id="dockSpeaker"><span>🔊</span>Speaker</button>
+      <button type="button" class="dock-btn" id="dockChat"><span>💬</span>Chat</button>
+      <button type="button" class="dock-btn" id="dockTools"><span>⚡</span>Tools</button>
+    </div>
+  </section>
+
   <section class="hero">
     <h2>Assalamualaikum! 👋</h2>
-    <p>Main Altaf AI hoon. Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.</p>
+    <p>Main Altaf AI hoon. Voice orb dabakar bolein, song chalayein, feelings share karein ya chat mein likhein.</p>
   </section>
 
   <div class="actions" role="group" aria-label="Quick actions">
@@ -151,9 +334,8 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
   <div class="prompt-chips" aria-label="Suggested prompts">
     <button type="button" data-prompt="Tum Se Hi song chalao">🎵 Song chalao</button>
     <button type="button" data-prompt="Mujhe aaj ke liye ek productive plan banao">✨ Plan banao</button>
-    <button type="button" data-prompt="Is topic ko simple Hindi mein samjhao">📚 Samjhao</button>
-    <button type="button" data-prompt="Mere liye ek professional email likho">✍️ Email likho</button>
-    <button type="button" data-prompt="Mujhe ek creative idea do">💡 Ideas</button>
+    <button type="button" data-prompt="Aaj main thoda upset hoon, mujhe samjhao">🤍 Feelings</button>
+    <button type="button" data-prompt="ChatGPT aur Gemini se zyada kaun samajhta hai mujhe?">😏 Jealousy</button>
     <button type="button" data-prompt="Mera aakhri jawab aur asaan shabdon mein samjhao">🔎 Simplify last</button>
   </div>
 
@@ -199,7 +381,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
         <option value="any">Default</option>
       </select>
     </label>
-    <label><input id="ultronMode" type="checkbox" checked> Ultron-inspired style</label>
+    <label><input id="ultronMode" type="checkbox"> Ultron pitch</label>
     <label>Voice language
       <select id="voiceLang">
         <option value="auto">Auto match</option>
@@ -212,7 +394,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
     <label><input id="autoUpdateToggle" type="checkbox" checked> Auto-update check</label>
   </div>
 
-  <section class="panel">
+  <section class="panel" id="mediaPanel">
     <h3>🎵 Music aur Music Video</h3>
     <div class="searchrow">
       <input id="mediaQuery" placeholder="Song ya video ka naam likhein">
@@ -290,7 +472,7 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
     Location sirf tab milegi jab aap Location button/command use karke permission denge.
   </div>
 
-  <div class="note">Mic aur Location ke liye Android/Chrome permission zaroori hai. Automatic voice conversation ke liye mic ek baar start karein.</div>
+  <div class="note">Mic aur Location ke liye Android/Chrome permission zaroori hai. Glowing orb ya mic dabakar voice conversation shuru karein.</div>
 </div>
 
 <script>
@@ -298,12 +480,12 @@ select{background:#142640;color:var(--white);border:1px solid var(--line);paddin
 
 const BACKEND_URL = 'https://altaf-ai-backend.khanaltaf47884.workers.dev';
 const STORAGE_KEYS = {
-  history: 'altaf_ai_history_v3',
-  messages: 'altaf_ai_messages_v3',
-  settings: 'altaf_ai_settings_v3',
-  notes: 'altaf_ai_notes_v3',
-  memories: 'altaf_ai_memories_v3',
-  rules: 'altaf_ai_rules_v3'
+  history: 'altaf_ai_history_v4',
+  messages: 'altaf_ai_messages_v4',
+  settings: 'altaf_ai_settings_v4',
+  notes: 'altaf_ai_notes_v4',
+  memories: 'altaf_ai_memories_v4',
+  rules: 'altaf_ai_rules_v4'
 };
 
 const _nativeFetch = window.fetch.bind(window);
@@ -315,6 +497,10 @@ const send = document.getElementById('send');
 const mic = document.getElementById('mic');
 const statusEl = document.getElementById('status');
 const subHeader = document.getElementById('subHeader');
+const orbStage = document.getElementById('orbStage');
+const orbTrigger = document.getElementById('orbTrigger');
+const orbSubText = document.getElementById('orbSubText');
+const liveTranscript = document.getElementById('liveTranscript');
 const smartResult = document.getElementById('smartResult');
 const timerBar = document.getElementById('timerBar');
 const timerText = document.getElementById('timerText');
@@ -351,7 +537,18 @@ function nowTimeLabel() {
 }
 
 function setStatus(s) {
-  statusEl.textContent = '● ' + String(s || 'READY').toUpperCase();
+  const upper = String(s || 'READY').toUpperCase();
+  statusEl.textContent = '● ' + upper;
+  const active = isListening || assistantBusy || upper === 'SPEAKING' || upper === 'LISTENING';
+  orbStage.classList.toggle('is-active', active);
+  orbTrigger.textContent = isListening ? '⏹' : assistantBusy ? '🔊' : '▶';
+  if (isListening) {
+    orbSubText.textContent = 'Hearing you...';
+  } else if (assistantBusy) {
+    orbSubText.textContent = upper === 'THINKING' ? 'Thinking deeply...' : 'Speaking...';
+  } else {
+    orbSubText.textContent = 'Tap orb or mic to talk';
+  }
 }
 
 function updateHeaderSubtitle() {
@@ -359,7 +556,7 @@ function updateHeaderSubtitle() {
   const e = document.getElementById('emotionMode')?.value || 'jealous_playful';
   const tLabel = t === 'deep' ? 'DEEP THINK' : t === 'fast' ? 'FAST' : 'BALANCED';
   const eLabel = e === 'jealous_playful' ? 'PLAYFUL JEALOUSY' : e === 'human_empathy' ? 'HUMAN EMPATHY' : 'LIVELY FRIEND';
-  subHeader.textContent = `PERSONAL AI • ${tLabel} • ${eLabel}`;
+  subHeader.textContent = `VOICE ORB • ${tLabel} • ${eLabel}`;
 }
 
 function saveState() {
@@ -485,6 +682,7 @@ function renderBubbleNode(text, who = 'bot', timeLabel = nowTimeLabel(), persist
 
   if (who === 'bot' && text && text !== 'Soch raha hoon…') {
     lastAssistantReply = text;
+    liveTranscript.textContent = text.replace(/\s+/g, ' ').slice(0, 72);
   }
   if (persist && text !== 'Soch raha hoon…') {
     renderedMessages.push({ text, who, time: timeLabel, linkUrl: linkUrl || '', sourcePrompt: sourcePrompt || '' });
@@ -786,6 +984,7 @@ function startRecognition() {
     recognition.onresult = (e) => {
       const heard = e.results[e.results.length - 1][0].transcript;
       input.value = heard;
+      liveTranscript.textContent = '"' + heard + '"';
       const lang = detectLanguage(heard);
       if (document.getElementById('voiceLang').value === 'auto') {
         recognition.lang = lang === 'en' ? 'en-IN' : lang === 'ur' ? 'ur-PK' : 'hi-IN';
@@ -825,7 +1024,7 @@ function startRecognition() {
   }
 }
 
-mic.addEventListener('click', () => {
+function toggleVoiceSession() {
   if (isListening || recognitionStarting) {
     manualStop = true;
     document.getElementById('autoListen').checked = false;
@@ -842,6 +1041,25 @@ mic.addEventListener('click', () => {
     saveSettings();
     startRecognition();
   }
+}
+
+mic.addEventListener('click', toggleVoiceSession);
+orbTrigger.addEventListener('click', toggleVoiceSession);
+document.getElementById('dockMic').addEventListener('click', toggleVoiceSession);
+document.getElementById('dockSpeaker').addEventListener('click', () => {
+  const sp = document.getElementById('speak');
+  sp.checked = !sp.checked;
+  saveSettings();
+  document.getElementById('dockSpeaker').classList.toggle('active-pill', sp.checked);
+  if (sp.checked && lastAssistantReply) speak(lastAssistantReply);
+  else if (!sp.checked) stopSpeaking();
+});
+document.getElementById('dockChat').addEventListener('click', () => {
+  chat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  input.focus();
+});
+document.getElementById('dockTools').addEventListener('click', () => {
+  document.getElementById('smartTools').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 function openExternal(url) {
@@ -1300,6 +1518,7 @@ async function ask(text, isRegenerate = false) {
 
   if (!isRegenerate) {
     lastUserPrompt = cleanText;
+    liveTranscript.textContent = '"' + cleanText + '"';
     renderBubbleNode(cleanText, 'user');
     input.value = '';
   }
@@ -1324,6 +1543,7 @@ async function ask(text, isRegenerate = false) {
     answer = data.reply || data.response || data.message || 'Mujhe jawab nahi mila.';
     wait.textContent = answer;
     lastAssistantReply = answer;
+    liveTranscript.textContent = answer.replace(/\s+/g, ' ').slice(0, 72);
     renderedMessages.push({ text: answer, who: 'bot', time: nowTimeLabel(), linkUrl: '', sourcePrompt: cleanText });
     pushHistory(cleanText, answer);
   } catch (e) {
@@ -1389,7 +1609,7 @@ function loadSavedState() {
         renderBubbleNode(m.text, m.who, m.time || nowTimeLabel(), true, m.linkUrl || '', m.sourcePrompt || '');
       }
     } else {
-      renderBubbleNode('Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.', 'bot');
+      renderBubbleNode('Assalamualaikum! 😊 Main Altaf AI hoon. Glowing orb ya mic dabakar boliye — main sun raha hoon.', 'bot');
     }
 
     const rawNotes = localStorage.getItem(STORAGE_KEYS.notes);
@@ -1401,7 +1621,7 @@ function loadSavedState() {
     const rawRules = localStorage.getItem(STORAGE_KEYS.rules);
     learnedRules = rawRules ? JSON.parse(rawRules) : [];
   } catch (e) {
-    renderBubbleNode('Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.', 'bot');
+    renderBubbleNode('Assalamualaikum! 😊 Main Altaf AI hoon.', 'bot');
   }
   updateHeaderSubtitle();
   renderNotes();
@@ -1451,7 +1671,7 @@ document.getElementById('autoListen').addEventListener('change', (e) => {
   saveSettings();
   if (e.target.checked) {
     manualStop = false;
-    renderBubbleNode('Automatic voice mode on. Mic button ek baar dabayein. Ab aap bol sakte hain; AI ke jawab ke baad mic khud dobara sunega.');
+    renderBubbleNode('Automatic voice mode on. Orb ya mic button dabakar baat shuru karein.');
     if (!isListening && !assistantBusy) startRecognition();
   } else {
     manualStop = true;
@@ -1470,7 +1690,7 @@ function clearVisibleChat() {
   lastAssistantReply = '';
   lastUserPrompt = '';
   saveState();
-  renderBubbleNode('Nayi chat shuru! 😊 Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.', 'bot');
+  renderBubbleNode('Nayi chat shuru! 😊 Main yahin hoon aapke saath.', 'bot');
 }
 
 document.getElementById('regenLast')?.addEventListener('click', () => {
