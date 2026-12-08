@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="ALTAF AI - Your personal Hindi and English voice assistant">
-<title>ALTAF AI — Neural Command Center</title>
+<title>ALTAF AI — Personal Assistant</title>
 <style>
 :root{color-scheme:dark;--bg:#071225;--panel:#101e36;--line:#263b5d;--cyan:#52dcff;--muted:#9aacc8;--white:#f4f8ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#17365b 0,#071225 48%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);min-height:100vh}
@@ -93,243 +93,12 @@ header p{font-size:11px}
 .smart-grid button{border:1px solid #293b56;background:#111e31;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px}
 .smart-grid span{display:block;font-size:19px;margin-bottom:4px}.smart-result{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
 
-
-/* NEON HUD redesign inspired by the user's reference image */
-:root{--neon:#00eaff;--lime:#20ffc1;--pink:#ff477e;--hud:#07131d;--hudline:#1a5262}
-body{background:radial-gradient(ellipse at 50% 28%,#063c52 0,#07131d 42%,#03070d 100%);background-attachment:fixed}
-.wrap{max-width:760px}
-header{background:#030b12ed;border-bottom:1px solid #174b5b;box-shadow:0 8px 30px #00d9ff12}
-.logo{background:linear-gradient(145deg,#00d9ef,#06344c 65%,#07111d);border:1px solid #00eaff88;box-shadow:0 0 22px #00dfff55;color:#00121b}
-.status{color:var(--lime);text-shadow:0 0 12px #20ffc1aa}
-.hero{position:relative;overflow:hidden;text-align:center;margin:15px 0 13px;padding:24px 15px 22px;border:1px solid #1b6678;border-radius:26px;background:linear-gradient(145deg,#071d2bdf,#06111ddd);box-shadow:inset 0 0 32px #00dfff0b,0 12px 35px #0008}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#00eaff0b 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#00eaff0b 50%,transparent 50.2%);background-size:28px 28px;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000)}
-.hero h2,.hero p{position:relative;text-align:center}.hero h2{font-size:21px;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 18px #00dfff66}.hero p{font-size:12px;color:#a8d7e2}
-.orb{position:relative;display:grid!important;width:142px;height:142px;margin:0 auto 17px;border:1px solid #3cf4ff;border-radius:50%;background:radial-gradient(circle at 50% 48%,#baffff 0 2%,#19eaff 5%,#087eaa 19%,#052b49 43%,#03101c 66%);box-shadow:0 0 0 7px #00eaff12,0 0 24px #00eaff99,0 0 65px #00c8ff55,inset 0 0 28px #72ffff88;font-size:43px;color:#e8ffff;animation:corePulse 2.8s ease-in-out infinite alternate}
-.orb:before,.orb:after{content:"";position:absolute;inset:-13px;border-radius:50%;border:1px solid #00eaff88;transform:rotateX(68deg);box-shadow:0 0 18px #00dfff55}.orb:after{inset:-22px;border-color:#1fffc188;transform:rotateY(68deg) rotateX(18deg)}
-@keyframes corePulse{to{filter:brightness(1.25);box-shadow:0 0 0 12px #00eaff0c,0 0 38px #00eaffcc,0 0 85px #00c8ff77,inset 0 0 34px #72ffffaa}}
-.hud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
-.hud-card{border:1px solid #1c5968;border-radius:17px;padding:12px;background:linear-gradient(145deg,#0b202b,#07131d);box-shadow:inset 0 0 18px #00dfff08;min-height:76px}
-.hud-card small{display:block;color:#81aeba;font-size:10px;letter-spacing:1.3px;text-transform:uppercase}.hud-card strong{display:block;color:#e7fbff;font-size:18px;margin-top:5px;text-shadow:0 0 12px #00dfff55}.hud-card .green{color:var(--lime)}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;gap:8px;margin:12px 0}
-.quick{white-space:normal;justify-content:center;flex-direction:column;min-height:68px;border:1px solid #1c6574;background:linear-gradient(145deg,#0c2633,#07131d);border-radius:15px;color:#d9faff;box-shadow:inset 0 0 15px #00dfff09}
-.quick span{font-size:20px}
-.assistant-tools button,.prompt-chips button{border-color:#205263;background:#0a1c27;color:#c9f5ff}
-#chat{border:1px solid #174655;border-radius:19px;background:#04101ad9;padding:12px;min-height:260px;max-height:42vh}
-.bot{background:#0b2633;border-color:#176073}.user{background:#073d50;border-color:#087e9d}
-.composer input{background:#071b27;border-color:#1d6576}.btn{background:linear-gradient(135deg,#00eaff,#16cba9);color:#00151b;box-shadow:0 0 15px #00dfff33}.btn.secondary{background:#102a38;border-color:#216274;color:#c9faff;box-shadow:none}
-.settings,.panel,.smart-tools,.privacy-card{background:#071923;border-color:#174958}
-.panel h3,.smart-tools h3{color:#c9faff}.smart-grid button{background:#0a202b;border-color:#1c5665;color:#d8faff}
-.note{color:#7298a6}
-@media(max-width:430px){.hud-card strong{font-size:16px}.orb{width:128px;height:128px}.hero{padding-top:20px}.actions{grid-template-columns:repeat(4,1fr)}}
-
-
-/* === ALTAF AI: FULL SCREEN NEON COMMAND HUD === */
-:root{
- --bg:#02070d;--cyan:#00eaff;--mint:#00ffc3;--pink:#ff3d79;
- --panel:#071722;--line:#155466;--muted:#83aebb;--white:#eaffff;
-}
-html{background:#02070d}
-body{
- background:
-  radial-gradient(ellipse at 50% 34%,rgba(0,218,255,.18),transparent 38%),
-  radial-gradient(ellipse at 8% 82%,rgba(0,255,190,.09),transparent 30%),
-  #02070d!important;
- color:#eaffff!important;
-}
-.wrap{max-width:680px!important;padding:10px 12px calc(22px + env(safe-area-inset-bottom))!important}
-header{
- position:relative!important;top:auto!important;margin:0!important;
- padding:13px 10px!important;background:linear-gradient(90deg,#06131c,#081e2a,#06131c)!important;
- border:1px solid #12495a!important;border-radius:16px!important;
- box-shadow:0 0 25px #00dfff18,inset 0 0 20px #00dfff09!important;
-}
-.logo{width:44px!important;height:44px!important;border-radius:50%!important;
- background:radial-gradient(circle,#9effff,#00b9d8 40%,#063044 75%)!important;
- color:#00131a!important;box-shadow:0 0 18px #00eaff99!important}
-h1{font-size:20px!important;letter-spacing:2px!important;text-shadow:0 0 12px #00eaff88}
-header p{letter-spacing:2px!important;color:#79b9c9!important}
-.status{padding:7px 9px;border:1px solid #087c67;border-radius:30px;background:#06251f;color:#00ffc3!important}
-.hero{
- margin:13px 0 10px!important;padding:20px 12px 18px!important;
- border:1px solid #17677a!important;border-radius:22px!important;
- background:linear-gradient(155deg,rgba(5,31,45,.96),rgba(2,10,18,.98))!important;
- box-shadow:0 0 28px #00dfff18,inset 0 0 35px #00dfff0c!important;
- text-align:center!important;overflow:hidden;
-}
-.hero:after{content:"ALTAF • NEURAL CORE • ONLINE";display:block;margin:16px auto 0;
- width:max-content;max-width:100%;padding:6px 12px;border:1px solid #087c85;border-radius:30px;
- color:#71faff;font-size:9px;letter-spacing:2px;text-shadow:0 0 8px #00eaff}
-.hero h2{font-size:18px!important;letter-spacing:2px!important;color:#eaffff!important}
-.hero p{font-size:12px!important;color:#88b9c7!important}
-.orb{
- width:174px!important;height:174px!important;margin:2px auto 17px!important;
- font-size:0!important;border:1px solid #6affff!important;
- background:
-  radial-gradient(circle at 50% 50%,#eaffff 0 1%,#5affff 3%,#00c7f2 8%,#0875a5 19%,#06334d 37%,#03101a 63%)!important;
- box-shadow:0 0 0 7px #00eaff13,0 0 20px #00eaffcc,0 0 60px #00c8ff77,inset 0 0 35px #9affff99!important;
- animation:coreSpin 8s linear infinite,corePulse 2s ease-in-out infinite alternate!important;
-}
-.orb:before{inset:-12px!important;border:2px solid #00eaff!important;border-left-color:transparent!important;border-right-color:#00ffc3!important;transform:rotateX(68deg)!important}
-.orb:after{inset:-23px!important;border:1px dashed #00ffc3!important;transform:rotateY(68deg) rotateX(18deg)!important}
-@keyframes coreSpin{to{filter:hue-rotate(25deg)}}
-@keyframes corePulse{to{box-shadow:0 0 0 12px #00eaff0b,0 0 38px #00eaff,0 0 90px #00c8ff99,inset 0 0 40px #d5ffff}}
-.hud-grid{gap:8px!important;margin:10px 0 13px!important}
-.hud-card{
- min-height:82px!important;padding:12px!important;border-radius:14px!important;
- border:1px solid #176174!important;background:linear-gradient(145deg,#0a2634,#04111a)!important;
- box-shadow:inset 0 0 18px #00dfff0b,0 5px 16px #0008!important;position:relative;overflow:hidden;
-}
-.hud-card:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.hud-card:nth-child(2):after{background:var(--mint);box-shadow:0 0 10px var(--mint)}
-.hud-card:nth-child(3):after{background:var(--pink);box-shadow:0 0 10px var(--pink)}
-.hud-card:nth-child(4):after{background:#a78bfa;box-shadow:0 0 10px #a78bfa}
-.hud-card small{font-size:9px!important;letter-spacing:1.6px!important;color:#83b8c6!important}
-.hud-card strong{font-size:19px!important;color:#eaffff!important;text-shadow:0 0 12px #00dfff77!important}
-.actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:12px 0!important}
-.quick{
- min-width:0!important;min-height:74px!important;padding:10px 3px!important;
- display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;
- border:1px solid #176477!important;border-radius:13px!important;
- background:linear-gradient(150deg,#0b2936,#04121b)!important;
- color:#d9fbff!important;font-size:10px!important;box-shadow:inset 0 0 15px #00dfff0b!important;
-}
-.quick span{font-size:22px!important;color:#00eaff!important}
-.quick:active,.smart-grid button:active{transform:scale(.97);filter:brightness(1.4)}
-.assistant-tools{margin:8px 0!important}
-.assistant-tools button,.prompt-chips button{
- border:1px solid #155466!important;background:#071c28!important;color:#bcefff!important;border-radius:10px!important
-}
-#chat{
- min-height:230px!important;max-height:34vh!important;flex:initial!important;
- border:1px solid #155466!important;border-radius:16px!important;
- background:rgba(2,12,19,.88)!important;padding:12px!important;
-}
-.msg{font-size:14px!important}
-.bot{background:#092633!important;border-color:#15566b!important}
-.user{background:#063b4a!important;border-color:#087c91!important}
-.composer{position:relative!important;bottom:auto!important;margin:10px 0 0!important;padding:8px!important;
- border:1px solid #155466!important;border-radius:18px!important;background:#06151f!important}
-.composer input{background:#020c13!important;border:1px solid #1a5869!important;border-radius:13px!important}
-.btn{border-radius:13px!important;width:48px!important;height:48px!important;min-width:48px!important;
- background:linear-gradient(135deg,#00eaff,#00d3a5)!important;color:#00141b!important;box-shadow:0 0 15px #00dfff55!important}
-#mic{border:1px solid #00eaff!important;background:linear-gradient(145deg,#153f50,#061b27)!important;color:#9effff!important;box-shadow:0 0 15px #00dfff44!important}
-.settings,.panel,.smart-tools,.privacy-card{
- border:1px solid #155466!important;border-radius:15px!important;
- background:linear-gradient(145deg,#071d28,#041018)!important;color:#a8d7e2!important
-}
-.settings{padding:12px!important;gap:12px!important}
-.panel h3,.smart-tools h3{color:#c9faff!important;letter-spacing:1px}
-.searchrow input{background:#020c13!important;border-color:#1a5869!important}
-.media-buttons .btn.secondary,.btn.secondary{
- background:#0b2937!important;border:1px solid #176477!important;color:#bff7ff!important;box-shadow:none!important
-}
-.smart-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.smart-grid button{background:#082330!important;border-color:#176174!important;color:#d9fbff!important;border-radius:12px!important}
-.note{color:#6e9aa8!important}
-@media(max-width:390px){
- .orb{width:148px!important;height:148px!important}
- .hud-card{min-height:72px!important;padding:9px!important}
- .hud-card strong{font-size:16px!important}
- .quick{min-height:66px!important;font-size:9px!important}
- .smart-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-}
-@media(prefers-reduced-motion:reduce){.orb{animation:none!important}}
-
-
-/* === REFERENCE MATCH: HOLOGRAM VOICE ASSISTANT SCREEN === */
-html,body{min-height:100%;background:#02070d!important}
-body{
- background:
- radial-gradient(ellipse at 50% 43%,rgba(0,211,255,.25),transparent 34%),
- radial-gradient(ellipse at 50% 76%,rgba(0,120,190,.13),transparent 42%),
- #02060b!important;
- color:#f2ffff!important;overflow-x:hidden;
-}
-.wrap{max-width:520px!important;min-height:100svh!important;padding:10px 17px calc(18px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important}
-.topbar{display:flex!important;align-items:center!important;gap:10px!important;padding:7px 3px 12px!important;background:transparent!important;border:0!important;box-shadow:none!important}
-.brand-mark{width:37px;height:37px;border:1px solid #00eaff;border-radius:50%;display:grid;place-items:center;color:#b8ffff;font-size:19px;font-weight:800;text-shadow:0 0 12px #00eaff;box-shadow:0 0 18px #00dfff55,inset 0 0 12px #00dfff33}
-.brand-copy h1{font-size:15px!important;letter-spacing:3px!important;margin:0!important}
-.brand-copy p{font-size:8px!important;letter-spacing:2px!important;color:#6daebd!important}
-.top-status{margin-left:auto;color:#00ffc3!important;font-size:10px!important;letter-spacing:1px}
-.voice-screen{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
- margin:0!important;padding:7px 0 12px!important;min-height:0!important;flex:1 0 auto!important;
- background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
-.voice-screen:after{display:none!important}
-.greeting-pill{align-self:center;display:flex;align-items:center;gap:9px;padding:10px 15px;border:1.5px solid #d5faff;border-radius:30px;background:rgba(1,13,22,.72);box-shadow:0 0 16px #00dfff22;color:#eaffff;font-size:13px;font-weight:600;max-width:90%;margin:1px auto 8px}
-.pill-dot{color:#00eaff}.pill-arrow{margin-left:7px;color:#8cefff}
-.clock-line{width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 6px;color:#eaffff;font-size:17px;font-weight:700;letter-spacing:1px}
-.clock-date{font-size:9px;color:#7eb9c7;letter-spacing:2px}
-.core-stage{width:min(78vw,330px);height:min(78vw,330px);position:relative;display:grid;place-items:center;margin:3px auto 1px}
-.radar-ring{position:absolute;border-radius:50%;pointer-events:none}
-.ring-one{inset:2%;border:1px solid #00eaff55;box-shadow:0 0 18px #00eaff22}
-.ring-two{inset:8%;border:1px dashed #00eaff99;animation:radarSpin 24s linear infinite}
-.ring-three{inset:15%;border:1px solid #00ffc355;box-shadow:0 0 18px #00ffc322}
-@keyframes radarSpin{to{transform:rotate(360deg)}}
-.ring-one:before,.ring-one:after{content:"";position:absolute;left:50%;top:-5px;width:3px;height:12px;background:#00eaff;box-shadow:0 0 12px #00eaff}
-.ring-one:after{top:auto;bottom:-5px}
-.orb{position:relative!important;width:62%!important;height:62%!important;margin:0!important;border-radius:50%!important;font-size:0!important;
- background:radial-gradient(ellipse at 50% 42%,#cfffff 0 2%,#3af7ff 6%,#00a9e8 17%,#07527e 43%,#031724 70%)!important;
- border:1px solid #7affff!important;box-shadow:0 0 22px #00eaffdd,0 0 58px #00aaff99,inset 0 0 35px #aaffff99!important;
- animation:facePulse 2.8s ease-in-out infinite alternate!important;overflow:hidden}
-.orb:before{content:"";position:absolute;left:19%;top:33%;width:17%;height:8%;border-radius:50%;background:#eaffff;transform:rotate(22deg);box-shadow:0 0 14px #fff,0 0 25px #00eaff}
-.orb:after{content:"";position:absolute;right:19%;top:33%;width:17%;height:8%;border-radius:50%;background:#eaffff;transform:rotate(-22deg);box-shadow:0 0 14px #fff,0 0 25px #00eaff}
-.face-eye,.face-mouth{display:none}
-@keyframes facePulse{to{filter:brightness(1.35) saturate(1.3);box-shadow:0 0 32px #00eaff,0 0 75px #00aaffbb,inset 0 0 48px #dfffff}}
-.core-mic{position:absolute;z-index:5;left:50%;top:64%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:1px solid #00eaff66;background:rgba(0,10,23,.82);color:white;font-size:29px;box-shadow:0 0 22px #00dfff66;display:grid;place-items:center}
-.core-mic:active{transform:translate(-50%,-50%) scale(.94)}
-.core-audio{position:absolute;z-index:6;left:17%;top:49%;width:43px;height:43px;border-radius:50%;border:1px solid #00dfff55;background:rgba(0,10,23,.8);color:#caffff;font-size:17px;box-shadow:0 0 15px #00dfff44}
-.assistant-name{margin:0!important;font-size:28px!important;font-weight:800!important;letter-spacing:7px!important;color:#f1ffff!important;text-shadow:0 0 18px #00eaff55}
-.listen-state{margin:5px 0 8px!important;font-size:12px!important;letter-spacing:1px;color:#b8e9f2!important;display:flex;align-items:center;gap:8px}
-.state-dot{width:7px;height:7px;border-radius:50%;background:#00ffc3;box-shadow:0 0 10px #00ffc3;display:inline-block}
-.voice-wave{height:23px;display:flex;align-items:center;justify-content:center;gap:4px;margin:0 auto 9px}
-.voice-wave i{display:block;width:3px;height:7px;border-radius:4px;background:#00eaff;box-shadow:0 0 8px #00eaff;animation:wave 900ms ease-in-out infinite alternate}
-.voice-wave i:nth-child(3n){animation-delay:200ms}.voice-wave i:nth-child(2n){animation-delay:400ms}.voice-wave i:nth-child(4n){animation-delay:600ms}
-@keyframes wave{to{height:21px;background:#00ffc3}}
-.hud-grid{display:none!important}
-.privacy-card{display:none!important}
-.circle-actions{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:11px!important;margin:5px 0 12px!important;width:100%}
-.circle-actions .quick{min-height:66px!important;height:66px!important;border-radius:18px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px!important;
- background:rgba(8,20,31,.7)!important;border:1px solid #58748188!important;box-shadow:0 0 12px #00dfff12!important;color:#d9faff!important}
-.circle-actions .quick span{font-size:24px!important;color:#eaffff!important;line-height:1!important}
-.circle-actions .quick small{font-size:7px!important;letter-spacing:1px;color:#83b9c5}
-.assistant-tools{display:none!important}
-.prompt-chips{display:flex!important;overflow-x:auto!important;gap:7px!important;margin:0 0 8px!important;max-width:100%;padding:2px 0}
-.prompt-chips button{white-space:nowrap!important;font-size:10px!important;padding:7px 10px!important}
-#chat{min-height:68px!important;max-height:150px!important;flex:0 0 auto!important;padding:9px!important;border:1px solid #174b5c!important;border-radius:14px!important;background:rgba(2,12,20,.72)!important}
-.msg{font-size:12px!important;padding:8px 10px!important}
-.composer{display:flex!important;align-items:center!important;gap:8px!important;margin:9px 0 8px!important;padding:6px!important;border:1px solid #426270!important;border-radius:28px!important;background:rgba(3,12,20,.9)!important}
-.composer input{border:0!important;background:transparent!important;font-size:13px!important;padding:11px!important}
-.composer .btn{width:40px!important;height:40px!important;min-width:40px!important;border-radius:50%!important}
-.settings{display:none!important}
-.panel,.smart-tools{margin-top:9px!important}
-.note{font-size:9px!important}
-@media(min-height:780px){.core-stage{width:min(83vw,365px);height:min(83vw,365px)}}
-@media(max-height:700px){.core-stage{width:min(65vw,260px);height:min(65vw,260px)}.voice-screen{padding-top:2px!important}.assistant-name{font-size:23px!important}}
-
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="topbar"><div class="brand-mark">A</div><div class="brand-copy"><h1>ALTAF AI</h1><p>PERSONAL VOICE ASSISTANT</p></div><div class="top-status" id="status">● READY</div></header>
-<section class="hero voice-screen">
-  <div class="greeting-pill"><span class="pill-dot">✦</span><span id="greetingText">Hey Altaf, kya haal hai?</span><span class="pill-arrow">⌄</span></div>
-  <div class="clock-line"><span id="heroClock">08:41</span><span class="clock-date" id="heroDate">MON • READY</span></div>
-  <div class="core-stage">
-    <div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div>
-    <div class="orb"><span class="face-eye eye-left"></span><span class="face-eye eye-right"></span><span class="face-mouth"></span></div>
-    <button id="mic" class="core-mic" aria-label="Start voice listening">▶</button>
-    <button id="readLast" class="core-audio" aria-label="Read last reply">◖))</button>
-  </div>
-  <h2 class="assistant-name">ALTAF AI</h2>
-  <p class="listen-state" id="listenState"><span class="state-dot"></span> Ready when you are...</p>
-  <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</section>
-<div class="hud-grid" aria-label="Assistant status dashboard">
- <div class="hud-card"><small>Local time</small><strong id="hudClock">--:--</strong></div>
- <div class="hud-card"><small>System</small><strong class="green" id="hudStatus">STANDBY</strong></div>
- <div class="hud-card"><small>Battery</small><strong id="hudBattery">Browser check</strong></div>
- <div class="hud-card"><small>Voice link</small><strong id="hudVoice">READY</strong></div>
-</div>
+<header><div class="logo">✦</div><div><h1>ALTAF AI</h1><p>PERSONAL AI • JARVIS MODE</p></div><div class="status" id="status">● READY</div></header>
+<section class="hero"><div class="orb">✧</div><h2>Assalamualaikum! 👋</h2><p>Main Altaf AI hoon. Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.</p></section>
 
 <div class="privacy-card" role="note" aria-label="Privacy mode">
   <div class="privacy-title">🔒 Privacy Mode: ON</div>
@@ -338,17 +107,17 @@ body{
   Location sirf tab milegi jab aap Location button/command use karke permission denge.
 </div>
 
-<div class="actions circle-actions">
-<button class="quick" data-action="location"><span>⌖</span><small>LOCATION</small></button>
-<button class="quick" data-action="youtube"><span>▷</span><small>YOUTUBE</small></button>
-<button class="quick" data-action="instagram"><span>◎</span><small>INSTAGRAM</small></button>
-<button class="quick" data-action="time"><span>◷</span><small>TIME</small></button>
+<div class="actions">
+<button class="quick" data-action="youtube"><span>▶️</span>YouTube</button>
+<button class="quick" data-action="instagram"><span>📸</span>Instagram</button>
+<button class="quick" data-action="time"><span>🕒</span>Time</button>
+<button class="quick" data-action="location"><span>📍</span>Location</button>
 </div>
 
 <div class="assistant-tools" id="assistantTools">
   <button type="button" id="newChat">＋ New chat</button>
   <button type="button" id="copyLast">▣ Copy reply</button>
-  
+  <button type="button" id="readLast">🔊 Read aloud</button>
   <button type="button" id="clearChat">⌫ Clear</button>
 </div>
 <div class="prompt-chips" aria-label="Try asking">
@@ -358,11 +127,11 @@ body{
   <button type="button" data-prompt="Mujhe ek creative idea do">💡 Ideas</button>
 </div>
 <div id="chat" class="chat" aria-live="polite"><div class="msg bot">Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.</div></div>
-<div class="composer"><input id="prompt" placeholder="Kuch bhi poochiye..." autocomplete="off" maxlength="4000"><button id="send" class="btn" aria-label="Send">➤</button></div>
+<div class="composer"><button id="mic" class="btn secondary" aria-label="Start voice">🎙️</button><input id="prompt" placeholder="Message Altaf AI..." autocomplete="off"><button id="send" class="btn" aria-label="Send">➤</button></div>
 <div class="settings">
 <label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label>
 <label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label>
-<label><input id="ultronMode" type="checkbox" checked> Ultron-inspired futuristic style</label>
+<label><input id="ultronMode" type="checkbox" checked> Ultron-inspired style</label>
 <label>Voice language <select id="voiceLang"><option value="auto">Auto match</option><option value="hi-IN">Hindi</option><option value="en-IN">English</option><option value="ur-PK">Urdu</option></select></label>
 <label><input id="autoListen" type="checkbox" checked> Automatic voice conversation (mic ek baar start karein)</label>
 </div>
@@ -395,24 +164,14 @@ body{
 /* PRIVACY NOTE: This page does not request camera, screen-capture, gallery, or file access. */
 
 /* Existing Altaf AI backend connection retained */
-const AI_API_URL='https://altaf-ai-backend.khanaltaf47884.workers.dev';
+const _nativeFetch=window.fetch.bind(window);
+window.fetch=(url,options)=>_nativeFetch(url==='/api/chat'?'https://altaf-ai-backend.khanaltaf47884.workers.dev':url,options);
 
 const chat=document.getElementById('chat'),input=document.getElementById('prompt'),send=document.getElementById('send'),mic=document.getElementById('mic');
 const statusEl=document.getElementById('status');
 let history=[],recognition=null,isListening=false,manualStop=false,lastCoords=null;
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-function setStatus(s){
-  statusEl.textContent='● '+s.toUpperCase();
-  const ls=document.getElementById('listenState');
-  if(ls) ls.innerHTML='<span class="state-dot"></span> '+(s.toLowerCase().includes('listen')?'I am listening...':s.toLowerCase().includes('think')?'Thinking...':s.toLowerCase().includes('speak')?'Speaking...':'Ready when you are...');
-}
-function updateHeroClock(){
- const now=new Date(),clock=document.getElementById('heroClock'),date=document.getElementById('heroDate'),g=document.getElementById('greetingText');
- if(clock) clock.textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
- if(date) date.textContent=now.toLocaleDateString([], {weekday:'short',day:'2-digit',month:'short'}).toUpperCase();
- if(g){const h=now.getHours();g.textContent=h<12?'Good morning, Altaf!':h<17?'Good afternoon, Altaf!':'Good evening, Altaf!';}
-}
-updateHeroClock();setInterval(updateHeroClock,30000);
+function setStatus(s){statusEl.textContent='● '+s.toUpperCase()}
 function bubble(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 
 let lastUserLanguage='hi';
@@ -443,8 +202,7 @@ function languageInstruction(text){
   const rude=/\b(gaali|gali|madarchod|bhenchod|behenchod|chutiya|mc|bc|fuck|shit|idiot|stupid|asshole)\b/i.test(text);
   return 'LANGUAGE AND TONE INSTRUCTION: '+styles[lang]+
     (rude?' The user is using abusive/profane language. You may respond in a similarly casual, firm, mildly slangy tone if appropriate, but do not use hateful slurs, threats, or degrading attacks. Keep it playful or assertive and do not escalate.':' Keep the tone natural and match the user’s level of formality.')+
-    (document.getElementById('ultronMode')?.checked?' Use an original Ultron-inspired assistant personality: calm, highly intelligent, precise, confident, analytical and futuristic. Be respectful, helpful and concise. Never threaten, intimidate or claim control over devices or people.':'')+
-    ' Do not announce that you are detecting language. Answer the actual request.\n\nUSER MESSAGE: '+text;
+    ' Do not announce that you are detecting language. Answer the actual request.\\n\\nUSER MESSAGE: '+text;
 }
 function speechLocale(){
   const chosen=document.getElementById('voiceLang')?.value||'auto';
@@ -466,10 +224,9 @@ function speak(text,onDone){
   u.lang=speechLocale();
   const v=pickVoice();
   if(v)u.voice=v;
-  const futuristic=document.getElementById('ultronMode')?.checked;
-  u.rate=futuristic?.94:.90;
-  u.pitch=futuristic?.86:1.04;
-  u.volume=1.0;
+  const ultra=document.getElementById('ultronMode')?.checked;
+  u.rate=ultra?.88:.96;
+  u.pitch=ultra?.72:1.08;
   u.onend=()=>{if(onDone)onDone();};
   u.onerror=()=>{if(onDone)onDone();};
   speechSynthesis.speak(u);
@@ -482,7 +239,7 @@ function startRecognition(){
     recognition=new SpeechRecognition();
     recognition.lang=(document.getElementById('voiceLang')?.value||'auto')==='auto'?'hi-IN':document.getElementById('voiceLang').value; recognition.interimResults=false; recognition.maxAlternatives=1;
     recognition.onstart=()=>{recognitionStarting=false;isListening=true;mic.textContent='🔴';setStatus('Listening');};
-    recognition.onresult=e=>{const heard=e.results[e.results.length-1][0].transcript;input.value=heard;ask(heard);};
+    recognition.onresult=e=>{const heard=e.results[e.results.length-1][0].transcript;input.value=heard;const lang=detectLanguage(heard);if(document.getElementById('voiceLang').value==='auto')recognition.lang=lang==='en'?'en-IN':lang==='ur'?'ur-PK':'hi-IN';ask(heard);};
     recognition.onerror=e=>{recognitionStarting=false;if(e.error!=='no-speech'&&e.error!=='aborted'){bubble('Mic error: '+e.error+'. Chrome site settings mein microphone permission allow karein.');document.getElementById('autoListen').checked=false;}};
     recognition.onend=()=>{recognitionStarting=false;isListening=false;mic.textContent='🎙️';if(document.getElementById('autoListen').checked&&!manualStop&&!assistantBusy){setTimeout(()=>{if(!isListening&&!recognitionStarting&&!assistantBusy&&document.getElementById('autoListen').checked)startRecognition();},900);}else if(!assistantBusy)setStatus('Ready');};
   }
@@ -509,23 +266,8 @@ async function ask(text){
  send.disabled=true;setStatus('Thinking');
  let answer='';
  try{
-  if(text.length>4000) throw new Error('Message bahut lamba hai. 4000 characters ke andar bhejein.');
-  const controller=new AbortController();
-  const timeoutId=setTimeout(()=>controller.abort(),25000);
-  let responseText='';
-  let r;
-  try {
-   r=await fetch(AI_API_URL+'/api/chat',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({message:languageInstruction(text),messages:history,language:detectLanguage(text)}),
-    mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal
-   });
-   responseText=await r.text();
-  } finally { clearTimeout(timeoutId); }
-  if(responseText.length>200000) throw new Error('AI response bahut badi hai; request rok di gayi.');
-  let data;
-  try { data=JSON.parse(responseText); } catch(_e) { throw new Error('AI server ne valid JSON response nahi diya.'); }
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:languageInstruction(text),messages:history,language:detectLanguage(text)})});
+  const data=await r.json();
   if(!r.ok)throw new Error(data.error||('Server error '+r.status));
   answer=data.reply||data.response||data.message||'Mujhe jawab nahi mila.';
   wait.textContent=answer;
@@ -545,14 +287,7 @@ async function ask(text){
  }
 }
 send.addEventListener('click',()=>ask(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
-function getLocation(){if(!navigator.geolocation){bubble('Is browser mein Location available nahi hai.');return}document.getElementById('locText').textContent='Location permission ka intezar…';navigator.geolocation.getCurrentPosition(p=>{lastCoords={lat:p.coords.latitude,lon:p.coords.longitude};const url=`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`;const locBox=document.getElementById('locText');
-locBox.textContent='Location mil gayi. ';
-const mapLink=document.createElement('a');
-mapLink.textContent='Google Maps par dekhein';
-mapLink.href=url;
-mapLink.target='_blank';
-mapLink.rel='noopener noreferrer';
-locBox.appendChild(mapLink);bubble('Aapki location mil gayi hai. Google Maps button se map khol sakte hain.');speak('Aapki location mil gayi hai.')},e=>{const msg=e.code===1?'Location permission deny hui. Browser settings mein allow karein.':'Location nahi mil saki. GPS aur internet check karein.';document.getElementById('locText').textContent=msg;bubble(msg)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+function getLocation(){if(!navigator.geolocation){bubble('Is browser mein Location available nahi hai.');return}document.getElementById('locText').textContent='Location permission ka intezar…';navigator.geolocation.getCurrentPosition(p=>{lastCoords={lat:p.coords.latitude,lon:p.coords.longitude};const url=`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`;document.getElementById('locText').innerHTML='Location mil gayi. <a target="_blank" rel="noopener" href="'+url+'">Google Maps par dekhein</a>';bubble('Aapki location mil gayi hai. Google Maps button se map khol sakte hain.');speak('Aapki location mil gayi hai.')},e=>{const msg=e.code===1?'Location permission deny hui. Browser settings mein allow karein.':'Location nahi mil saki. GPS aur internet check karein.';document.getElementById('locText').textContent=msg;bubble(msg)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 function mediaSearch(kind){
  const q=document.getElementById('mediaQuery').value.trim();
  if(!q){bubble('Pehle song ya video ka naam likhein.');document.getElementById('mediaQuery').focus();return;}
@@ -560,13 +295,13 @@ function mediaSearch(kind){
  const url='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
  document.getElementById('playerWrap').style.display='none';
  bubble((kind==='music'?'Gaane':'Video')+' ke YouTube results khol raha hoon: '+q);
- const tab=window.open(url,'_blank','noopener,noreferrer');
+ const tab=window.open(url,'_blank');
  if(!tab) window.location.href=url;
  speak((kind==='music'?'Gaane':'Video')+' ke results khol raha hoon.');
 }
-document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;if(a==='youtube')window.open('https://www.youtube.com/','_blank','noopener,noreferrer');if(a==='instagram')window.open('https://www.instagram.com/','_blank','noopener,noreferrer');if(a==='time'){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.')}if(a==='location')getLocation()}));
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;if(a==='youtube')window.open('https://www.youtube.com/','_blank');if(a==='instagram')window.open('https://www.instagram.com/','_blank');if(a==='time'){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.')}if(a==='location')getLocation()}));
 document.getElementById('getLocation').onclick=getLocation;
-document.getElementById('openMap').onclick=()=>window.open(lastCoords?`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`:'https://www.google.com/maps','_blank','noopener,noreferrer');
+document.getElementById('openMap').onclick=()=>window.open(lastCoords?`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`:'https://www.google.com/maps','_blank');
 document.getElementById('mediaSearch').onclick=()=>mediaSearch('video');
 document.getElementById('musicSearch').onclick=()=>mediaSearch('music');
 document.getElementById('videoSearch').onclick=()=>mediaSearch('video');
@@ -575,7 +310,65 @@ document.getElementById('autoListen').addEventListener('change',e=>{
  else{manualStop=true;if(recognition&&isListening){try{recognition.stop()}catch(err){}}bubble('Voice mode off.');}
 });
 
-function handleCommand(text){const q=text.toLowerCase();if(/^(time|samay|समय|टाइम)$/.test(q)){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.');return true}if(/location|लोकेशन|meri jagah|मेरी जगह/.test(q)){getLocation();return true}if(/youtube kholo|open youtube|यूट्यूब खोलो/.test(q)){window.open('https://www.youtube.com/','_blank','noopener,noreferrer');return true}if(/instagram kholo|open instagram|इंस्टाग्राम खोलो/.test(q)){window.open('https://www.instagram.com/','_blank','noopener,noreferrer');return true}if(/music|song|गाना|गाने|म्यूजिक/.test(q)){document.getElementById('mediaQuery').value=text;const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text+' official audio song');window.location.href=u;return true}if(/video|वीडियो/.test(q)){const u='https://www.youtube.com/results?search_query='+encodeURIComponent(text);window.location.href=u;return true}return false}
+function openExternal(url){
+  const w=window.open(url,'_blank','noopener');
+  if(!w) window.location.href=url;
+}
+function extractAfter(text, words){
+  const low=text.toLowerCase();
+  for(const word of words){const i=low.indexOf(word);if(i>=0)return text.slice(i+word.length).replace(/^[\s:,-]+/,'').trim();}
+  return '';
+}
+function handleCommand(text){
+ const q=text.toLowerCase().trim();
+ const say=(m)=>{bubble(m);speak(m);};
+ if(/^(time|samay|समय|टाइम|kitne baje|क्या समय|वक्त बताओ)$/.test(q)||/(time|samay|समय|टाइम).*(batao|बताओ|what time)/.test(q)){
+  const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});say('Abhi '+t+' hai.');return true;
+ }
+ if(/location|लोकेशन|meri jagah|मेरी जगह|where am i/.test(q)){getLocation();return true;}
+ if(/youtube|यूट्यूब/.test(q)){
+  const term=extractAfter(text,['youtube par search karo','youtube pe search karo','youtube search','यूट्यूब पर सर्च करो','यूट्यूब पर','youtube kholo','open youtube','यूट्यूब खोलो']);
+  if(/search|सर्च|dhundo|ढूंढ/.test(q)||term){const query=term||text.replace(/youtube|यूट्यूब|search|सर्च|par|pe|karo|करो/ig,'').trim();openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(query||'trending videos'));say('YouTube par '+(query||'videos')+' search kar raha hoon.');}
+  else{openExternal('https://www.youtube.com/');say('YouTube khol raha hoon.');}return true;
+ }
+ if(/instagram|इंस्टाग्राम/.test(q)){
+  const term=extractAfter(text,['instagram par search karo','instagram pe search karo','instagram search','इंस्टाग्राम पर सर्च करो','instagram kholo','open instagram','इंस्टाग्राम खोलो']);
+  if(/search|सर्च|dhundo|ढूंढ/.test(q)||term){const query=term||text.replace(/instagram|इंस्टाग्राम|search|सर्च|par|pe|karo|करो/ig,'').trim();openExternal('https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(query));say('Instagram search khol raha hoon.');}
+  else{openExternal('https://www.instagram.com/');say('Instagram khol raha hoon.');}return true;
+ }
+ if(/^(calculator|calc|गणना|कैलकुलेटर) खोलो?$/.test(q)||/(calculate|hisab|गिनती|जोड़|multiply|plus|minus|divided|into)/.test(q)){
+  const expr=text.replace(/(calculate|calculator|hisab|kitna|hoga|jodo|जोड़ो|गुणा|भाग|कितना|है|please)/ig,'').replace(/plus/ig,'+').replace(/minus/ig,'-').replace(/into|multiply by/ig,'*').replace(/divided by/ig,'/').replace(/x/ig,'*').trim();
+  try{const result=calcExpression(expr);say('Jawab '+result+' hai.');}catch(e){say('Calculator khol raha hoon. Aap hisaab likh sakte hain: 125 * 4 + 20.');}
+  return true;
+ }
+ if(/battery|बैटरी|charge kitna/.test(q)){
+  document.getElementById('batteryTool').click();return true;
+ }
+ if(/weather|mausam|मौसम/.test(q)){openExternal('https://www.google.com/search?q='+encodeURIComponent('weather today '+text));say('Mausam ki jaankari khol raha hoon.');return true;}
+ if(/news|khabar|खबर|समाचार/.test(q)){openExternal('https://news.google.com/');say('Latest news khol raha hoon.');return true;}
+ if(/song|music|gaana|gana|गाना|गाने|म्यूजिक/.test(q)){
+  const query=extractAfter(text,['song search karo','song chalao','music chalao','gaana chalao','gana chalao','गाना चलाओ','गाने चलाओ'])||text;
+  openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(query+' official audio'));say('Gaane search kar raha hoon.');return true;
+ }
+ if(/video|वीडियो/.test(q)&&/(chalao|play|search|dikhao|खोलो)/.test(q)){openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(text));say('Video search khol raha hoon.');return true;}
+ if(/photo|picture|pic|फोटो|तस्वीर/.test(q)&&/(edit|editing|sudhar|बदल|सजाओ|बनाओ)/.test(q)){
+  say('Photo editor khol raha hoon. Apni photo editor mein khud select karein; photo yahan upload nahi hoti.');openExternal('https://www.photopea.com/');return true;
+ }
+ if(/video edit|वीडियो एडिट/.test(q)){say('Video editor khol raha hoon.');openExternal('https://www.canva.com/video-editor/');return true;}
+ if(/call|phone lagao|फोन लगाओ|कॉल करो|call karo|dial/.test(q)){
+  const number=(text.match(/(?:\+?\d[\d\s-]{5,}\d)/)||[])[0];
+  if(number){const clean=number.replace(/[\s-]/g,'');if(confirm('Is number par call karne ke liye dialer kholun? '+clean)){window.location.href='tel:'+clean;}return true;}
+  const contact=extractAfter(text,['call karo','call kar','phone lagao','कॉल करो','फोन लगाओ','dial']) || ((text.match(/^(.+?)\s+ko\s+call/i)||[])[1]) || ((text.match(/call\s+(.+)$/i)||[])[1]);
+  const who=(contact||'contact').replace(/\b(please|now|abhi|karo|kar do)\b/ig,'').trim()||'contact';
+  const n=prompt(who+' ka phone number enter karein. Browser contacts ko khud nahi padh sakta:');
+  if(n&&/^\+?[0-9][0-9 -]{5,17}$/.test(n.trim())){if(confirm(who+' ko call karne ke liye dialer kholun?'))window.location.href='tel:'+n.replace(/[ -]/g,'');}
+  else if(n)say('Valid phone number enter karein.');
+  return true;
+ }
+ if(/alarm|timer|reminder|अलार्म|टाइमर/.test(q)){document.getElementById('alarmTool').click();return true;}
+ if(/photo editor|फोटो एडिटर/.test(q)){openExternal('https://www.photopea.com/');say('Photo editor khol raha hoon.');return true;}
+ return false;
+}
 const originalAsk=ask;ask=async function(text){if(!text.trim())return;if(handleCommand(text)){bubble(text,'user');input.value='';return}return originalAsk(text)};
 
 // Professional chat helpers: local chat history stays on this device.
@@ -611,21 +404,11 @@ document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click'
 // Smart tools: calculator, battery, timer, call and online utilities.
 const smartResult=document.getElementById('smartResult');
 function calcExpression(expr){
-  const s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'').replace(/\s+/g,'');
-  if(!s || s.length>120 || !/^[0-9+\-*/().%]+$/.test(s)) throw new Error('Sirf numbers aur + - * / % brackets use karein.');
-  let i=0;
-  function number(){
-    if(s[i]==='+'){i++;return number();}
-    if(s[i]==='-'){i++;return -number();}
-    if(s[i]==='('){i++;const v=addSub();if(s[i]!==')')throw new Error('Bracket check karein.');i++;return v;}
-    const m=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)/);
-    if(!m)throw new Error('Hisab ka format check karein.');
-    i+=m[0].length;return Number(m[0]);
-  }
-  function mulDiv(){let v=number();while(i<s.length&&'*/%'.includes(s[i])){const op=s[i++],r=number();if((op==='/'||op==='%')&&r===0)throw new Error('Zero se divide nahi kar sakte.');v=op==='*'?v*r:op==='/'?v/r:v%r;}return v;}
-  function addSub(){let v=mulDiv();while(i<s.length&&(s[i]==='+'||s[i]==='-')){const op=s[i++],r=mulDiv();v=op==='+'?v+r:v-r;}return v;}
-  const value=addSub();
-  if(i!==s.length||!Number.isFinite(value))throw new Error('Hisab solve nahi hua.');
+  const s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'').trim();
+  if(!s || !/^[0-9+\-*/().%\s]+$/.test(s)) throw new Error('Sirf numbers aur + - * / % brackets use karein.');
+  // Evaluate only a strictly validated arithmetic expression.
+  const value=Function('"use strict";return ('+s+')')();
+  if(typeof value!=='number'||!Number.isFinite(value)) throw new Error('Hisab solve nahi hua.');
   return value;
 }
 document.getElementById('calcTool').onclick=()=>{
@@ -649,24 +432,12 @@ document.getElementById('callTool').onclick=()=>{
   if(!/^\+?[0-9][0-9 -]{5,17}$/.test(n)){smartResult.textContent='Valid phone number enter karein.';return;}
   if(confirm('Is number par phone dialer kholna hai? '+n)){location.href='tel:'+n.replace(/[ -]/g,'');}
 };
-document.getElementById('weatherTool').onclick=()=>window.open('https://www.google.com/search?q=weather+today','_blank','noopener,noreferrer');
-document.getElementById('newsTool').onclick=()=>window.open('https://news.google.com/','_blank','noopener,noreferrer');
-document.getElementById('photoTool').onclick=()=>window.open('https://www.canva.com/photo-editor/','_blank','noopener,noreferrer');
-document.getElementById('videoEditTool').onclick=()=>window.open('https://www.capcut.com/','_blank','noopener,noreferrer');
+document.getElementById('weatherTool').onclick=()=>window.open('https://www.google.com/search?q=weather+today','_blank','noopener');
+document.getElementById('newsTool').onclick=()=>window.open('https://news.google.com/','_blank','noopener');
+document.getElementById('photoTool').onclick=()=>window.open('https://www.canva.com/photo-editor/','_blank','noopener');
+document.getElementById('videoEditTool').onclick=()=>window.open('https://www.capcut.com/','_blank','noopener');
 
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
-
-// Live HUD indicators (only browser-provided information; no hidden device access).
-(function(){
- const clock=document.getElementById('hudClock'),state=document.getElementById('hudStatus'),voice=document.getElementById('hudVoice'),battery=document.getElementById('hudBattery');
- function tick(){if(clock)clock.textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());}
- tick();setInterval(tick,1000);
- if(voice)voice.textContent=(window.SpeechRecognition||window.webkitSpeechRecognition)?'VOICE READY':'VOICE LIMITED';
- if(state)state.textContent='SYSTEM READY';
- if(navigator.getBattery){navigator.getBattery().then(b=>{const show=()=>{if(battery)battery.textContent=Math.round(b.level*100)+'%'+(b.charging?' • CHARGING':'');};show();b.addEventListener('levelchange',show);b.addEventListener('chargingchange',show);}).catch(()=>{if(battery)battery.textContent='Unavailable';});}
- else if(battery)battery.textContent='Not supported';
-})();
-
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
