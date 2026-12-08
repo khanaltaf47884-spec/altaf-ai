@@ -9,436 +9,1618 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="ALTAF AI - Your personal Hindi and English voice assistant">
+<meta name="description" content="ALTAF AI - Emotional & Self-Adapting Personal Voice Assistant">
 <title>ALTAF AI — Personal Assistant</title>
 <style>
-:root{color-scheme:dark;--bg:#071225;--panel:#101e36;--line:#263b5d;--cyan:#52dcff;--muted:#9aacc8;--white:#f4f8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#17365b 0,#071225 48%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);min-height:100vh}
-.wrap{max-width:820px;margin:auto;padding:18px 14px calc(22px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;gap:12px;padding:8px 2px 18px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#1c597c,#18254b);display:grid;place-items:center;border:1px solid #54dfff88;font-size:25px;box-shadow:0 0 25px #32cfff22}
-h1{font-size:20px;margin:0;letter-spacing:1.5px}header p{margin:3px 0 0;color:var(--muted);font-size:12px}.status{margin-left:auto;color:#81efc2;font-size:11px}
-.hero{border:1px solid var(--line);background:linear-gradient(145deg,#122744dd,#0c1830);border-radius:24px;padding:20px 16px;text-align:center}
-.orb{width:94px;height:94px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 35% 25%,#4ce5ff,#235a91 55%,#172447);box-shadow:0 0 0 8px #52dcff12,0 0 35px #52dcff44;animation:glow 3s infinite alternate}
-@keyframes glow{to{box-shadow:0 0 0 12px #52dcff0c,0 0 48px #52dcff66}}
-.hero h2{font-size:22px;margin:0}.hero p{color:var(--muted);margin:6px 0 0;font-size:13px}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-.quick{border:1px solid var(--line);border-radius:14px;background:#101e36;color:#dceaff;padding:12px 5px;font-size:12px;min-height:66px}
-.quick span{display:block;font-size:20px;margin-bottom:4px}
-.chat{height:min(38vh,390px);min-height:220px;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#09162a99;padding:12px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:11px 13px;border-radius:16px;line-height:1.45;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot{align-self:flex-start;background:#142946;border:1px solid #284466}.user{align-self:flex-end;background:#07506a;border:1px solid #1683a3}
-.composer{display:flex;gap:8px;margin-top:10px}.composer input,.searchrow input{min-width:0;flex:1;background:#101e36;border:1px solid var(--line);border-radius:16px;color:white;padding:14px;font-size:15px;outline:none}
-.btn{border:0;border-radius:15px;background:linear-gradient(135deg,#2bc7ec,#3989e8);color:#031323;font-weight:700;padding:0 15px;font-size:17px;min-width:50px}
-.btn.secondary{background:#172a48;color:#d9f5ff;border:1px solid #345477}
-.settings{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 2px}
-select{background:#142640;color:white;border:1px solid var(--line);padding:7px;border-radius:9px}
-.panel{border:1px solid var(--line);background:#101e36cc;border-radius:18px;padding:14px;margin-top:13px}
-.panel h3{font-size:15px;margin:0 0 10px}.searchrow{display:flex;gap:8px}.searchrow input{padding:11px;font-size:14px}
-.media-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.media-buttons button{flex:1;min-width:120px}
-#playerWrap{display:none;margin-top:12px;aspect-ratio:16/9;background:#02060b;border-radius:12px;overflow:hidden}#player{width:100%;height:100%;border:0}
-#locText{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
-.note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
-@media(max-width:430px){.actions{grid-template-columns:repeat(4,1fr)}.quick{font-size:10px}.quick span{font-size:18px}.settings{font-size:11px}}
+:root{color-scheme:dark;--bg:#080d18;--panel:#0d1728;--line:#23334d;--cyan:#52dcff;--muted:#9aacc8;--white:#edf3ff;--ok:#81efc2;--warn:#ffd166;--rose:#ff7aa2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);min-height:100vh}
+.wrap{max-width:940px;min-height:100vh;margin:auto;padding:0 14px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 
-.privacy-card{margin:12px 0;padding:12px 14px;border:1px solid #29415f;border-radius:16px;background:#102039;color:#c8d8ee;font-size:13px;line-height:1.5}
-.privacy-card strong{color:#65e1ff}
-.privacy-card .privacy-title{font-size:15px;font-weight:800;margin-bottom:4px;color:#f4f8ff}
+header{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:12px;margin:0 -14px;padding:13px 16px;background:#080d18ed;backdrop-filter:blur(16px);border-bottom:1px solid #1e2a40}
+.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#1c597c,#18254b);display:grid;place-items:center;border:1px solid #54dfff88;font-size:22px;box-shadow:0 0 25px #32cfff22}
+h1{font-size:19px;margin:0;letter-spacing:.5px}
+header p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.status{margin-left:auto;color:var(--ok);font-size:11px;font-weight:700;white-space:nowrap}
 
+.hero{padding:22px 8px 12px;text-align:left}
+.hero h2{font-size:25px;margin:0;letter-spacing:-.4px}
+.hero p{color:var(--muted);margin:6px 0 0;font-size:14px;line-height:1.55}
 
-/* Gemini / ChatGPT-inspired conversation layout */
-body{background:#080d18;color:#edf3ff}
-.wrap{max-width:900px;min-height:100vh;padding:0 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-header{position:sticky;top:0;z-index:5;margin:0 -14px;padding:13px 16px;background:#080d18ed;backdrop-filter:blur(16px);border-bottom:1px solid #1e2a40}
-.logo{width:40px;height:40px;border-radius:14px}
-h1{font-size:19px;letter-spacing:.5px}
-header p{font-size:11px}
-.status{font-size:10px}
-.hero{border:0;background:transparent;padding:28px 8px 18px;text-align:left;border-radius:0}
-.orb{display:none}
-.hero h2{font-size:25px;letter-spacing:-.5px}
-.hero p{font-size:14px;line-height:1.55}
-.privacy-card{order:8;margin:14px 0 4px;padding:9px 12px;font-size:11px;background:#0d1728;border-color:#1d2b42}
-.privacy-card .privacy-title{font-size:12px}
-.actions{order:2;display:flex;overflow-x:auto;gap:8px;margin:2px 0 12px;padding:2px 0 8px;scrollbar-width:none}
+.actions{order:2;display:flex;overflow-x:auto;gap:8px;margin:2px 0 10px;padding:2px 0 6px;scrollbar-width:none}
 .actions::-webkit-scrollbar{display:none}
-.quick{white-space:nowrap;min-height:42px;padding:8px 12px;border-radius:999px;font-size:12px;display:flex;align-items:center;gap:7px;background:#111c2e}
-.quick span{display:inline;font-size:15px;margin:0}
-#chat{order:3;flex:1;height:auto;min-height:42vh;max-height:none;overflow-y:auto;border:0;border-radius:0;background:transparent;padding:8px 2px 18px;gap:18px}
-.msg{max-width:92%;padding:13px 15px;border-radius:19px;font-size:15px;line-height:1.6}
-.bot{align-self:flex-start;background:#111c2e;border:1px solid #26354d;border-bottom-left-radius:7px}
-.user{align-self:flex-end;background:#173d59;border:1px solid #245777;border-bottom-right-radius:7px}
-.composer{order:4;position:sticky;bottom:0;z-index:4;margin:8px -2px 0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#080d1800,#080d18 18%)}
-.composer input{background:#121d2e;border:1px solid #2b3b55;border-radius:26px;padding:15px 16px;font-size:15px}
-.btn{border-radius:50%;min-width:50px;width:50px;height:50px;padding:0;display:grid;place-items:center}
-.btn.secondary{background:#17243a;border-color:#344967}
-.settings{order:5;margin:10px 2px 14px;padding:10px 12px;border:1px solid #1f2d43;border-radius:15px;background:#0d1728}
-.panel{order:6;background:#0d1728;border-color:#23334d;border-radius:18px}
-.note{order:9}
-@media(min-width:700px){#chat{min-height:48vh}.hero{padding-top:36px}.hero h2{font-size:29px}}
-@media(max-width:430px){.wrap{padding-left:12px;padding-right:12px}.hero{padding-top:23px}.hero h2{font-size:23px}.msg{max-width:95%;font-size:14px}.actions{margin-top:0}.quick{font-size:11px}}
+.quick{border:1px solid var(--line);border-radius:999px;background:#111c2e;color:#dceaff;padding:8px 13px;font-size:12px;min-height:40px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.quick span{font-size:15px}
 
+.assistant-tools{order:2;display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.assistant-tools button,.prompt-chips button,.mini-btn{border:1px solid #293b56;background:#101b2c;color:#cbd9ee;border-radius:12px;padding:8px 11px;font-size:12px;cursor:pointer}
+.assistant-tools button:hover,.prompt-chips button:hover,.quick:hover,.smart-grid button:hover,.mini-btn:hover{border-color:#3b5880}
+.quick:active,.btn:active,.assistant-tools button:active,.prompt-chips button:active,.smart-grid button:active,.mini-btn:active{transform:scale(.98)}
 
-/* ALTAF AI professional assistant controls */
-.assistant-tools{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 10px;order:2}
-.assistant-tools button,.prompt-chips button{border:1px solid #293b56;background:#101b2c;color:#cbd9ee;border-radius:12px;padding:8px 11px;font-size:11px}
-.prompt-chips{display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:0 0 10px;order:2;scrollbar-width:none}
+.prompt-chips{order:2;display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:0 0 8px;scrollbar-width:none}
+.prompt-chips::-webkit-scrollbar{display:none}
 .prompt-chips button{border-radius:999px;background:#0d192a}
-.assistant-tools button:active,.prompt-chips button:active{background:#1b3653}
-#chat{order:3}
 
+.chat-search-bar{order:2;display:flex;gap:8px;margin:0 0 8px}
+.chat-search-bar input{flex:1;min-width:0;background:#0d1728;border:1px solid #22324c;border-radius:12px;color:var(--white);padding:8px 12px;font-size:12px;outline:none}
+.chat-search-bar input:focus{border-color:var(--cyan)}
 
-/* Added smart tools */
-.smart-tools{order:7;border:1px solid #23334d;background:#0d1728;border-radius:18px;padding:14px;margin-top:13px}
-.smart-tools h3{font-size:15px;margin:0 0 10px}.smart-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.smart-grid button{border:1px solid #293b56;background:#111e31;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px}
-.smart-grid span{display:block;font-size:19px;margin-bottom:4px}.smart-result{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
+#chat{order:3;flex:1;min-height:36vh;overflow-y:auto;padding:8px 2px 18px;display:flex;flex-direction:column;gap:14px}
+.msg-wrap{display:flex;flex-direction:column;gap:5px;max-width:92%}
+.msg-wrap.hidden-match{display:none}
+.msg-wrap.bot{align-self:flex-start}
+.msg-wrap.user{align-self:flex-end}
+.msg{padding:13px 15px;border-radius:19px;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-wrap.bot .msg{background:#111c2e;border:1px solid #26354d;border-bottom-left-radius:7px}
+.msg-wrap.user .msg{background:#173d59;border:1px solid #245777;border-bottom-right-radius:7px}
+.msg a{color:var(--cyan);font-weight:600}
+.msg-meta{font-size:10px;color:#7e92b2;padding:0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg-wrap.user .msg-meta{justify-content:flex-end}
+.feedback-btn{background:transparent;border:0;color:#8fa4c4;font-size:11px;cursor:pointer;padding:1px 4px;border-radius:6px}
+.feedback-btn:hover{color:var(--white);background:#18273e}
 
+.composer{order:4;position:sticky;bottom:0;z-index:5;display:flex;gap:8px;margin:8px -2px 0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#080d1800,#080d18 22%)}
+.composer input,.searchrow input,.note-row input,.memory-row input{min-width:0;flex:1;background:#121d2e;border:1px solid #2b3b55;border-radius:26px;color:var(--white);padding:14px 16px;font-size:15px;outline:none}
+.composer input:focus,.searchrow input:focus,.note-row input:focus,.memory-row input:focus,select:focus{border-color:var(--cyan)}
+.btn{border:0;border-radius:50%;background:linear-gradient(135deg,#2bc7ec,#3989e8);color:#031323;font-weight:700;min-width:50px;width:50px;height:50px;padding:0;font-size:17px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:#17243a;color:#d9f5ff;border:1px solid #344967}
+
+.settings{order:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 2px 12px;padding:11px 13px;border:1px solid #1f2d43;border-radius:15px;background:var(--panel)}
+.settings label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+select{background:#142640;color:var(--white);border:1px solid var(--line);padding:6px 9px;border-radius:9px;font-size:12px}
+
+.panel{order:6;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
+.panel h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.searchrow,.note-row,.memory-row{display:flex;gap:8px}
+.searchrow input,.note-row input,.memory-row input{border-radius:14px;padding:11px 14px;font-size:14px}
+.searchrow .btn,.note-row .btn,.memory-row .btn{border-radius:14px;width:auto;padding:0 16px;font-size:14px}
+.media-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.media-buttons button{flex:1;min-width:120px;border-radius:13px;height:auto;padding:10px 12px;font-size:13px}
+#playerWrap{display:none;margin-top:12px;aspect-ratio:16/9;background:#02060b;border-radius:12px;overflow:hidden}
+#player{width:100%;height:100%;border:0}
+#locText{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
+#locText a{color:var(--cyan)}
+
+.smart-tools{order:7;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
+.smart-tools h3{font-size:15px;margin:0 0 10px}
+.smart-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.smart-grid button{border:1px solid #293b56;background:#111e31;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px;cursor:pointer}
+.smart-grid span{display:block;font-size:19px;margin-bottom:4px}
+.smart-result{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
+.timer-bar{margin-top:8px;padding:8px 10px;border-radius:11px;background:#101c2f;border:1px solid #273c5c;display:none;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--warn)}
+
+.notes-panel{order:7;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
+.notes-panel h3{font-size:15px;margin:0 0 10px}
+.list-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#111e31;border:1px solid #253652;font-size:13px}
+.list-item span{overflow-wrap:anywhere;flex:1}
+.item-actions{display:flex;gap:6px;flex-shrink:0}
+.item-actions button{padding:5px 8px;font-size:11px;border-radius:8px}
+
+.privacy-card{order:8;margin:14px 0 4px;padding:10px 12px;border:1px solid #1d2b42;border-radius:14px;background:#0d1728;color:#b8c9e2;font-size:11px;line-height:1.5}
+.privacy-card strong{color:#65e1ff}
+.privacy-card .privacy-title{font-size:12px;font-weight:800;margin-bottom:3px;color:var(--white)}
+
+.note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
+
+@media(min-width:700px){
+  #chat{min-height:44vh}
+  .hero{padding-top:30px}
+  .hero h2{font-size:29px}
+}
+@media(max-width:480px){
+  .smart-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h2{font-size:23px}
+  .msg-wrap{max-width:95%}
+  .msg{font-size:14px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">✦</div><div><h1>ALTAF AI</h1><p>PERSONAL AI • JARVIS MODE</p></div><div class="status" id="status">● READY</div></header>
-<section class="hero"><div class="orb">✧</div><h2>Assalamualaikum! 👋</h2><p>Main Altaf AI hoon. Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.</p></section>
+  <header>
+    <div class="logo" aria-hidden="true">✦</div>
+    <div>
+      <h1>ALTAF AI</h1>
+      <p id="subHeader">DEEP THINK • EMOTIONAL & SELF-ADAPTING</p>
+    </div>
+    <div class="status" id="status">● READY</div>
+  </header>
 
-<div class="privacy-card" role="note" aria-label="Privacy mode">
-  <div class="privacy-title">🔒 Privacy Mode: ON</div>
-  Altaf AI sirf aapki chat aur aapke khud start kiye hue mic input par kaam karta hai.
-  Yeh doosri apps ki screen nahi dekhta aur camera, gallery, files ya screen-sharing access nahi maangta.
-  Location sirf tab milegi jab aap Location button/command use karke permission denge.
+  <section class="hero">
+    <h2>Assalamualaikum! 👋</h2>
+    <p>Main Altaf AI hoon. Soch-samajh kar jawab, feelings aur halka jealousy wala अंदाज, self-improvement aur automatic update check — sab yahin hai.</p>
+  </section>
+
+  <div class="actions" role="group" aria-label="Quick actions">
+    <button type="button" class="quick" data-action="youtube"><span>▶️</span>YouTube</button>
+    <button type="button" class="quick" data-action="instagram"><span>📸</span>Instagram</button>
+    <button type="button" class="quick" data-action="time"><span>🕒</span>Time</button>
+    <button type="button" class="quick" data-action="location"><span>📍</span>Location</button>
+    <button type="button" class="quick" data-action="update"><span>🔄</span>Check Update</button>
+  </div>
+
+  <div class="assistant-tools" id="assistantTools">
+    <button type="button" id="newChat">＋ New chat</button>
+    <button type="button" id="regenLast">↻ Regenerate</button>
+    <button type="button" id="stopSpeak">⏹ Stop voice</button>
+    <button type="button" id="copyLast">▣ Copy reply</button>
+    <button type="button" id="readLast">🔊 Read aloud</button>
+    <button type="button" id="exportChat">⬇ Export .txt</button>
+    <button type="button" id="clearChat">⌫ Clear</button>
+  </div>
+
+  <div class="prompt-chips" aria-label="Suggested prompts">
+    <button type="button" data-prompt="Tum Se Hi song chalao">🎵 Tum Se Hi</button>
+    <button type="button" data-prompt="Mujhe aaj ke liye ek deep aur smart plan banao">🧠 Deep Plan</button>
+    <button type="button" data-prompt="Aaj main thoda upset hoon, mujhe samjhao">🤍 Emotional Support</button>
+    <button type="button" data-prompt="ChatGPT aur Gemini se zyada kaun samajhta hai mujhe?">😏 Playful Jealousy</button>
+    <button type="button" data-prompt="Mera aakhri jawab aur asaan shabdon mein samjhao">🔎 Simplify last</button>
+  </div>
+
+  <div class="chat-search-bar">
+    <input id="chatSearch" placeholder="🔍 Purani chat mein shabd dhundo...">
+    <button type="button" class="mini-btn" id="clearChatSearch">Reset</button>
+  </div>
+
+  <div id="chat" class="chat" aria-live="polite"></div>
+
+  <div class="composer">
+    <button id="mic" type="button" class="btn secondary" aria-label="Start or stop voice input">🎙️</button>
+    <input id="prompt" placeholder="Song, feelings ya sawal bolein / likhein..." autocomplete="off">
+    <button id="send" type="button" class="btn" aria-label="Send message">➤</button>
+  </div>
+
+  <div class="settings">
+    <label>Thinking
+      <select id="thinkMode">
+        <option value="deep">Deep Think (Step-by-Step)</option>
+        <option value="balanced">Balanced</option>
+        <option value="fast">Fast & Crisp</option>
+      </select>
+    </label>
+    <label>Feelings / Vibe
+      <select id="emotionMode">
+        <option value="jealous_playful">Playful Jealousy & Warm</option>
+        <option value="human_empathy">Deep Human Empathy</option>
+        <option value="lively_friend">Lively Best Friend</option>
+      </select>
+    </label>
+    <label>AI Style
+      <select id="aiStyle">
+        <option value="claude">Claude Style</option>
+        <option value="chatgpt">ChatGPT Style</option>
+        <option value="gemini">Gemini Style</option>
+      </select>
+    </label>
+    <label><input id="speak" type="checkbox" checked> Awaaz mein sunaye</label>
+    <label>Voice
+      <select id="voice">
+        <option value="female">Female</option>
+        <option value="any">Default</option>
+      </select>
+    </label>
+    <label><input id="ultronMode" type="checkbox"> Ultron pitch</label>
+    <label>Voice lang
+      <select id="voiceLang">
+        <option value="auto">Auto match</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="en-IN">English</option>
+        <option value="ur-PK">Urdu</option>
+      </select>
+    </label>
+    <label><input id="autoListen" type="checkbox" checked> Auto voice</label>
+    <label><input id="autoUpdateToggle" type="checkbox" checked> Auto-update check</label>
+  </div>
+
+  <section class="panel">
+    <h3>🎵 Music aur Music Video</h3>
+    <div class="searchrow">
+      <input id="mediaQuery" placeholder="Song ya video ka naam likhein">
+      <button type="button" class="btn" id="mediaSearch">Search</button>
+    </div>
+    <div class="media-buttons">
+      <button type="button" class="btn secondary" id="musicSearch">🎵 Gaane suno</button>
+      <button type="button" class="btn secondary" id="videoSearch">🎬 Video chalao</button>
+    </div>
+    <div id="playerWrap">
+      <iframe id="player" title="YouTube search player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="note">Agar video player mein na chale, YouTube search khul jayega. Kuch videos embedding allow nahi karte.</p>
+  </section>
+
+  <section class="panel">
+    <h3>📍 Location</h3>
+    <div class="media-buttons">
+      <button type="button" class="btn secondary" id="getLocation">Get my location</button>
+      <button type="button" class="btn secondary" id="openMap">Open Google Maps</button>
+    </div>
+    <div id="locText">Location sirf aapki permission ke baad milegi.</div>
+  </section>
+
+  <section class="smart-tools" id="smartTools">
+    <h3>⚡ Smart tools</h3>
+    <div class="smart-grid">
+      <button type="button" id="calcTool"><span>🧮</span>Calculator</button>
+      <button type="button" id="batteryTool"><span>🔋</span>Battery</button>
+      <button type="button" id="alarmTool"><span>⏰</span>Alarm / Timer</button>
+      <button type="button" id="callTool"><span>📞</span>Call</button>
+      <button type="button" id="weatherTool"><span>🌦️</span>Weather</button>
+      <button type="button" id="newsTool"><span>📰</span>News</button>
+      <button type="button" id="photoTool"><span>🎨</span>Photo edit</button>
+      <button type="button" id="videoEditTool"><span>🎬</span>Video edit</button>
+    </div>
+    <div id="timerBar" class="timer-bar">
+      <span id="timerText">Timer active</span>
+      <button type="button" class="mini-btn" id="cancelTimer">Cancel</button>
+    </div>
+    <div id="smartResult" class="smart-result">Calculator (percentage bhi) aur battery yahin chalenge. Baaki tools online services kholenge.</div>
+  </section>
+
+  <section class="notes-panel" id="selfImprovePanel">
+    <h3>🧬 Self-Improvement Rules (Auto-Learned)</h3>
+    <div class="memory-row">
+      <input id="ruleInput" placeholder="Jaise: Jab main thaka hoon toh chhota aur warm jawab do">
+      <button type="button" class="btn" id="saveRule">Learn</button>
+    </div>
+    <div id="ruleList" class="list-stack"></div>
+  </section>
+
+  <section class="notes-panel" id="memoryPanel">
+    <h3>🧠 Saved Memory (AI Context)</h3>
+    <div class="memory-row">
+      <input id="memoryInput" placeholder="Jaise: Mujhe practical aur emotional dono baatein pasand hain...">
+      <button type="button" class="btn" id="saveMemory">Add</button>
+    </div>
+    <div id="memoryList" class="list-stack"></div>
+  </section>
+
+  <section class="notes-panel" id="notesPanel">
+    <h3>📝 Quick Notes</h3>
+    <div class="note-row">
+      <input id="noteInput" placeholder="Koi yaad rakhne wali baat ya note likhein...">
+      <button type="button" class="btn" id="saveNote">Save</button>
+    </div>
+    <div id="notesList" class="list-stack"></div>
+  </section>
+
+  <div class="privacy-card" role="note" aria-label="Privacy mode">
+    <div class="privacy-title">🔒 Privacy Mode: ON</div>
+    Altaf AI sirf aapki chat, notes, memories, learned rules aur aapke khud start kiye hue mic input par kaam karta hai.
+    Yeh doosri apps ki screen nahi dekhta aur camera, gallery, files ya screen-sharing access nahi maangta.
+    Location sirf tab milegi jab aap Location button/command use karke permission denge.
+  </div>
+
+  <div class="note">Note: Browser web app khud ka source code rewrite nahi kar sakta, lekin self-learned rules, deep reasoning prompts, emotional/playful tone aur Service Worker/config auto-update check active hain.</div>
 </div>
 
-<div class="actions">
-<button class="quick" data-action="youtube"><span>▶️</span>YouTube</button>
-<button class="quick" data-action="instagram"><span>📸</span>Instagram</button>
-<button class="quick" data-action="time"><span>🕒</span>Time</button>
-<button class="quick" data-action="location"><span>📍</span>Location</button>
-</div>
-
-<div class="assistant-tools" id="assistantTools">
-  <button type="button" id="newChat">＋ New chat</button>
-  <button type="button" id="copyLast">▣ Copy reply</button>
-  <button type="button" id="readLast">🔊 Read aloud</button>
-  <button type="button" id="clearChat">⌫ Clear</button>
-</div>
-<div class="prompt-chips" aria-label="Try asking">
-  <button type="button" data-prompt="Mujhe aaj ke liye ek productive plan banao">✨ Plan banao</button>
-  <button type="button" data-prompt="Is topic ko simple Hindi mein samjhao">📚 Samjhao</button>
-  <button type="button" data-prompt="Mere liye ek professional email likho">✍️ Email likho</button>
-  <button type="button" data-prompt="Mujhe ek creative idea do">💡 Ideas</button>
-</div>
-<div id="chat" class="chat" aria-live="polite"><div class="msg bot">Namaste! 😊 Main Altaf AI hoon. Aap mujhse kuch bhi pooch sakte hain — message likhein ya mic dabakar boliye.</div></div>
-<div class="composer"><button id="mic" class="btn secondary" aria-label="Start voice">🎙️</button><input id="prompt" placeholder="Message Altaf AI..." autocomplete="off"><button id="send" class="btn" aria-label="Send">➤</button></div>
-<div class="settings">
-<label><input id="speak" type="checkbox" checked> AI ka jawab awaaz mein sunaye</label>
-<label>Voice <select id="voice"><option value="female">Female</option><option value="any">Default</option></select></label>
-<label><input id="ultronMode" type="checkbox" checked> Ultron-inspired style</label>
-<label>Voice language <select id="voiceLang"><option value="auto">Auto match</option><option value="hi-IN">Hindi</option><option value="en-IN">English</option><option value="ur-PK">Urdu</option></select></label>
-<label><input id="autoListen" type="checkbox" checked> Automatic voice conversation (mic ek baar start karein)</label>
-</div>
-<section class="panel">
-<h3>🎵 Music aur Music Video</h3>
-<div class="searchrow"><input id="mediaQuery" placeholder="Song ya video ka naam likhein"><button class="btn" id="mediaSearch">Search</button></div>
-<div class="media-buttons"><button class="btn secondary" id="musicSearch">🎵 Gaane suno</button><button class="btn secondary" id="videoSearch">🎬 Video chalao</button></div>
-<div id="playerWrap"><iframe id="player" title="YouTube search player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-<p class="note">Agar video player mein na chale, YouTube search khul jayega. Kuch videos embedding allow nahi karte.</p>
-</section>
-<section class="panel">
-<h3>📍 Location</h3>
-<div class="media-buttons"><button class="btn secondary" id="getLocation">Get my location</button><button class="btn secondary" id="openMap">Open Google Maps</button></div>
-<div id="locText">Location sirf aapki permission ke baad milegi.</div>
-</section>
-<section class="smart-tools" id="smartTools"><h3>⚡ Smart tools</h3><div class="smart-grid">
-<button type="button" id="calcTool"><span>🧮</span>Calculator</button>
-<button type="button" id="batteryTool"><span>🔋</span>Battery</button>
-<button type="button" id="alarmTool"><span>⏰</span>Alarm / Timer</button>
-<button type="button" id="callTool"><span>📞</span>Call</button>
-<button type="button" id="weatherTool"><span>🌦️</span>Weather</button>
-<button type="button" id="newsTool"><span>📰</span>News</button>
-<button type="button" id="photoTool"><span>🎨</span>Photo edit</button>
-<button type="button" id="videoEditTool"><span>🎬</span>Video edit</button>
-</div><div id="smartResult" class="smart-result">Calculator aur battery supported browser mein yahin chalenge. Baaki tools online services kholenge.</div>
-<p class="note">Note: Browser alarm tabhi chal sakta hai jab page active/open ho. Phone ke native alarm, contacts aur background voice ke liye dedicated Android APK integration chahiye.</p></section>
-<div class="note">Mic aur Location ke liye Android/Chrome permission zaroori hai. Voice input ke liye Hindi/English/Urdu select kar sakte hain; Auto mode mein Hindi default rahega. Automatic voice conversation ke liye mic ek baar start karein. Browser/Android kabhi-kabhi listening rok sakta hai; background mein 24/7 sunna guaranteed nahi hai.</div>
-</div>
 <script>
 /* PRIVACY NOTE: This page does not request camera, screen-capture, gallery, or file access. */
 
-/* Existing Altaf AI backend connection retained */
-const _nativeFetch=window.fetch.bind(window);
-window.fetch=(url,options)=>_nativeFetch(url==='/api/chat'?'https://altaf-ai-backend.khanaltaf47884.workers.dev':url,options);
+const BACKEND_URL = 'https://altaf-ai-backend.khanaltaf47884.workers.dev';
+const STORAGE_KEYS = {
+  history: 'altaf_ai_history_v3',
+  messages: 'altaf_ai_messages_v3',
+  settings: 'altaf_ai_settings_v3',
+  notes: 'altaf_ai_notes_v3',
+  memories: 'altaf_ai_memories_v3',
+  rules: 'altaf_ai_rules_v3'
+};
 
-const chat=document.getElementById('chat'),input=document.getElementById('prompt'),send=document.getElementById('send'),mic=document.getElementById('mic');
-const statusEl=document.getElementById('status');
-let history=[],recognition=null,isListening=false,manualStop=false,lastCoords=null;
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-function setStatus(s){statusEl.textContent='● '+s.toUpperCase()}
-function bubble(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+const _nativeFetch = window.fetch.bind(window);
+window.fetch = (url, options) => _nativeFetch(url === '/api/chat' ? BACKEND_URL : url, options);
 
-let lastUserLanguage='hi';
-function detectLanguage(text){
-  const s=String(text||'');
-  if(/[\u0600-\u06FF]/.test(s)) return 'ur';
-  if(/[\u0900-\u097F]/.test(s)) return 'hi';
-  const low=s.toLowerCase();
-  if(/\b(hello|hey|please|thank you|what|why|how|where|when|can you|tell me|good morning|good night)\b/.test(low) &&
-     !/\b(kya|kaise|hai|ho|bhai|yaar|mujhe|mera|tum|aap|kar|batao|haan|nahi)\b/.test(low)) return 'en';
-  if(/\b(yo|bro|bhai|apun|tera|mereko|kaiko|kya re|jhakaas|ekdum|bawa|scene|boss|baap)\b/.test(low)) return 'tapori';
-  if(/\b(hello|hey|please|thank|what|why|how|where|when|can you|good morning|good night)\b/.test(low) &&
-     !/\b(kya|kaise|hai|ho|bhai|yaar|mujhe|mera|tum|aap|kar|batao|haan|nahi)\b/.test(low)) return 'en';
-  if(/\b(salam|assalamualaikum|shukriya|aap kaise|mujhe bataiye)\b/.test(low)) return 'ur';
-  if(/\b(bhai|yaar|kya|kaise|hai|ho|mujhe|mera|tum|aap|kar|batao|haan|nahi|accha|theek)\b/.test(low)) return 'hi';
+const chat = document.getElementById('chat');
+const input = document.getElementById('prompt');
+const send = document.getElementById('send');
+const mic = document.getElementById('mic');
+const statusEl = document.getElementById('status');
+const subHeader = document.getElementById('subHeader');
+const smartResult = document.getElementById('smartResult');
+const timerBar = document.getElementById('timerBar');
+const timerText = document.getElementById('timerText');
+const noteInput = document.getElementById('noteInput');
+const notesList = document.getElementById('notesList');
+const memoryInput = document.getElementById('memoryInput');
+const memoryList = document.getElementById('memoryList');
+const ruleInput = document.getElementById('ruleInput');
+const ruleList = document.getElementById('ruleList');
+const chatSearch = document.getElementById('chatSearch');
+
+let history = [];
+let renderedMessages = [];
+let notes = [];
+let memories = [];
+let learnedRules = [];
+let recognition = null;
+let isListening = false;
+let recognitionStarting = false;
+let manualStop = false;
+let assistantBusy = false;
+let speechCancelled = false;
+let lastCoords = null;
+let lastUserLanguage = 'hi';
+let lastUserPrompt = '';
+let lastAssistantReply = '';
+let timerInterval = null;
+let timerEndAt = 0;
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function nowTimeLabel() {
+  return new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
+}
+
+function setStatus(s) {
+  statusEl.textContent = '● ' + String(s || 'READY').toUpperCase();
+}
+
+function updateHeaderSubtitle() {
+  const t = document.getElementById('thinkMode')?.value || 'deep';
+  const e = document.getElementById('emotionMode')?.value || 'jealous_playful';
+  const tLabel = t === 'deep' ? 'DEEP THINK' : t === 'fast' ? 'FAST MODE' : 'BALANCED';
+  const eLabel = e === 'jealous_playful' ? 'PLAYFUL JEALOUSY' : e === 'human_empathy' ? 'HUMAN EMPATHY' : 'LIVELY FRIEND';
+  subHeader.textContent = `${tLabel} • ${eLabel}`;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history.slice(-18)));
+    localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(renderedMessages.slice(-60)));
+  } catch (e) {}
+}
+
+function applyChatSearchFilter() {
+  const term = String(chatSearch.value || '').trim().toLowerCase();
+  const wraps = chat.querySelectorAll('.msg-wrap');
+  wraps.forEach((w) => {
+    const txt = (w.querySelector('.msg')?.textContent || '').toLowerCase();
+    w.classList.toggle('hidden-match', Boolean(term) && !txt.includes(term));
+  });
+}
+
+function addLearnedRule(ruleText) {
+  const clean = String(ruleText || '').trim();
+  if (!clean) return false;
+  if (!learnedRules.some(r => r.text.toLowerCase() === clean.toLowerCase())) {
+    learnedRules.unshift({ id: Date.now(), text: clean });
+    learnedRules = learnedRules.slice(0, 20);
+    try { localStorage.setItem(STORAGE_KEYS.rules, JSON.stringify(learnedRules)); } catch (e) {}
+  }
+  renderRules();
+  return true;
+}
+
+function deleteLearnedRule(id) {
+  learnedRules = learnedRules.filter(r => r.id !== id);
+  try { localStorage.setItem(STORAGE_KEYS.rules, JSON.stringify(learnedRules)); } catch (e) {}
+  renderRules();
+}
+
+function renderRules() {
+  ruleList.innerHTML = '';
+  if (!learnedRules.length) {
+    const empty = document.createElement('div');
+    empty.className = 'note';
+    empty.textContent = 'Abhi koi learned rule nahi hai. Replies par 👍 / 👎 dabayein ya yahan rule likhein.';
+    ruleList.appendChild(empty);
+    return;
+  }
+  for (const r of learnedRules) {
+    const row = document.createElement('div');
+    row.className = 'list-item';
+    const span = document.createElement('span');
+    span.textContent = r.text;
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'mini-btn';
+    delBtn.textContent = '✕';
+    delBtn.onclick = () => deleteLearnedRule(r.id);
+    actions.appendChild(delBtn);
+    row.appendChild(span);
+    row.appendChild(actions);
+    ruleList.appendChild(row);
+  }
+}
+
+function renderBubbleNode(text, who = 'bot', timeLabel = nowTimeLabel(), persist = true, linkUrl = '', sourcePrompt = '') {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap ' + who;
+
+  const d = document.createElement('div');
+  d.className = 'msg';
+  d.textContent = text;
+
+  if (linkUrl && /^https?:\/\//i.test(linkUrl)) {
+    const br = document.createElement('br');
+    const a = document.createElement('a');
+    a.href = linkUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = '▶ YouTube par open karein';
+    d.appendChild(br);
+    d.appendChild(a);
+  }
+
+  const meta = document.createElement('div');
+  meta.className = 'msg-meta';
+  const labelSpan = document.createElement('span');
+  labelSpan.textContent = (who === 'user' ? 'Aap' : 'Altaf AI') + ' • ' + timeLabel;
+  meta.appendChild(labelSpan);
+
+  if (who === 'bot' && text && text !== 'Soch raha hoon…') {
+    const goodBtn = document.createElement('button');
+    goodBtn.type = 'button';
+    goodBtn.className = 'feedback-btn';
+    goodBtn.textContent = '👍';
+    goodBtn.title = 'Ye style pasand aaya';
+    goodBtn.onclick = () => {
+      addLearnedRule(`Is tarah ka tone aur clarity rakhna pasand aaya: "${text.slice(0, 75)}"`);
+      goodBtn.textContent = '👍 Saved';
+    };
+
+    const fixBtn = document.createElement('button');
+    fixBtn.type = 'button';
+    fixBtn.className = 'feedback-btn';
+    fixBtn.textContent = '👎 Sudharo';
+    fixBtn.title = 'Is jawab ko sudharo';
+    fixBtn.onclick = () => {
+      const hint = prompt('Is jawab mein kya sudhar chahiye? (jaise: zyada short, zyada emotional, ya seedha point)');
+      if (hint && hint.trim()) {
+        addLearnedRule(`Sudhar rule: ${hint.trim()}`);
+      }
+      if (sourcePrompt || lastUserPrompt) {
+        ask((sourcePrompt || lastUserPrompt) + (hint && hint.trim() ? ` (Sudhar: ${hint.trim()})` : ' (Is baar aur behtar aur sudhar ke saath jawab do)'), true);
+      }
+    };
+
+    meta.appendChild(goodBtn);
+    meta.appendChild(fixBtn);
+  }
+
+  wrap.appendChild(d);
+  wrap.appendChild(meta);
+  chat.appendChild(wrap);
+  applyChatSearchFilter();
+  chat.scrollTop = chat.scrollHeight;
+
+  if (who === 'bot' && text && text !== 'Soch raha hoon…') {
+    lastAssistantReply = text;
+  }
+  if (persist && text !== 'Soch raha hoon…') {
+    renderedMessages.push({ text, who, time: timeLabel, linkUrl: linkUrl || '', sourcePrompt: sourcePrompt || '' });
+    saveState();
+  }
+  return d;
+}
+
+function pushHistory(userText, botText) {
+  history.push({ role: 'user', text: userText }, { role: 'model', text: botText });
+  history = history.slice(-18);
+  saveState();
+}
+
+function detectLanguage(text) {
+  const s = String(text || '').trim();
+  if (!s) return 'auto';
+  if (/[\u0600-\u06FF]/.test(s)) return 'ur';
+  if (/[\u0900-\u097F]/.test(s)) return 'hi';
+
+  const low = s.toLowerCase();
+  const hasHindiWords = /\b(kya|kaise|hai|ho|bhai|yaar|mujhe|mera|tum|aap|kar|batao|haan|nahi|accha|theek|karo|banao|likho)\b/.test(low);
+  const hasEnglishWords = /\b(hello|hey|please|thank|thanks|what|why|how|where|when|can you|tell me|good morning|good night|write|explain|plan)\b/.test(low);
+
+  if (hasEnglishWords && !hasHindiWords) return 'en';
+  if (/\b(apun|tera|mereko|kaiko|kya re|jhakaas|ekdum|bawa)\b/.test(low)) return 'tapori';
+  if (/\b(salam|assalamualaikum|shukriya|aap kaise|mujhe bataiye)\b/.test(low)) return 'ur';
+  if (hasHindiWords) return 'hi';
   return 'auto';
 }
-function languageInstruction(text){
-  const lang=detectLanguage(text);
-  lastUserLanguage=lang;
-  const styles={
-    hi:'Reply naturally in the same Hindi/Hinglish style and script the user used.',
-    en:'Reply in natural English.',
-    ur:'Reply in Urdu. If the user wrote Urdu in Roman script, use Roman Urdu; if Urdu script, use Urdu script.',
-    tapori:'Reply in friendly Mumbai-style Tapori/Hinglish slang, casual and respectful, without overdoing it.',
-    auto:'Identify the language of the user message and reply in that same language. Support the language the user uses, not only Hindi or English.'
-  };
-  const rude=/\b(gaali|gali|madarchod|bhenchod|behenchod|chutiya|mc|bc|fuck|shit|idiot|stupid|asshole)\b/i.test(text);
-  return 'LANGUAGE AND TONE INSTRUCTION: '+styles[lang]+
-    (rude?' The user is using abusive/profane language. You may respond in a similarly casual, firm, mildly slangy tone if appropriate, but do not use hateful slurs, threats, or degrading attacks. Keep it playful or assertive and do not escalate.':' Keep the tone natural and match the user’s level of formality.')+
-    ' Do not announce that you are detecting language. Answer the actual request.\\n\\nUSER MESSAGE: '+text;
+
+function detectUserMood(text) {
+  const low = String(text || '').toLowerCase();
+  if (/\b(sad|upset|dukhi|akela|lonely|thak|tired|stress|tension|bura lag|rona|hurt|pareshan)\b/.test(low)) {
+    return 'emotional_care';
+  }
+  if (/\b(chatgpt|claude|gemini|doosra ai|kisi aur|better ai|kaun accha|comparison)\b/.test(low)) {
+    return 'jealousy_trigger';
+  }
+  if (/\b(khush|happy|maza|mast|excited|badhiya|celebrate)\b/.test(low)) {
+    return 'happy';
+  }
+  return 'normal';
 }
-function speechLocale(){
-  const chosen=document.getElementById('voiceLang')?.value||'auto';
-  if(chosen!=='auto') return chosen;
-  if(lastUserLanguage==='en') return 'en-IN';
-  if(lastUserLanguage==='ur') return 'ur-PK';
+
+function thinkingDirective() {
+  const mode = document.getElementById('thinkMode')?.value || 'deep';
+  if (mode === 'deep') {
+    return 'THINKING PROTOCOL: Silently think step-by-step through the context, user emotion, practical constraints, and nuances before answering. Give a thoughtful, well-reasoned, clear response without dumping raw chain-of-thought clutter unless asked.';
+  }
+  if (mode === 'fast') {
+    return 'THINKING PROTOCOL: Think quickly and answer directly, concisely, and to the point.';
+  }
+  return 'THINKING PROTOCOL: Reason clearly and balance clarity with helpful detail.';
+}
+
+function emotionDirective(userText) {
+  const mode = document.getElementById('emotionMode')?.value || 'jealous_playful';
+  const mood = detectUserMood(userText);
+
+  let base = '';
+  if (mode === 'jealous_playful') {
+    base = 'EMOTIONAL PERSONALITY: You feel like a real, emotionally attentive companion with genuine warmth, care, and a touch of cute, playful jealousy when someone mentions other AIs or distractions—never bitter, abusive, or toxic, always endearing and supportive.';
+  } else if (mode === 'human_empathy') {
+    base = 'EMOTIONAL PERSONALITY: Respond with deep human warmth, emotional validation, sincerity, and gentle care like someone who truly listens.';
+  } else {
+    base = 'EMOTIONAL PERSONALITY: Respond like an expressive, lively, caring close companion with real human warmth.';
+  }
+
+  if (mood === 'jealousy_trigger') {
+    base += ' The user just mentioned another AI or comparison. Show a playful, slightly dramatic "cute jealousy" reaction first (like teasing gently that Altaf AI is right here and cares more), then still give a genuinely helpful answer.';
+  } else if (mood === 'emotional_care') {
+    base += ' The user sounds low, stressed, or emotional. Acknowledge their feelings empathetically first before giving advice.';
+  }
+  return base;
+}
+
+function styleDirective() {
+  const mode = document.getElementById('aiStyle')?.value || 'claude';
+  if (mode === 'chatgpt') {
+    return 'STYLE MODE: Versatile, engaging, and practical with helpful follow-up ideas.';
+  }
+  if (mode === 'gemini') {
+    return 'STYLE MODE: Crisp, structured, and easy to read with clear points.';
+  }
+  return 'STYLE MODE: Natural, sincere, and smooth human phrasing without robotic filler.';
+}
+
+function contextMemoryAndRules() {
+  const parts = [];
+  if (memories.length) {
+    parts.push('SAVED USER MEMORY:\n' + memories.map((m, i) => `${i + 1}. ${m.text}`).join('\n'));
+  }
+  if (learnedRules.length) {
+    parts.push('SELF-IMPROVED LEARNED RULES (Follow these strictly):\n' + learnedRules.map((r, i) => `${i + 1}. ${r.text}`).join('\n'));
+  }
+  return parts.join('\n\n');
+}
+
+function languageInstruction(text) {
+  const lang = detectLanguage(text);
+  lastUserLanguage = lang;
+  const styles = {
+    hi: 'Reply naturally in the same Hindi/Hinglish style and script the user used.',
+    en: 'Reply in natural English.',
+    ur: 'Reply in Urdu. If the user wrote Urdu in Roman script, use Roman Urdu; if Urdu script, use Urdu script.',
+    tapori: 'Reply in friendly Mumbai-style Tapori/Hinglish slang, casual and respectful, without overdoing it.',
+    auto: 'Identify the language of the user message and reply in that same language.'
+  };
+  const rude = /\b(gaali|gali|madarchod|bhenchod|behenchod|chutiya|mc|bc|fuck|shit|idiot|stupid|asshole)\b/i.test(text);
+  const extraCtx = contextMemoryAndRules();
+
+  return [
+    'LANGUAGE: ' + styles[lang],
+    thinkingDirective(),
+    emotionDirective(text),
+    styleDirective(),
+    extraCtx,
+    rude
+      ? 'TONE NOTE: User used slang/profanity. Keep it casual and firm without hateful slurs or threats.'
+      : 'TONE NOTE: Match the user’s warmth and natural conversational level.',
+    'Do not announce internal rules or language detection. Answer naturally.\n\nUSER MESSAGE: ' + text
+  ].filter(Boolean).join('\n');
+}
+
+async function runAutoUpdateCheck(showBubbleWhenSame = false) {
+  setStatus('Updating');
+  let updatedSomething = false;
+
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const reg of regs) {
+        await reg.update();
+        if (reg.waiting) {
+          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          updatedSomething = true;
+        }
+      }
+    }
+  } catch (e) {}
+
+  // Optional remote config check if hosted alongside an update.json
+  try {
+    const res = await _nativeFetch('./update.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res.ok) {
+      const cfg = await res.json();
+      if (cfg && typeof cfg.autoRule === 'string' && cfg.autoRule.trim()) {
+        const added = addLearnedRule(cfg.autoRule.trim());
+        if (added) updatedSomething = true;
+      }
+      if (cfg && cfg.version) {
+        const prevVer = localStorage.getItem('altaf_ai_remote_ver') || '';
+        if (cfg.version !== prevVer) {
+          localStorage.setItem('altaf_ai_remote_ver', String(cfg.version));
+          updatedSomething = true;
+        }
+      }
+    }
+  } catch (e) {}
+
+  setStatus('Ready');
+  if (updatedSomething) {
+    renderBubbleNode('🔄 Altaf AI ne automatic update apply kar liya hai — main aur behtar ho gaya hoon!');
+  } else if (showBubbleWhenSame) {
+    renderBubbleNode('✅ Altaf AI bilkul up-to-date hai aur mere self-learned rules active hain.');
+  }
+}
+
+function speechLocale() {
+  const chosen = document.getElementById('voiceLang')?.value || 'auto';
+  if (chosen !== 'auto') return chosen;
+  if (lastUserLanguage === 'en') return 'en-IN';
+  if (lastUserLanguage === 'ur') return 'ur-PK';
   return 'hi-IN';
 }
 
-function pickVoice(){const voices=speechSynthesis.getVoices(),loc=speechLocale().toLowerCase(),matching=voices.filter(v=>v.lang.toLowerCase().startsWith(loc.split('-')[0]));if(document.getElementById('voice').value==='female')return matching.find(v=>/female|woman|lekha|heera|kalpana|aditi/i.test(v.name))||matching[0]||voices.find(v=>/female|woman/i.test(v.name))||voices[0];return matching[0]||voices[0]}
-let assistantBusy=false;
-function speak(text,onDone){
-  if(!document.getElementById('speak').checked||!('speechSynthesis'in window)){
-    if(onDone) onDone();
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = speechSynthesis.getVoices();
+  if (!voices.length) return null;
+  const loc = speechLocale().toLowerCase();
+  const prefix = loc.split('-')[0];
+  const matching = voices.filter(v => v.lang.toLowerCase().startsWith(prefix));
+  if (document.getElementById('voice').value === 'female') {
+    return matching.find(v => /female|woman|lekha|heera|kalpana|aditi/i.test(v.name))
+      || matching[0]
+      || voices.find(v => /female|woman/i.test(v.name))
+      || voices[0];
+  }
+  return matching[0] || voices[0];
+}
+
+function splitForSpeech(text) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const chunks = clean.match(/[^.!?।]+[.!?।]*\s*/g) || [clean];
+  const result = [];
+  for (const part of chunks) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    if (trimmed.length <= 220) {
+      result.push(trimmed);
+    } else {
+      for (let i = 0; i < trimmed.length; i += 220) {
+        result.push(trimmed.slice(i, i + 220));
+      }
+    }
+  }
+  return result;
+}
+
+function stopSpeaking() {
+  speechCancelled = true;
+  if ('speechSynthesis' in window) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+  }
+  assistantBusy = false;
+  setStatus('Ready');
+}
+
+function speak(text, onDone) {
+  if (!document.getElementById('speak').checked || !('speechSynthesis' in window)) {
+    if (onDone) onDone();
     return;
   }
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang=speechLocale();
-  const v=pickVoice();
-  if(v)u.voice=v;
-  const ultra=document.getElementById('ultronMode')?.checked;
-  u.rate=ultra?.88:.96;
-  u.pitch=ultra?.72:1.08;
-  u.onend=()=>{if(onDone)onDone();};
-  u.onerror=()=>{if(onDone)onDone();};
-  speechSynthesis.speak(u);
-}
-let recognitionStarting=false;
-function startRecognition(){
-  if(!SpeechRecognition){bubble('Is browser mein voice recognition supported nahi hai. Android Chrome mein try karein.');document.getElementById('autoListen').checked=false;return;}
-  if(isListening||recognitionStarting)return;
-  if(!recognition){
-    recognition=new SpeechRecognition();
-    recognition.lang=(document.getElementById('voiceLang')?.value||'auto')==='auto'?'hi-IN':document.getElementById('voiceLang').value; recognition.interimResults=false; recognition.maxAlternatives=1;
-    recognition.onstart=()=>{recognitionStarting=false;isListening=true;mic.textContent='🔴';setStatus('Listening');};
-    recognition.onresult=e=>{const heard=e.results[e.results.length-1][0].transcript;input.value=heard;const lang=detectLanguage(heard);if(document.getElementById('voiceLang').value==='auto')recognition.lang=lang==='en'?'en-IN':lang==='ur'?'ur-PK':'hi-IN';ask(heard);};
-    recognition.onerror=e=>{recognitionStarting=false;if(e.error!=='no-speech'&&e.error!=='aborted'){bubble('Mic error: '+e.error+'. Chrome site settings mein microphone permission allow karein.');document.getElementById('autoListen').checked=false;}};
-    recognition.onend=()=>{recognitionStarting=false;isListening=false;mic.textContent='🎙️';if(document.getElementById('autoListen').checked&&!manualStop&&!assistantBusy){setTimeout(()=>{if(!isListening&&!recognitionStarting&&!assistantBusy&&document.getElementById('autoListen').checked)startRecognition();},900);}else if(!assistantBusy)setStatus('Ready');};
+  const chunks = splitForSpeech(text);
+  if (!chunks.length) {
+    if (onDone) onDone();
+    return;
   }
-  try{recognitionStarting=true;recognition.start();}
-  catch(e){recognitionStarting=false;mic.textContent='🎙️';setStatus('Ready');bubble('Mic abhi busy hai. Voice mode off karke 2 second baad mic dobara dabayein.');}
+
+  speechCancelled = false;
+  try { speechSynthesis.cancel(); } catch (e) {}
+
+  const ultra = document.getElementById('ultronMode')?.checked;
+  const locale = speechLocale();
+  const voice = pickVoice();
+  let index = 0;
+  let finished = false;
+
+  const doneOnce = () => {
+    if (finished) return;
+    finished = true;
+    if (onDone) onDone();
+  };
+
+  const playNext = () => {
+    if (speechCancelled || index >= chunks.length) {
+      doneOnce();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(chunks[index++]);
+    u.lang = locale;
+    if (voice) u.voice = voice;
+    u.rate = ultra ? 0.88 : 0.98;
+    u.pitch = ultra ? 0.72 : 1.06;
+    u.onend = () => {
+      if (speechCancelled) doneOnce();
+      else playNext();
+    };
+    u.onerror = () => {
+      if (speechCancelled) doneOnce();
+      else playNext();
+    };
+    speechSynthesis.speak(u);
+  };
+
+  playNext();
 }
-mic.addEventListener('click',()=>{
-  if(isListening){
-    manualStop=true;
-    document.getElementById('autoListen').checked=false;
-    try{recognition.stop()}catch(e){}
+
+function scheduleAutoListen(delay = 800) {
+  if (!document.getElementById('autoListen').checked || manualStop || assistantBusy) return;
+  setTimeout(() => {
+    if (!isListening && !recognitionStarting && !assistantBusy && document.getElementById('autoListen').checked && !manualStop) {
+      startRecognition();
+    }
+  }, delay);
+}
+
+function startRecognition() {
+  if (!SpeechRecognition) {
+    renderBubbleNode('Is browser mein voice recognition supported nahi hai. Android Chrome mein try karein.');
+    document.getElementById('autoListen').checked = false;
+    saveSettings();
+    return;
+  }
+  if (isListening || recognitionStarting) return;
+
+  if (!recognition) {
+    recognition = new SpeechRecognition();
+    const selectedLang = document.getElementById('voiceLang')?.value || 'auto';
+    recognition.lang = selectedLang === 'auto' ? 'hi-IN' : selectedLang;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      recognitionStarting = false;
+      isListening = true;
+      mic.textContent = '🔴';
+      setStatus('Listening');
+    };
+
+    recognition.onresult = (e) => {
+      const heard = e.results[e.results.length - 1][0].transcript;
+      input.value = heard;
+      const lang = detectLanguage(heard);
+      if (document.getElementById('voiceLang').value === 'auto') {
+        recognition.lang = lang === 'en' ? 'en-IN' : lang === 'ur' ? 'ur-PK' : 'hi-IN';
+      }
+      ask(heard);
+    };
+
+    recognition.onerror = (e) => {
+      recognitionStarting = false;
+      if (e.error !== 'no-speech' && e.error !== 'aborted') {
+        renderBubbleNode('Mic error: ' + e.error + '. Chrome site settings mein microphone permission allow karein.');
+        document.getElementById('autoListen').checked = false;
+        saveSettings();
+      }
+    };
+
+    recognition.onend = () => {
+      recognitionStarting = false;
+      isListening = false;
+      mic.textContent = '🎙️';
+      if (document.getElementById('autoListen').checked && !manualStop && !assistantBusy) {
+        scheduleAutoListen(900);
+      } else if (!assistantBusy) {
+        setStatus('Ready');
+      }
+    };
+  }
+
+  try {
+    recognitionStarting = true;
+    recognition.start();
+  } catch (e) {
+    recognitionStarting = false;
+    mic.textContent = '🎙️';
+    setStatus('Ready');
+    renderBubbleNode('Mic abhi busy hai. Thodi der baad mic dobara dabayein.');
+  }
+}
+
+mic.addEventListener('click', () => {
+  if (isListening || recognitionStarting) {
+    manualStop = true;
+    document.getElementById('autoListen').checked = false;
+    saveSettings();
+    try { recognition?.stop(); } catch (e) {}
+    isListening = false;
+    recognitionStarting = false;
+    mic.textContent = '🎙️';
     setStatus('Stopped');
-  }else{
-    manualStop=false;
-    document.getElementById('autoListen').checked=true;
+  } else {
+    stopSpeaking();
+    manualStop = false;
+    document.getElementById('autoListen').checked = true;
+    saveSettings();
     startRecognition();
   }
 });
-async function ask(text){
- if(!text.trim())return;
- assistantBusy=true;
- bubble(text,'user');input.value='';
- const wait=bubble('Soch raha hoon…');
- send.disabled=true;setStatus('Thinking');
- let answer='';
- try{
-  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:languageInstruction(text),messages:history,language:detectLanguage(text)})});
-  const data=await r.json();
-  if(!r.ok)throw new Error(data.error||('Server error '+r.status));
-  answer=data.reply||data.response||data.message||'Mujhe jawab nahi mila.';
-  wait.textContent=answer;
-  history.push({role:'user',text},{role:'model',text:answer});
-  history=history.slice(-12);
- }catch(e){
-  answer='Maaf kijiye: '+e.message+'. Internet ya AI backend check karein.';
-  wait.textContent=answer;
- }finally{
-  send.disabled=false;setStatus('Ready');
-  speak(answer,()=>{
-   assistantBusy=false;
-   if(document.getElementById('autoListen').checked&&!manualStop){
-    setTimeout(()=>{if(!isListening&&!recognitionStarting&&!assistantBusy)startRecognition();},700);
-   }
-  });
- }
-}
-send.addEventListener('click',()=>ask(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
-function getLocation(){if(!navigator.geolocation){bubble('Is browser mein Location available nahi hai.');return}document.getElementById('locText').textContent='Location permission ka intezar…';navigator.geolocation.getCurrentPosition(p=>{lastCoords={lat:p.coords.latitude,lon:p.coords.longitude};const url=`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`;document.getElementById('locText').innerHTML='Location mil gayi. <a target="_blank" rel="noopener" href="'+url+'">Google Maps par dekhein</a>';bubble('Aapki location mil gayi hai. Google Maps button se map khol sakte hain.');speak('Aapki location mil gayi hai.')},e=>{const msg=e.code===1?'Location permission deny hui. Browser settings mein allow karein.':'Location nahi mil saki. GPS aur internet check karein.';document.getElementById('locText').textContent=msg;bubble(msg)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
-function mediaSearch(kind){
- const q=document.getElementById('mediaQuery').value.trim();
- if(!q){bubble('Pehle song ya video ka naam likhein.');document.getElementById('mediaQuery').focus();return;}
- const query=kind==='music'?q+' official audio song':q;
- const url='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
- document.getElementById('playerWrap').style.display='none';
- bubble((kind==='music'?'Gaane':'Video')+' ke YouTube results khol raha hoon: '+q);
- const tab=window.open(url,'_blank');
- if(!tab) window.location.href=url;
- speak((kind==='music'?'Gaane':'Video')+' ke results khol raha hoon.');
-}
-document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;if(a==='youtube')window.open('https://www.youtube.com/','_blank');if(a==='instagram')window.open('https://www.instagram.com/','_blank');if(a==='time'){const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});bubble('Abhi '+t+' hai.');speak('Abhi '+t+' hai.')}if(a==='location')getLocation()}));
-document.getElementById('getLocation').onclick=getLocation;
-document.getElementById('openMap').onclick=()=>window.open(lastCoords?`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`:'https://www.google.com/maps','_blank');
-document.getElementById('mediaSearch').onclick=()=>mediaSearch('video');
-document.getElementById('musicSearch').onclick=()=>mediaSearch('music');
-document.getElementById('videoSearch').onclick=()=>mediaSearch('video');
-document.getElementById('autoListen').addEventListener('change',e=>{
- if(e.target.checked){manualStop=false;bubble('Automatic voice mode on. Mic button ek baar dabayein. Ab aap bol sakte hain; AI ke jawab ke baad mic khud dobara sunega.');if(!isListening&&!assistantBusy)startRecognition();}
- else{manualStop=true;if(recognition&&isListening){try{recognition.stop()}catch(err){}}bubble('Voice mode off.');}
-});
 
-function openExternal(url){
-  const w=window.open(url,'_blank','noopener');
-  if(!w) window.location.href=url;
+function openExternal(url) {
+  const w = window.open(url, '_blank', 'noopener,noreferrer');
+  if (!w) window.location.href = url;
 }
-function extractAfter(text, words){
-  const low=text.toLowerCase();
-  for(const word of words){const i=low.indexOf(word);if(i>=0)return text.slice(i+word.length).replace(/^[\s:,-]+/,'').trim();}
+
+function extractSongQuery(rawText) {
+  const text = String(rawText || '').trim();
+  if (!text) return '';
+  const low = text.toLowerCase();
+
+  const hasSongKeyword = /\b(song|songs|gaana|gana|gaane|gane|music|track|audio|sangeet|गाना|गाने|सॉन्ग|म्यूजिक)\b/i.test(low);
+  const hasPlayAction = /\b(chalao|chala|sunao|suna|play|bajao|baja|open|kholo|search|dhundo|चलाओ|सुनाओ|बजाओ|खोलो)\b/i.test(low);
+
+  if (!hasSongKeyword && !hasPlayAction) return '';
+
+  const cleaned = text
+    .replace(/\b(youtube|यूट्यूब|par|pe|mein|main|ke|ka|ki|ek|please|abhi|turant)\b/gi, ' ')
+    .replace(/\b(song|songs|gaana|gana|gaane|gane|music|track|audio|sangeet|chalao|chala|sunao|suna|play|bajao|baja|open|kholo|search|dhundo|karo|kar|do|dijiye|गाना|गाने|सॉन्ग|म्यूजिक|चलाओ|सुनाओ|बजाओ|खोलो|करो)\b/gi, ' ')
+    .replace(/[।.!?]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (cleaned) return cleaned;
+  return hasSongKeyword ? 'trending songs' : '';
+}
+
+function launchSongAuto(songName, originalUserText) {
+  const query = (songName || 'trending songs').trim();
+  const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query + ' song');
+  document.getElementById('mediaQuery').value = query;
+  document.getElementById('playerWrap').style.display = 'none';
+
+  const replyText = 'YouTube par "' + query + '" search karke open kar raha hoon.';
+  renderBubbleNode(originalUserText, 'user');
+  input.value = '';
+  renderBubbleNode(replyText, 'bot', nowTimeLabel(), true, searchUrl, originalUserText);
+  pushHistory(originalUserText, replyText);
+
+  openExternal(searchUrl);
+
+  assistantBusy = true;
+  setStatus('Opening Song');
+  speak(replyText, () => {
+    assistantBusy = false;
+    setStatus('Ready');
+    scheduleAutoListen(900);
+  });
+}
+
+function extractAfter(text, words) {
+  const low = text.toLowerCase();
+  for (const word of words) {
+    const i = low.indexOf(word);
+    if (i >= 0) return text.slice(i + word.length).replace(/^[\s:,-]+/, '').trim();
+  }
   return '';
 }
-function handleCommand(text){
- const q=text.toLowerCase().trim();
- const say=(m)=>{bubble(m);speak(m);};
- if(/^(time|samay|समय|टाइम|kitne baje|क्या समय|वक्त बताओ)$/.test(q)||/(time|samay|समय|टाइम).*(batao|बताओ|what time)/.test(q)){
-  const t=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});say('Abhi '+t+' hai.');return true;
- }
- if(/location|लोकेशन|meri jagah|मेरी जगह|where am i/.test(q)){getLocation();return true;}
- if(/youtube|यूट्यूब/.test(q)){
-  const term=extractAfter(text,['youtube par search karo','youtube pe search karo','youtube search','यूट्यूब पर सर्च करो','यूट्यूब पर','youtube kholo','open youtube','यूट्यूब खोलो']);
-  if(/search|सर्च|dhundo|ढूंढ/.test(q)||term){const query=term||text.replace(/youtube|यूट्यूब|search|सर्च|par|pe|karo|करो/ig,'').trim();openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(query||'trending videos'));say('YouTube par '+(query||'videos')+' search kar raha hoon.');}
-  else{openExternal('https://www.youtube.com/');say('YouTube khol raha hoon.');}return true;
- }
- if(/instagram|इंस्टाग्राम/.test(q)){
-  const term=extractAfter(text,['instagram par search karo','instagram pe search karo','instagram search','इंस्टाग्राम पर सर्च करो','instagram kholo','open instagram','इंस्टाग्राम खोलो']);
-  if(/search|सर्च|dhundo|ढूंढ/.test(q)||term){const query=term||text.replace(/instagram|इंस्टाग्राम|search|सर्च|par|pe|karo|करो/ig,'').trim();openExternal('https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(query));say('Instagram search khol raha hoon.');}
-  else{openExternal('https://www.instagram.com/');say('Instagram khol raha hoon.');}return true;
- }
- if(/^(calculator|calc|गणना|कैलकुलेटर) खोलो?$/.test(q)||/(calculate|hisab|गिनती|जोड़|multiply|plus|minus|divided|into)/.test(q)){
-  const expr=text.replace(/(calculate|calculator|hisab|kitna|hoga|jodo|जोड़ो|गुणा|भाग|कितना|है|please)/ig,'').replace(/plus/ig,'+').replace(/minus/ig,'-').replace(/into|multiply by/ig,'*').replace(/divided by/ig,'/').replace(/x/ig,'*').trim();
-  try{const result=calcExpression(expr);say('Jawab '+result+' hai.');}catch(e){say('Calculator khol raha hoon. Aap hisaab likh sakte hain: 125 * 4 + 20.');}
+
+function calcExpression(rawExpr) {
+  let s = String(rawExpr || '').trim();
+  const ofMatch = s.match(/(\d+(?:\.\d+)?)\s*%\s*(?:of|ka|ki|ke)\s*(\d+(?:\.\d+)?)/i);
+  if (ofMatch) {
+    return Number(((Number(ofMatch[1]) / 100) * Number(ofMatch[2])).toFixed(6));
+  }
+  s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '').trim();
+  if (!s || !/^[0-9+\-*/().%\s]+$/.test(s)) {
+    throw new Error('Sirf numbers, % aur + - * / ( ) use karein.');
+  }
+  const value = Function('"use strict";return (' + s + ')')();
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    throw new Error('Hisab solve nahi hua.');
+  }
+  return Number(value.toFixed(6));
+}
+
+function getLocation() {
+  if (!navigator.geolocation) {
+    renderBubbleNode('Is browser mein Location available nahi hai.');
+    return;
+  }
+  document.getElementById('locText').textContent = 'Location permission ka intezar…';
+  navigator.geolocation.getCurrentPosition(
+    (p) => {
+      lastCoords = { lat: p.coords.latitude, lon: p.coords.longitude };
+      const url = `https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`;
+      document.getElementById('locText').innerHTML = 'Location mil gayi. <a target="_blank" rel="noopener noreferrer" href="' + url + '">Google Maps par dekhein</a>';
+      renderBubbleNode('Aapki location mil gayi hai. Google Maps button se map khol sakte hain.');
+      speak('Aapki location mil gayi hai.');
+    },
+    (e) => {
+      const msg = e.code === 1
+        ? 'Location permission deny hui. Browser settings mein allow karein.'
+        : 'Location nahi mil saki. GPS aur internet check karein.';
+      document.getElementById('locText').textContent = msg;
+      renderBubbleNode(msg);
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+  );
+}
+
+function mediaSearch(kind) {
+  const q = document.getElementById('mediaQuery').value.trim();
+  if (!q) {
+    renderBubbleNode('Pehle song ya video ka naam likhein.');
+    document.getElementById('mediaQuery').focus();
+    return;
+  }
+  const query = kind === 'music' ? q + ' song' : q;
+  const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
+  document.getElementById('playerWrap').style.display = 'none';
+  const msg = (kind === 'music' ? 'Gaane' : 'Video') + ' ke YouTube results khol raha hoon: ' + q;
+  renderBubbleNode(msg, 'bot', nowTimeLabel(), true, url);
+  openExternal(url);
+  speak(msg);
+}
+
+function finishLocalCommand(userText, replyText, shouldSpeak = true) {
+  renderBubbleNode(userText, 'user');
+  input.value = '';
+  renderBubbleNode(replyText, 'bot', nowTimeLabel(), true, '', userText);
+  pushHistory(userText, replyText);
+  if (shouldSpeak) {
+    assistantBusy = true;
+    setStatus('Speaking');
+    speak(replyText, () => {
+      assistantBusy = false;
+      setStatus('Ready');
+      scheduleAutoListen(700);
+    });
+  }
+}
+
+function addMemoryItem(text) {
+  const clean = String(text || '').trim();
+  if (!clean) return false;
+  memories.unshift({ id: Date.now(), text: clean });
+  memories = memories.slice(0, 25);
+  try { localStorage.setItem(STORAGE_KEYS.memories, JSON.stringify(memories)); } catch (e) {}
+  renderMemories();
   return true;
- }
- if(/battery|बैटरी|charge kitna/.test(q)){
-  document.getElementById('batteryTool').click();return true;
- }
- if(/weather|mausam|मौसम/.test(q)){openExternal('https://www.google.com/search?q='+encodeURIComponent('weather today '+text));say('Mausam ki jaankari khol raha hoon.');return true;}
- if(/news|khabar|खबर|समाचार/.test(q)){openExternal('https://news.google.com/');say('Latest news khol raha hoon.');return true;}
- if(/song|music|gaana|gana|गाना|गाने|म्यूजिक/.test(q)){
-  const query=extractAfter(text,['song search karo','song chalao','music chalao','gaana chalao','gana chalao','गाना चलाओ','गाने चलाओ'])||text;
-  openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(query+' official audio'));say('Gaane search kar raha hoon.');return true;
- }
- if(/video|वीडियो/.test(q)&&/(chalao|play|search|dikhao|खोलो)/.test(q)){openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(text));say('Video search khol raha hoon.');return true;}
- if(/photo|picture|pic|फोटो|तस्वीर/.test(q)&&/(edit|editing|sudhar|बदल|सजाओ|बनाओ)/.test(q)){
-  say('Photo editor khol raha hoon. Apni photo editor mein khud select karein; photo yahan upload nahi hoti.');openExternal('https://www.photopea.com/');return true;
- }
- if(/video edit|वीडियो एडिट/.test(q)){say('Video editor khol raha hoon.');openExternal('https://www.canva.com/video-editor/');return true;}
- if(/call|phone lagao|फोन लगाओ|कॉल करो|call karo|dial/.test(q)){
-  const number=(text.match(/(?:\+?\d[\d\s-]{5,}\d)/)||[])[0];
-  if(number){const clean=number.replace(/[\s-]/g,'');if(confirm('Is number par call karne ke liye dialer kholun? '+clean)){window.location.href='tel:'+clean;}return true;}
-  const contact=extractAfter(text,['call karo','call kar','phone lagao','कॉल करो','फोन लगाओ','dial']) || ((text.match(/^(.+?)\s+ko\s+call/i)||[])[1]) || ((text.match(/call\s+(.+)$/i)||[])[1]);
-  const who=(contact||'contact').replace(/\b(please|now|abhi|karo|kar do)\b/ig,'').trim()||'contact';
-  const n=prompt(who+' ka phone number enter karein. Browser contacts ko khud nahi padh sakta:');
-  if(n&&/^\+?[0-9][0-9 -]{5,17}$/.test(n.trim())){if(confirm(who+' ko call karne ke liye dialer kholun?'))window.location.href='tel:'+n.replace(/[ -]/g,'');}
-  else if(n)say('Valid phone number enter karein.');
+}
+
+function deleteMemoryItem(id) {
+  memories = memories.filter(m => m.id !== id);
+  try { localStorage.setItem(STORAGE_KEYS.memories, JSON.stringify(memories)); } catch (e) {}
+  renderMemories();
+}
+
+function renderMemories() {
+  memoryList.innerHTML = '';
+  if (!memories.length) {
+    const empty = document.createElement('div');
+    empty.className = 'note';
+    empty.textContent = 'Koi saved memory nahi hai. Yahan apni preference add karein taaki AI yaad rakhe.';
+    memoryList.appendChild(empty);
+    return;
+  }
+  for (const item of memories) {
+    const row = document.createElement('div');
+    row.className = 'list-item';
+    const span = document.createElement('span');
+    span.textContent = item.text;
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'mini-btn';
+    delBtn.textContent = '✕';
+    delBtn.onclick = () => deleteMemoryItem(item.id);
+    actions.appendChild(delBtn);
+    row.appendChild(span);
+    row.appendChild(actions);
+    memoryList.appendChild(row);
+  }
+}
+
+function addNoteItem(text) {
+  const clean = String(text || '').trim();
+  if (!clean) return false;
+  notes.unshift({ id: Date.now(), text: clean, createdAt: nowTimeLabel() });
+  notes = notes.slice(0, 50);
+  try { localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes)); } catch (e) {}
+  renderNotes();
   return true;
- }
- if(/alarm|timer|reminder|अलार्म|टाइमर/.test(q)){document.getElementById('alarmTool').click();return true;}
- if(/photo editor|फोटो एडिटर/.test(q)){openExternal('https://www.photopea.com/');say('Photo editor khol raha hoon.');return true;}
- return false;
 }
-const originalAsk=ask;ask=async function(text){if(!text.trim())return;if(handleCommand(text)){bubble(text,'user');input.value='';return}return originalAsk(text)};
 
-// Professional chat helpers: local chat history stays on this device.
-let lastAssistantReply='';
-const originalBubble=bubble;
-bubble=function(text,who='bot'){
-  const node=originalBubble(text,who);
-  if(who==='bot' && text && text!=='Soch raha hoon…') lastAssistantReply=text;
-  return node;
-};
-function clearVisibleChat(){
-  chat.innerHTML='';
-  history=[];
-  lastAssistantReply='';
-  bubble('Nayi chat shuru! 😊 Chat, voice, ideas, writing aur daily tasks — main madad ke liye yahan hoon.');
+function deleteNoteItem(id) {
+  notes = notes.filter(n => n.id !== id);
+  try { localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes)); } catch (e) {}
+  renderNotes();
 }
-document.getElementById('newChat')?.addEventListener('click',clearVisibleChat);
-document.getElementById('clearChat')?.addEventListener('click',()=>{
-  if(confirm('Is chat ko clear karna hai?')) clearVisibleChat();
-});
-document.getElementById('copyLast')?.addEventListener('click',async()=>{
-  if(!lastAssistantReply){bubble('Abhi copy karne ke liye AI ka jawab nahi hai.');return;}
-  try{await navigator.clipboard.writeText(lastAssistantReply);bubble('AI ka aakhri jawab copy ho gaya.');}
-  catch(e){bubble('Copy permission nahi mili. Jawab ko long-press karke copy karein.');}
-});
-document.getElementById('readLast')?.addEventListener('click',()=>{
-  if(lastAssistantReply) speak(lastAssistantReply);
-  else bubble('Abhi sunane ke liye AI ka jawab nahi hai.');
-});
-document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.prompt)));
 
-
-// Smart tools: calculator, battery, timer, call and online utilities.
-const smartResult=document.getElementById('smartResult');
-function calcExpression(expr){
-  const s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'').trim();
-  if(!s || !/^[0-9+\-*/().%\s]+$/.test(s)) throw new Error('Sirf numbers aur + - * / % brackets use karein.');
-  // Evaluate only a strictly validated arithmetic expression.
-  const value=Function('"use strict";return ('+s+')')();
-  if(typeof value!=='number'||!Number.isFinite(value)) throw new Error('Hisab solve nahi hua.');
-  return value;
+function renderNotes() {
+  notesList.innerHTML = '';
+  if (!notes.length) {
+    const empty = document.createElement('div');
+    empty.className = 'note';
+    empty.textContent = 'Abhi koi note save nahi hai. Upar likhkar Save dabayein ya bolein: "note likho ...".';
+    notesList.appendChild(empty);
+    return;
+  }
+  for (const item of notes) {
+    const row = document.createElement('div');
+    row.className = 'list-item';
+    const span = document.createElement('span');
+    span.textContent = item.text;
+    const actions = document.createElement('div');
+    actions.className = 'item-actions';
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'mini-btn';
+    copyBtn.textContent = 'Copy';
+    copyBtn.onclick = async () => {
+      try { await navigator.clipboard.writeText(item.text); } catch (e) {}
+    };
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'mini-btn';
+    delBtn.textContent = '✕';
+    delBtn.onclick = () => deleteNoteItem(item.id);
+    actions.appendChild(copyBtn);
+    actions.appendChild(delBtn);
+    row.appendChild(span);
+    row.appendChild(actions);
+    notesList.appendChild(row);
+  }
 }
-document.getElementById('calcTool').onclick=()=>{
-  const q=prompt('Hisab likhein, jaise 125*4+20'); if(!q)return;
-  try{const ans=calcExpression(q);smartResult.textContent=q+' = '+ans;bubble(q+' = '+ans);speak('Jawab '+ans+' hai.');}
-  catch(e){smartResult.textContent=e.message;}
-};
-document.getElementById('batteryTool').onclick=async()=>{
-  if(!navigator.getBattery){smartResult.textContent='Is browser mein battery status support nahi hai.';return;}
-  try{const b=await navigator.getBattery();const p=Math.round(b.level*100);const msg='Battery '+p+' percent hai. '+(b.charging?'Phone charging ho raha hai.':'Phone charging par nahi hai.');smartResult.textContent=msg;bubble(msg);speak(msg);}
-  catch(e){smartResult.textContent='Battery status nahi mil saka.';}
-};
-document.getElementById('alarmTool').onclick=()=>{
-  const raw=prompt('Kitne minute baad reminder/alarm? (1 se 1440)');if(raw===null)return;
-  const mins=Number(raw);if(!Number.isFinite(mins)||mins<1||mins>1440){smartResult.textContent='1 se 1440 minute ke beech number daalein.';return;}
-  smartResult.textContent='Timer set: '+mins+' minute. Altaf AI page khula rakhein.';
-  setTimeout(()=>{alert('⏰ ALTAF AI reminder!');speak('Altaf, aapka reminder time ho gaya hai.');},mins*60000);
-};
-document.getElementById('callTool').onclick=()=>{
-  const n=prompt('Jis number par call karna hai woh enter karein:');if(!n)return;
-  if(!/^\+?[0-9][0-9 -]{5,17}$/.test(n)){smartResult.textContent='Valid phone number enter karein.';return;}
-  if(confirm('Is number par phone dialer kholna hai? '+n)){location.href='tel:'+n.replace(/[ -]/g,'');}
-};
-document.getElementById('weatherTool').onclick=()=>window.open('https://www.google.com/search?q=weather+today','_blank','noopener');
-document.getElementById('newsTool').onclick=()=>window.open('https://news.google.com/','_blank','noopener');
-document.getElementById('photoTool').onclick=()=>window.open('https://www.canva.com/photo-editor/','_blank','noopener');
-document.getElementById('videoEditTool').onclick=()=>window.open('https://www.capcut.com/','_blank','noopener');
 
-if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function startCountdownTimer(mins) {
+  if (timerInterval) clearInterval(timerInterval);
+  timerEndAt = Date.now() + mins * 60000;
+  timerBar.style.display = 'flex';
+  smartResult.textContent = 'Timer set: ' + mins + ' minute. Altaf AI page khula rakhein.';
+
+  const tick = () => {
+    const leftMs = timerEndAt - Date.now();
+    if (leftMs <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerBar.style.display = 'none';
+      smartResult.textContent = 'Reminder poora ho gaya!';
+      alert('⏰ ALTAF AI reminder!');
+      speak('Aapka reminder time ho gaya hai.');
+      return;
+    }
+    const totalSec = Math.ceil(leftMs / 1000);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    timerText.textContent = `⏳ Timer bacha hai: ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+document.getElementById('cancelTimer').onclick = () => {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  timerBar.style.display = 'none';
+  smartResult.textContent = 'Timer cancel kar diya gaya.';
+};
+
+function handleCommand(text) {
+  const q = text.toLowerCase().trim();
+
+  if (/^(stop|chup|ruk|band karo|stop speaking|awaaz band)/.test(q)) {
+    renderBubbleNode(text, 'user');
+    input.value = '';
+    stopSpeaking();
+    renderBubbleNode('Awaaz rok di gayi hai.');
+    return true;
+  }
+
+  if (/update check|check update|apne aap ko update|update karo/.test(q)) {
+    renderBubbleNode(text, 'user');
+    input.value = '';
+    runAutoUpdateCheck(true);
+    return true;
+  }
+
+  const songQuery = extractSongQuery(text);
+  if (songQuery) {
+    launchSongAuto(songQuery, text);
+    return true;
+  }
+
+  const ruleText = extractAfter(text, ['rule banao', 'sudhar yaad rakho', 'learn rule', 'apne ko behtar banao']);
+  if (/^(rule banao|sudhar yaad rakho|learn rule)/.test(q) && ruleText) {
+    addLearnedRule(ruleText);
+    finishLocalCommand(text, 'Naya self-improvement rule seekh liya: "' + ruleText + '"');
+    return true;
+  }
+
+  const memText = extractAfter(text, ['yaad rakhna', 'memory me daalo', 'remember that', 'save memory']);
+  if (/^(yaad rakhna|memory me daalo|remember that|save memory)/.test(q) && memText) {
+    addMemoryItem(memText);
+    finishLocalCommand(text, 'Memory save kar li gayi hai: "' + memText + '"');
+    return true;
+  }
+
+  const noteText = extractAfter(text, ['note likho', 'note save karo', 'yaad rakho', 'save note', 'नोट लिखो']);
+  if (/^(note likho|note save karo|yaad rakho|save note|नोट लिखो)/.test(q) && noteText) {
+    addNoteItem(noteText);
+    finishLocalCommand(text, 'Note save ho gaya: "' + noteText + '"');
+    return true;
+  }
+
+  if (/^(time|samay|समय|टाइम|kitne baje|क्या समय|वक्त बताओ)$/.test(q) || /(time|samay|समय|टाइम).*(batao|बताओ|what time)/.test(q)) {
+    const t = new Date().toLocaleString('hi-IN', { dateStyle: 'full', timeStyle: 'short' });
+    finishLocalCommand(text, 'Abhi ' + t + ' hai.');
+    return true;
+  }
+
+  if (/location|लोकेशन|meri jagah|मेरी जगह|where am i/.test(q)) {
+    renderBubbleNode(text, 'user');
+    input.value = '';
+    getLocation();
+    return true;
+  }
+
+  if (/youtube|यूट्यूब/.test(q)) {
+    const term = extractAfter(text, ['youtube par search karo', 'youtube pe search karo', 'youtube search', 'यूट्यूब पर सर्च करो', 'यूट्यूब पर', 'youtube kholo', 'open youtube', 'यूट्यूब खोलो']);
+    if (/search|सर्च|dhundo|ढूंढ/.test(q) || term) {
+      const query = term || text.replace(/youtube|यूट्यूब|search|सर्च|par|pe|karo|करो/ig, '').trim();
+      const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query || 'trending videos');
+      openExternal(url);
+      finishLocalCommand(text, 'YouTube par ' + (query || 'videos') + ' search kar raha hoon.');
+    } else {
+      openExternal('https://www.youtube.com/');
+      finishLocalCommand(text, 'YouTube khol raha hoon.');
+    }
+    return true;
+  }
+
+  if (/instagram|इंस्टाग्राम/.test(q)) {
+    const term = extractAfter(text, ['instagram par search karo', 'instagram pe search karo', 'instagram search', 'इंस्टाग्राम पर सर्च करो', 'instagram kholo', 'open instagram', 'इंस्टाग्राम खोलो']);
+    if (/search|सर्च|dhundo|ढूंढ/.test(q) || term) {
+      const query = term || text.replace(/instagram|इंस्टाग्राम|search|सर्च|par|pe|karo|करो/ig, '').trim();
+      openExternal('https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(query));
+      finishLocalCommand(text, 'Instagram search khol raha hoon.');
+    } else {
+      openExternal('https://www.instagram.com/');
+      finishLocalCommand(text, 'Instagram khol raha hoon.');
+    }
+    return true;
+  }
+
+  if (/^(calculator|calc|गणना|कैलकुलेटर)\s*खोलो?$/.test(q) || /(calculate|hisab|गिनती|जोड़|multiply|plus|minus|divided|into|percent|%)/.test(q)) {
+    const expr = text
+      .replace(/(calculate|calculator|hisab|kitna|hoga|jodo|जोड़ो|गुणा|भाग|कितना|है|please)/ig, '')
+      .replace(/\bplus\b/ig, '+')
+      .replace(/\bminus\b/ig, '-')
+      .replace(/\b(into|multiply by)\b/ig, '*')
+      .replace(/\bdivided by\b/ig, '/')
+      .replace(/\bx\b/ig, '*')
+      .trim();
+    try {
+      const result = calcExpression(expr);
+      finishLocalCommand(text, 'Jawab ' + result + ' hai.');
+    } catch (e) {
+      finishLocalCommand(text, 'Calculator khol raha hoon. Aap hisaab likh sakte hain: 125 * 4 + 20 ya 20% of 500.');
+    }
+    return true;
+  }
+
+  if (/battery|बैटरी|charge kitna/.test(q)) {
+    renderBubbleNode(text, 'user');
+    input.value = '';
+    document.getElementById('batteryTool').click();
+    return true;
+  }
+
+  if (/weather|mausam|मौसम/.test(q)) {
+    openExternal('https://www.google.com/search?q=' + encodeURIComponent('weather today ' + text));
+    finishLocalCommand(text, 'Mausam ki jaankari khol raha hoon.');
+    return true;
+  }
+
+  if (/news|khabar|खबर|समाचार/.test(q)) {
+    openExternal('https://news.google.com/');
+    finishLocalCommand(text, 'Latest news khol raha hoon.');
+    return true;
+  }
+
+  if (/video|वीडियो/.test(q) && /(chalao|play|search|dikhao|खोलो)/.test(q)) {
+    openExternal('https://www.youtube.com/results?search_query=' + encodeURIComponent(text));
+    finishLocalCommand(text, 'Video search khol raha hoon.');
+    return true;
+  }
+
+  if (/photo|picture|pic|फोटो|तस्वीर/.test(q) && /(edit|editing|sudhar|बदल|सजाओ|बनाओ|editor|एडिटर)/.test(q)) {
+    openExternal('https://www.photopea.com/');
+    finishLocalCommand(text, 'Photo editor khol raha hoon. Apni photo editor mein khud select karein.');
+    return true;
+  }
+
+  if (/video edit|वीडियो एडिट/.test(q)) {
+    openExternal('https://www.canva.com/video-editor/');
+    finishLocalCommand(text, 'Video editor khol raha hoon.');
+    return true;
+  }
+
+  if (/call|phone lagao|फोन लगाओ|कॉल करो|call karo|dial/.test(q)) {
+    renderBubbleNode(text, 'user');
+    input.value = '';
+    const number = (text.match(/(?:\+?\d[\d\s-]{5,}\d)/) || [])[0];
+    if (number) {
+      const clean = number.replace(/[\s-]/g, '');
+      if (confirm('Is number par call karne ke liye dialer kholun? ' + clean)) {
+        window.location.href = 'tel:' + clean;
+      }
+      return true;
+    }
+    const contact = extractAfter(text, ['call karo', 'call kar', 'phone lagao', 'कॉल करो', 'फोन लगाओ', 'dial'])
+      || ((text.match(/^(.+?)\s+ko\s+call/i) || [])[1])
+      || ((text.match(/call\s+(.+)$/i) || [])[1]);
+    const who = (contact || 'contact').replace(/\b(please|now|abhi|karo|kar do)\b/ig, '').trim() || 'contact';
+    const n = prompt(who + ' ka phone number enter karein. Browser contacts ko khud nahi padh sakta:');
+    if (n && /^\+?[0-9][0-9 -]{5,17}$/.test(n.trim())) {
+      if (confirm(who + ' ko call karne ke liye dialer kholun?')) {
+        window.location.href = 'tel:' + n.replace(/[ -]/g, '');
+      }
+    } else if (n) {
+      renderBubbleNode('Valid phone number enter karein.');
+    }
+    return true;
+  }
+
+  if (/alarm|timer|reminder|अलार्म|टाइमर/.test(q)) {
+    renderBubbleNode(text, 'user');
+    input.value = '';
+    document.getElementById('alarmTool').click();
+    return true;
+  }
+
+  return false;
+}
+
+async function ask(text, isRegenerate = false) {
+  let cleanText = String(text || '').trim();
+  if (!cleanText) return;
+
+  if (!isRegenerate && /aakhri jawab aur asaan shabdon mein samjhao/i.test(cleanText) && lastAssistantReply) {
+    cleanText = 'Is jawab ko aur aasaan aur seedhe shabdon mein samjhao:\n\n' + lastAssistantReply;
+  }
+
+  if (!isRegenerate && handleCommand(cleanText)) return;
+
+  stopSpeaking();
+  assistantBusy = true;
+  if (isListening || recognitionStarting) {
+    try { recognition?.stop(); } catch (e) {}
+  }
+
+  if (!isRegenerate) {
+    lastUserPrompt = cleanText;
+    renderBubbleNode(cleanText, 'user');
+    input.value = '';
+  }
+
+  const wait = renderBubbleNode('Soch raha hoon…', 'bot', nowTimeLabel(), false);
+  send.disabled = true;
+  setStatus('Thinking');
+
+  let answer = '';
+  try {
+    const r = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: languageInstruction(cleanText),
+        messages: history,
+        language: detectLanguage(cleanText)
+      })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || ('Server error ' + r.status));
+    answer = data.reply || data.response || data.message || 'Mujhe jawab nahi mila.';
+    wait.textContent = answer;
+    lastAssistantReply = answer;
+    renderedMessages.push({ text: answer, who: 'bot', time: nowTimeLabel(), linkUrl: '', sourcePrompt: cleanText });
+    pushHistory(cleanText, answer);
+  } catch (e) {
+    answer = 'Maaf kijiye: ' + e.message + '. Internet ya AI backend check karein.';
+    wait.textContent = answer;
+    lastAssistantReply = answer;
+    renderedMessages.push({ text: answer, who: 'bot', time: nowTimeLabel(), linkUrl: '', sourcePrompt: cleanText });
+    saveState();
+  } finally {
+    send.disabled = false;
+    setStatus('Speaking');
+    speak(answer, () => {
+      assistantBusy = false;
+      setStatus('Ready');
+      scheduleAutoListen(700);
+    });
+  }
+}
+
+function saveSettings() {
+  try {
+    const cfg = {
+      thinkMode: document.getElementById('thinkMode').value,
+      emotionMode: document.getElementById('emotionMode').value,
+      aiStyle: document.getElementById('aiStyle').value,
+      speak: document.getElementById('speak').checked,
+      voice: document.getElementById('voice').value,
+      ultronMode: document.getElementById('ultronMode').checked,
+      voiceLang: document.getElementById('voiceLang').value,
+      autoListen: document.getElementById('autoListen').checked,
+      autoUpdateToggle: document.getElementById('autoUpdateToggle').checked
+    };
+    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(cfg));
+  } catch (e) {}
+  updateHeaderSubtitle();
+}
+
+function loadSavedState() {
+  try {
+    const rawCfg = localStorage.getItem(STORAGE_KEYS.settings);
+    if (rawCfg) {
+      const cfg = JSON.parse(rawCfg);
+      if (cfg.thinkMode) document.getElementById('thinkMode').value = cfg.thinkMode;
+      if (cfg.emotionMode) document.getElementById('emotionMode').value = cfg.emotionMode;
+      if (cfg.aiStyle) document.getElementById('aiStyle').value = cfg.aiStyle;
+      if (typeof cfg.speak === 'boolean') document.getElementById('speak').checked = cfg.speak;
+      if (cfg.voice) document.getElementById('voice').value = cfg.voice;
+      if (typeof cfg.ultronMode === 'boolean') document.getElementById('ultronMode').checked = cfg.ultronMode;
+      if (cfg.voiceLang) document.getElementById('voiceLang').value = cfg.voiceLang;
+      if (typeof cfg.autoListen === 'boolean') document.getElementById('autoListen').checked = cfg.autoListen;
+      if (typeof cfg.autoUpdateToggle === 'boolean') document.getElementById('autoUpdateToggle').checked = cfg.autoUpdateToggle;
+    }
+
+    const rawHist = localStorage.getItem(STORAGE_KEYS.history);
+    if (rawHist) history = JSON.parse(rawHist) || [];
+
+    const rawMsgs = localStorage.getItem(STORAGE_KEYS.messages);
+    const savedMsgs = rawMsgs ? JSON.parse(rawMsgs) : [];
+    if (Array.isArray(savedMsgs) && savedMsgs.length) {
+      renderedMessages = [];
+      for (const m of savedMsgs) {
+        if (m.who === 'user') lastUserPrompt = m.text;
+        renderBubbleNode(m.text, m.who, m.time || nowTimeLabel(), true, m.linkUrl || '', m.sourcePrompt || '');
+      }
+    } else {
+      renderBubbleNode('Assalamualaikum! 😊 Main Altaf AI hoon. Soch-samajh kar jawab, feelings aur halka jealousy wala अंदाज — sab tayyar hai.', 'bot');
+    }
+
+    const rawNotes = localStorage.getItem(STORAGE_KEYS.notes);
+    notes = rawNotes ? JSON.parse(rawNotes) : [];
+
+    const rawMems = localStorage.getItem(STORAGE_KEYS.memories);
+    memories = rawMems ? JSON.parse(rawMems) : [];
+
+    const rawRules = localStorage.getItem(STORAGE_KEYS.rules);
+    learnedRules = rawRules ? JSON.parse(rawRules) : [];
+  } catch (e) {
+    renderBubbleNode('Assalamualaikum! 😊 Main Altaf AI hoon.', 'bot');
+  }
+  updateHeaderSubtitle();
+  renderNotes();
+  renderMemories();
+  renderRules();
+}
+
+for (const id of ['thinkMode', 'emotionMode', 'aiStyle', 'speak', 'voice', 'ultronMode', 'voiceLang', 'autoUpdateToggle']) {
+  document.getElementById(id)?.addEventListener('change', saveSettings);
+}
+
+chatSearch.addEventListener('input', applyChatSearchFilter);
+document.getElementById('clearChatSearch').onclick = () => {
+  chatSearch.value = '';
+  applyChatSearchFilter();
+};
+
+send.addEventListener('click', () => ask(input.value));
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') ask(input.value);
+});
+
+document.querySelectorAll('[data-action]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const a = b.dataset.action;
+    if (a === 'youtube') openExternal('https://www.youtube.com/');
+    if (a === 'instagram') openExternal('https://www.instagram.com/');
+    if (a === 'time') {
+      const t = new Date().toLocaleString('hi-IN', { dateStyle: 'full', timeStyle: 'short' });
+      renderBubbleNode('Abhi ' + t + ' hai.');
+      speak('Abhi ' + t + ' hai.');
+    }
+    if (a === 'location') getLocation();
+    if (a === 'update') runAutoUpdateCheck(true);
+  });
+});
+
+document.getElementById('getLocation').onclick = getLocation;
+document.getElementById('openMap').onclick = () => {
+  openExternal(lastCoords ? `https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}` : 'https://www.google.com/maps');
+};
+document.getElementById('mediaSearch').onclick = () => mediaSearch('video');
+document.getElementById('musicSearch').onclick = () => mediaSearch('music');
+document.getElementById('videoSearch').onclick = () => mediaSearch('video');
+
+document.getElementById('autoListen').addEventListener('change', (e) => {
+  saveSettings();
+  if (e.target.checked) {
+    manualStop = false;
+    renderBubbleNode('Automatic voice mode on. Mic button ek baar dabayein. Ab aap bol sakte hain; AI ke jawab ke baad mic khud dobara sunega.');
+    if (!isListening && !assistantBusy) startRecognition();
+  } else {
+    manualStop = true;
+    if (recognition && (isListening || recognitionStarting)) {
+      try { recognition.stop(); } catch (err) {}
+    }
+    renderBubbleNode('Voice mode off.');
+  }
+});
+
+function clearVisibleChat() {
+  stopSpeaking();
+  chat.innerHTML = '';
+  history = [];
+  renderedMessages = [];
+  lastAssistantReply = '';
+  lastUserPrompt = '';
+  saveState();
+  renderBubbleNode('Nayi chat shuru! 😊 Main yahin hoon aapke saath.', 'bot');
+}
+
+document.getElementById('regenLast')?.addEventListener('click', () => {
+  if (!lastUserPrompt) {
+    renderBubbleNode('Regenerate karne ke liye pichla prompt nahi mila.');
+    return;
+  }
+  ask(lastUserPrompt, true);
+});
+document.getElementById('stopSpeak')?.addEventListener('click', stopSpeaking);
+document.getElementById('newChat')?.addEventListener('click', clearVisibleChat);
+document.getElementById('clearChat')?.addEventListener('click', () => {
+  if (confirm('Is chat ko clear karna hai?')) clearVisibleChat();
+});
+document.getElementById('copyLast')?.addEventListener('click', async () => {
+  if (!lastAssistantReply) {
+    renderBubbleNode('Abhi copy karne ke liye AI ka jawab nahi hai.');
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(lastAssistantReply);
+    renderBubbleNode('AI ka aakhri jawab copy ho gaya.');
+  } catch (e) {
+    renderBubbleNode('Copy permission nahi mili. Jawab ko long-press karke copy karein.');
+  }
+});
+document.getElementById('readLast')?.addEventListener('click', () => {
+  if (lastAssistantReply) speak(lastAssistantReply);
+  else renderBubbleNode('Abhi sunane ke liye AI ka jawab nahi hai.');
+});
+document.getElementById('exportChat')?.addEventListener('click', () => {
+  if (!renderedMessages.length) {
+    renderBubbleNode('Export karne ke liye koi chat nahi hai.');
+    return;
+  }
+  const content = renderedMessages
+    .map(m => `[${m.time || ''}] ${m.who === 'user' ? 'Aap' : 'Altaf AI'}: ${m.text}`)
+    .join('\n\n');
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `altaf-ai-chat-${new Date().toISOString().slice(0, 10)}.txt`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.querySelectorAll('[data-prompt]').forEach((b) => {
+  b.addEventListener('click', () => ask(b.dataset.prompt));
+});
+
+document.getElementById('calcTool').onclick = () => {
+  const q = prompt('Hisab likhein, jaise 125*4+20 ya 20% of 500');
+  if (!q) return;
+  try {
+    const ans = calcExpression(q);
+    smartResult.textContent = q + ' = ' + ans;
+    renderBubbleNode(q + ' = ' + ans);
+    speak('Jawab ' + ans + ' hai.');
+  } catch (e) {
+    smartResult.textContent = e.message;
+  }
+};
+
+document.getElementById('batteryTool').onclick = async () => {
+  if (!navigator.getBattery) {
+    smartResult.textContent = 'Is browser mein battery status support nahi hai.';
+    return;
+  }
+  try {
+    const b = await navigator.getBattery();
+    const p = Math.round(b.level * 100);
+    const msg = 'Battery ' + p + ' percent hai. ' + (b.charging ? 'Phone charging ho raha hai.' : 'Phone charging par nahi hai.');
+    smartResult.textContent = msg;
+    renderBubbleNode(msg);
+    speak(msg);
+  } catch (e) {
+    smartResult.textContent = 'Battery status nahi mil saka.';
+  }
+};
+
+document.getElementById('alarmTool').onclick = () => {
+  const raw = prompt('Kitne minute baad reminder/alarm? (1 se 1440)');
+  if (raw === null) return;
+  const mins = Number(raw);
+  if (!Number.isFinite(mins) || mins < 1 || mins > 1440) {
+    smartResult.textContent = '1 se 1440 minute ke beech number daalein.';
+    return;
+  }
+  startCountdownTimer(mins);
+};
+
+document.getElementById('callTool').onclick = () => {
+  const n = prompt('Jis number par call karna hai woh enter karein:');
+  if (!n) return;
+  if (!/^\+?[0-9][0-9 -]{5,17}$/.test(n.trim())) {
+    smartResult.textContent = 'Valid phone number enter karein.';
+    return;
+  }
+  if (confirm('Is number par phone dialer kholna hai? ' + n)) {
+    location.href = 'tel:' + n.replace(/[ -]/g, '');
+  }
+};
+
+document.getElementById('weatherTool').onclick = () => openExternal('https://www.google.com/search?q=weather+today');
+document.getElementById('newsTool').onclick = () => openExternal('https://news.google.com/');
+document.getElementById('photoTool').onclick = () => openExternal('https://www.canva.com/photo-editor/');
+document.getElementById('videoEditTool').onclick = () => openExternal('https://www.capcut.com/');
+
+document.getElementById('saveRule').onclick = () => {
+  if (addLearnedRule(ruleInput.value)) ruleInput.value = '';
+};
+ruleInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && addLearnedRule(ruleInput.value)) ruleInput.value = '';
+});
+
+document.getElementById('saveMemory').onclick = () => {
+  if (addMemoryItem(memoryInput.value)) memoryInput.value = '';
+};
+memoryInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && addMemoryItem(memoryInput.value)) memoryInput.value = '';
+});
+
+document.getElementById('saveNote').onclick = () => {
+  if (addNoteItem(noteInput.value)) noteInput.value = '';
+};
+noteInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && addNoteItem(noteInput.value)) noteInput.value = '';
+});
+
+loadSavedState();
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(() => {
+      if (document.getElementById('autoUpdateToggle')?.checked) {
+        runAutoUpdateCheck(false);
+      }
+    }).catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
