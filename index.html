@@ -322,6 +322,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
 .btn{border:0;border-radius:50%;background:linear-gradient(135deg,#2ce0ff,#2684ff);color:#02101e;font-weight:700;min-width:50px;width:50px;height:50px;padding:0;font-size:17px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.secondary{background:#12233b;color:#d9f5ff;border:1px solid #2f4d73}
+.btn.listening-btn{background:#5c1624;color:#ffd6de;border-color:#ff6b88}
 
 .settings{order:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 2px 12px;padding:11px 13px;border:1px solid #1c314d;border-radius:15px;background:var(--panel)}
 .settings label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
@@ -434,7 +435,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     </div>
 
     <div class="dock-row">
-      <button type="button" class="dock-btn active-pill" id="dockMic"><span>🎙️</span>Voice</button>
+      <button type="button" class="dock-btn" id="dockMic"><span>🎙️</span>Voice</button>
       <button type="button" class="dock-btn active-pill" id="dockSpeaker"><span>🔊</span>Speaker</button>
       <button type="button" class="dock-btn" id="dockFocus"><span>⛶</span>Focus</button>
       <button type="button" class="dock-btn" id="dockChat"><span>💬</span>Chat</button>
@@ -444,7 +445,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
   <section class="hero">
     <h2>Assalamualaikum! 👋</h2>
-    <p>Main Altaf AI hoon — APK shell compatibility, share catcher, mood & habit tracker, prompt vault aur voice tools ke saath.</p>
+    <p>Main Altaf AI hoon — voice controls, share catcher, mood & habit tracker, prompt vault aur smart tools ke saath.</p>
   </section>
 
   <div class="preset-row" aria-label="Vibe presets">
@@ -473,6 +474,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <button type="button" id="stopSpeak">⏹ Stop voice</button>
     <button type="button" id="copyLast">▣ Copy reply</button>
     <button type="button" id="readLast">🔊 Read aloud</button>
+    <button type="button" id="testVoiceBtn">🔔 Test Voice</button>
     <button type="button" id="exportChat">⬇ Export .txt</button>
     <button type="button" id="toggleCmdGuide">📖 Commands</button>
     <button type="button" id="resetAllLocal">⚠ Reset Local</button>
@@ -568,7 +570,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
         <option value="ur-PK">Urdu</option>
       </select>
     </label>
-    <label><input id="autoListen" type="checkbox" checked> Auto voice loop</label>
+    <label><input id="autoListen" type="checkbox"> Auto voice loop</label>
     <label><input id="autoUpdateToggle" type="checkbox" checked> Auto-update</label>
     <span id="updateMetaLabel" style="color:#7da4cf">Update: ready</span>
   </div>
@@ -709,24 +711,24 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     Yeh doosri apps ki screen nahi dekhta aur camera, gallery, files ya screen-sharing access nahi maangta.
   </div>
 
-  <div class="note">Glowing orb ya mic dabakar voice conversation shuru karein. APK / PWA build ke liye neeche manifest aur service worker template bhi diya gaya hai.</div>
+  <div class="note">Glowing orb ya mic dabakar voice conversation shuru karein. Test Voice se awaaz check karein.</div>
 </div>
 
 <script>
 const BACKEND_URL = 'https://altaf-ai-backend.khanaltaf47884.workers.dev';
 const STORAGE_KEYS = {
-  history: 'altaf_ai_history_v9',
-  messages: 'altaf_ai_messages_v9',
-  settings: 'altaf_ai_settings_v9',
-  notes: 'altaf_ai_notes_v9',
-  memories: 'altaf_ai_memories_v9',
-  rules: 'altaf_ai_rules_v9',
-  tasks: 'altaf_ai_tasks_v9',
-  pinned: 'altaf_ai_pinned_v9',
-  shortcuts: 'altaf_ai_shortcuts_v9',
-  habits: 'altaf_ai_habits_v9',
-  mood: 'altaf_ai_mood_v9',
-  vault: 'altaf_ai_vault_v9'
+  history: 'altaf_ai_history_v10',
+  messages: 'altaf_ai_messages_v10',
+  settings: 'altaf_ai_settings_v10',
+  notes: 'altaf_ai_notes_v10',
+  memories: 'altaf_ai_memories_v10',
+  rules: 'altaf_ai_rules_v10',
+  tasks: 'altaf_ai_tasks_v10',
+  pinned: 'altaf_ai_pinned_v10',
+  shortcuts: 'altaf_ai_shortcuts_v10',
+  habits: 'altaf_ai_habits_v10',
+  mood: 'altaf_ai_mood_v10',
+  vault: 'altaf_ai_vault_v10'
 };
 
 const _nativeFetch = window.fetch.bind(window);
@@ -777,9 +779,10 @@ let caughtShareText = '';
 let recognition = null;
 let isListening = false;
 let recognitionStarting = false;
-let manualStop = false;
+let manualStop = true;
 let assistantBusy = false;
 let speechCancelled = false;
+let audioUnlocked = false;
 let lastCoords = null;
 let lastUserLanguage = 'hi';
 let lastUserPrompt = '';
@@ -814,6 +817,38 @@ function updateStatsStrip() {
   document.getElementById('statRules').textContent = String(learnedRules.length);
   document.getElementById('statEnv').textContent = detectAppEnvLabel();
 }
+
+function syncVoiceControlsUI() {
+  const spChecked = Boolean(document.getElementById('speak')?.checked);
+  const loopChecked = Boolean(document.getElementById('autoListen')?.checked);
+  const dockMic = document.getElementById('dockMic');
+  const dockSpeaker = document.getElementById('dockSpeaker');
+
+  if (dockMic) {
+    dockMic.classList.toggle('active-pill', isListening || loopChecked);
+  }
+  if (dockSpeaker) {
+    dockSpeaker.classList.toggle('active-pill', spChecked);
+  }
+  if (mic) {
+    mic.classList.toggle('listening-btn', isListening);
+    mic.textContent = isListening ? '⏹' : '🎙️';
+  }
+}
+
+function unlockSpeechOnGesture() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  if ('speechSynthesis' in window) {
+    try {
+      const u = new SpeechSynthesisUtterance('');
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+}
+
+document.addEventListener('pointerdown', unlockSpeechOnGesture, { passive: true });
 
 function getAccentHex() {
   if (orbTheme === 'theme-emerald') return '#34d399';
@@ -954,6 +989,7 @@ function setStatus(s) {
   } else {
     orbSubText.textContent = 'Tap orb or mic to talk';
   }
+  syncVoiceControlsUI();
 }
 
 function updateHeaderSubtitle() {
@@ -981,7 +1017,6 @@ function applyChatSearchFilter() {
   });
 }
 
-/* Share Target / Shared Query Catcher */
 function checkIncomingShareParams() {
   try {
     const params = new URLSearchParams(window.location.search);
@@ -1013,7 +1048,6 @@ document.getElementById('shareDismiss')?.addEventListener('click', () => {
   document.getElementById('shareCatchBox').style.display = 'none';
 });
 
-/* Mood & Habits */
 function renderMoodAndHabits() {
   document.querySelectorAll('#moodButtons .mood-btn').forEach(btn => {
     btn.classList.toggle('selected', btn.dataset.mood === currentMood);
@@ -1080,7 +1114,6 @@ document.getElementById('saveHabit').onclick = () => {
   renderMoodAndHabits();
 };
 
-/* Prompt Vault */
 function renderVault() {
   vaultList.innerHTML = '';
   if (!promptVault.length) {
@@ -1131,7 +1164,6 @@ document.getElementById('saveVault').onclick = () => {
   renderVault();
 };
 
-/* Custom Quick Shortcuts */
 function renderCustomShortcuts() {
   quickActionsBar.querySelectorAll('.custom-quick-btn').forEach(el => el.remove());
   shortcutsList.innerHTML = '';
@@ -1245,7 +1277,7 @@ function renderPinned() {
     speakBtn.type = 'button';
     speakBtn.className = 'mini-btn';
     speakBtn.textContent = '🔊';
-    speakBtn.onclick = () => speak(p.text);
+    speakBtn.onclick = () => speak(p.text, null, true);
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'mini-btn';
@@ -1715,8 +1747,9 @@ function stopSpeaking() {
   setStatus('Ready');
 }
 
-function speak(text, onDone) {
-  if (!document.getElementById('speak').checked || !('speechSynthesis' in window)) {
+function speak(text, onDone, forceSpeak = false) {
+  const canSpeak = forceSpeak || Boolean(document.getElementById('speak')?.checked);
+  if (!canSpeak || !('speechSynthesis' in window)) {
     if (onDone) onDone();
     return;
   }
@@ -1726,6 +1759,7 @@ function speak(text, onDone) {
     return;
   }
 
+  unlockSpeechOnGesture();
   speechCancelled = false;
   try { speechSynthesis.cancel(); } catch (e) {}
 
@@ -1761,89 +1795,102 @@ function speak(text, onDone) {
       if (speechCancelled) doneOnce();
       else playNext();
     };
-    speechSynthesis.speak(u);
+    try {
+      speechSynthesis.speak(u);
+    } catch (e) {
+      doneOnce();
+    }
   };
 
-  playNext();
+  setTimeout(playNext, 60);
 }
 
-function scheduleAutoListen(delay = 800) {
-  if (!document.getElementById('autoListen').checked || manualStop || assistantBusy) return;
+function scheduleAutoListen(delay = 900) {
+  if (!document.getElementById('autoListen')?.checked || manualStop || assistantBusy) return;
   setTimeout(() => {
-    if (!isListening && !recognitionStarting && !assistantBusy && document.getElementById('autoListen').checked && !manualStop) {
+    if (!isListening && !recognitionStarting && !assistantBusy && document.getElementById('autoListen')?.checked && !manualStop) {
       startRecognition();
     }
   }, delay);
 }
 
 function startRecognition() {
+  unlockSpeechOnGesture();
   if (!SpeechRecognition) {
-    renderBubbleNode('Is browser mein voice recognition supported nahi hai. Android Chrome mein try karein.');
+    renderBubbleNode('Is browser/view mein voice recognition supported nahi hai. Chrome ya mic permission check karein.');
     document.getElementById('autoListen').checked = false;
     saveSettings();
+    syncVoiceControlsUI();
     return;
   }
   if (isListening || recognitionStarting) return;
 
-  if (!recognition) {
-    recognition = new SpeechRecognition();
-    const selectedLang = document.getElementById('voiceLang')?.value || 'auto';
-    recognition.lang = selectedLang === 'auto' ? 'hi-IN' : selectedLang;
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
+  try { recognition?.abort(); } catch (e) {}
+  recognition = new SpeechRecognition();
+  const selectedLang = document.getElementById('voiceLang')?.value || 'auto';
+  recognition.lang = selectedLang === 'auto' ? 'hi-IN' : selectedLang;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
 
-    recognition.onstart = () => {
-      recognitionStarting = false;
-      isListening = true;
-      mic.textContent = '🔴';
-      setStatus('Listening');
-      startMicVisualizer();
-    };
+  recognition.onstart = () => {
+    recognitionStarting = false;
+    isListening = true;
+    setStatus('Listening');
+    startMicVisualizer();
+  };
 
-    recognition.onresult = (e) => {
-      const heard = e.results[e.results.length - 1][0].transcript;
+  recognition.onresult = (e) => {
+    const lastResult = e.results[e.results.length - 1];
+    const heard = lastResult[0].transcript;
+    liveTranscript.textContent = '"' + heard + '"';
+    if (lastResult.isFinal) {
       input.value = heard;
-      liveTranscript.textContent = '"' + heard + '"';
       const lang = detectLanguage(heard);
       if (document.getElementById('voiceLang').value === 'auto') {
         recognition.lang = lang === 'en' ? 'en-IN' : lang === 'ur' ? 'ur-PK' : 'hi-IN';
       }
       ask(heard);
-    };
+    }
+  };
 
-    recognition.onerror = (e) => {
-      recognitionStarting = false;
-      if (e.error !== 'no-speech' && e.error !== 'aborted') {
-        renderBubbleNode('Mic error: ' + e.error + '. Chrome site settings mein microphone permission allow karein.');
-        document.getElementById('autoListen').checked = false;
-        saveSettings();
-      }
-    };
+  recognition.onerror = (e) => {
+    recognitionStarting = false;
+    isListening = false;
+    if (e.error !== 'no-speech' && e.error !== 'aborted') {
+      renderBubbleNode('Mic error: ' + e.error + '. App/Browser settings mein microphone permission allow karein.');
+      manualStop = true;
+      document.getElementById('autoListen').checked = false;
+      saveSettings();
+    }
+    syncVoiceControlsUI();
+    if (!assistantBusy) setStatus('Ready');
+  };
 
-    recognition.onend = () => {
-      recognitionStarting = false;
-      isListening = false;
-      mic.textContent = '🎙️';
-      if (document.getElementById('autoListen').checked && !manualStop && !assistantBusy) {
-        scheduleAutoListen(900);
-      } else if (!assistantBusy) {
-        setStatus('Ready');
-      }
-    };
-  }
+  recognition.onend = () => {
+    recognitionStarting = false;
+    isListening = false;
+    syncVoiceControlsUI();
+    if (document.getElementById('autoListen')?.checked && !manualStop && !assistantBusy) {
+      scheduleAutoListen(950);
+    } else if (!assistantBusy) {
+      setStatus('Ready');
+    }
+  };
 
   try {
     recognitionStarting = true;
     recognition.start();
   } catch (e) {
     recognitionStarting = false;
-    mic.textContent = '🎙️';
+    isListening = false;
+    syncVoiceControlsUI();
     setStatus('Ready');
-    renderBubbleNode('Mic abhi busy hai. Thodi der baad mic dobara dabayein.');
+    renderBubbleNode('Mic start nahi ho saka. Ek baar mic ya orb dubara dabayein.');
   }
 }
 
 function toggleVoiceSession() {
+  unlockSpeechOnGesture();
   if (isListening || recognitionStarting) {
     manualStop = true;
     document.getElementById('autoListen').checked = false;
@@ -1851,28 +1898,48 @@ function toggleVoiceSession() {
     try { recognition?.stop(); } catch (e) {}
     isListening = false;
     recognitionStarting = false;
-    mic.textContent = '🎙️';
     setStatus('Stopped');
   } else {
     stopSpeaking();
     manualStop = false;
-    document.getElementById('autoListen').checked = true;
-    saveSettings();
     startRecognition();
   }
+  syncVoiceControlsUI();
 }
 
 mic.addEventListener('click', toggleVoiceSession);
 orbTrigger.addEventListener('click', toggleVoiceSession);
 document.getElementById('dockMic').addEventListener('click', toggleVoiceSession);
+
 document.getElementById('dockSpeaker').addEventListener('click', () => {
+  unlockSpeechOnGesture();
   const sp = document.getElementById('speak');
   sp.checked = !sp.checked;
   saveSettings();
-  document.getElementById('dockSpeaker').classList.toggle('active-pill', sp.checked);
-  if (sp.checked && lastAssistantReply) speak(lastAssistantReply);
-  else if (!sp.checked) stopSpeaking();
+  syncVoiceControlsUI();
+  if (sp.checked) {
+    const sample = lastAssistantReply || `${companionName} ki awaaz on hai.`;
+    speak(sample, null, true);
+  } else {
+    stopSpeaking();
+  }
 });
+
+document.getElementById('testVoiceBtn').addEventListener('click', () => {
+  unlockSpeechOnGesture();
+  document.getElementById('speak').checked = true;
+  saveSettings();
+  syncVoiceControlsUI();
+  const testMsg = `Assalamualaikum! Main ${companionName} hoon, meri awaaz bilkul saaf aa rahi hai.`;
+  renderBubbleNode('🔊 ' + testMsg, 'bot', nowTimeLabel(), false);
+  assistantBusy = true;
+  setStatus('Speaking');
+  speak(testMsg, () => {
+    assistantBusy = false;
+    setStatus('Ready');
+  }, true);
+});
+
 document.getElementById('dockFocus').addEventListener('click', () => {
   const on = document.body.classList.toggle('focus-mode');
   document.getElementById('dockFocus').classList.toggle('active-pill', on);
@@ -2267,7 +2334,7 @@ function startCountdownTimer(mins, customLabel = 'Reminder') {
       timerBar.style.display = 'none';
       smartResult.textContent = customLabel + ' poora ho gaya!';
       alert(`⏰ ${companionName} — ${customLabel}!`);
-      speak(`Aapka ${customLabel} time ho gaya hai.`);
+      speak(`Aapka ${customLabel} time ho gaya hai.`, null, true);
       return;
     }
     const totalSec = Math.ceil(leftMs / 1000);
@@ -2576,6 +2643,8 @@ async function ask(text, isRegenerate = false) {
   let cleanText = String(text || '').trim();
   if (!cleanText) return;
 
+  unlockSpeechOnGesture();
+
   if (!isRegenerate && /aakhri jawab aur asaan shabdon mein samjhao/i.test(cleanText) && lastAssistantReply) {
     cleanText = 'Is jawab ko aur aasaan aur seedhe shabdon mein samjhao:\n\n' + lastAssistantReply;
   }
@@ -2651,7 +2720,7 @@ async function ask(text, isRegenerate = false) {
     speak(answer, () => {
       assistantBusy = false;
       setStatus('Ready');
-      scheduleAutoListen(700);
+      scheduleAutoListen(900);
     });
   }
 }
@@ -2679,6 +2748,7 @@ function saveSettings() {
     localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(cfg));
   } catch (e) {}
   updateHeaderSubtitle();
+  syncVoiceControlsUI();
 }
 
 function loadSavedState() {
@@ -2700,7 +2770,10 @@ function loadSavedState() {
       if (cfg.voicePitch) document.getElementById('voicePitch').value = cfg.voicePitch;
       if (typeof cfg.ultronMode === 'boolean') document.getElementById('ultronMode').checked = cfg.ultronMode;
       if (cfg.voiceLang) document.getElementById('voiceLang').value = cfg.voiceLang;
-      if (typeof cfg.autoListen === 'boolean') document.getElementById('autoListen').checked = cfg.autoListen;
+      if (typeof cfg.autoListen === 'boolean') {
+        document.getElementById('autoListen').checked = cfg.autoListen;
+        manualStop = !cfg.autoListen;
+      }
       if (typeof cfg.autoUpdateToggle === 'boolean') document.getElementById('autoUpdateToggle').checked = cfg.autoUpdateToggle;
     }
 
@@ -2743,6 +2816,7 @@ function loadSavedState() {
   renderMoodAndHabits();
   renderVault();
   updateStatsStrip();
+  syncVoiceControlsUI();
 }
 
 for (const id of ['thinkMode', 'emotionMode', 'aiStyle', 'autoMemoryExtract', 'autoWebAssist', 'speak', 'voice', 'voiceRate', 'voicePitch', 'ultronMode', 'voiceLang', 'autoUpdateToggle']) {
@@ -2795,18 +2869,21 @@ document.getElementById('musicSearch').onclick = () => mediaSearch('music');
 document.getElementById('videoSearch').onclick = () => mediaSearch('video');
 
 document.getElementById('autoListen').addEventListener('change', (e) => {
+  unlockSpeechOnGesture();
   saveSettings();
   if (e.target.checked) {
     manualStop = false;
-    renderBubbleNode('Automatic voice mode on.');
     if (!isListening && !assistantBusy) startRecognition();
   } else {
     manualStop = true;
     if (recognition && (isListening || recognitionStarting)) {
       try { recognition.stop(); } catch (err) {}
     }
-    renderBubbleNode('Voice mode off.');
+    isListening = false;
+    recognitionStarting = false;
+    setStatus('Ready');
   }
+  syncVoiceControlsUI();
 });
 
 function clearVisibleChat() {
@@ -2840,7 +2917,7 @@ document.getElementById('copyLast')?.addEventListener('click', async () => {
   } catch (e) {}
 });
 document.getElementById('readLast')?.addEventListener('click', () => {
-  if (lastAssistantReply) speak(lastAssistantReply);
+  if (lastAssistantReply) speak(lastAssistantReply, null, true);
 });
 document.getElementById('exportChat')?.addEventListener('click', () => {
   if (!renderedMessages.length) return;
