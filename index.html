@@ -505,7 +505,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
     <div class="companion-sub">
       <span id="orbSubText">Tap orb or mic to talk</span>
-      <span id="micMeterBadge" style="padding:2px 7px;border-radius:999px;background:#0a1e33;border:1px solid #264c73;font-size:10px;color:#9ed8ff">Mic: 0% • 0Hz</span>
+      <span id="micMeterBadge" style="padding:2px 7px;border-radius:999px;background:#0a1e33;border:1px solid #264c73;font-size:10px;color:#9ed8ff">Mic: Ready</span>
       <span class="wave-bars" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i>
       </span>
@@ -1174,15 +1174,6 @@ const sessionStartedAt = Date.now();
 let mediaRecorderRef = null;
 let recordedChunks = [];
 
-/* Live Mic RMS & Pitch Analyzer State */
-let micAudioCtx = null;
-let micAnalyser = null;
-let micStream = null;
-let micTimeDomain = null;
-let micFreqDomain = null;
-let liveMicLevelPct = 0;
-let liveMicPitchHz = 0;
-
 /* PWA & WakeLock State */
 let deferredInstallPrompt = null;
 let wakeLockSentinel = null;
@@ -1232,7 +1223,6 @@ if (navigator.connection && navigator.connection.addEventListener) {
   navigator.connection.addEventListener('change', updateNetworkBadge);
 }
 
-/* APK Special Power 1: Instant #Macros */
 function tryHandleHashMacro(rawText) {
   const t = String(rawText || '').trim().toLowerCase();
   if (!t.startsWith('#')) return false;
@@ -1274,7 +1264,6 @@ document.getElementById('macroGuideBtn')?.addEventListener('click', () => {
   renderBubbleNode('⚡ Instant #Macros: #shift, #water (+500ml), #focus, #plan, #night — input box mein type karke send karein.');
 });
 
-/* APK Special Power 2: Smart Auto-Detect Clipboard */
 document.getElementById('smartClipDetectBtn')?.addEventListener('click', async () => {
   triggerHaptic(16);
   let txt = (await readClipboardSafely()).trim();
@@ -1296,7 +1285,6 @@ document.getElementById('smartClipDetectBtn')?.addEventListener('click', async (
   }
 });
 
-/* APK Special Power 3: Network Speed & Latency Ping Meter */
 document.getElementById('netPingTestBtn')?.addEventListener('click', async () => {
   triggerHaptic(16);
   const box = document.getElementById('deviceTelemetryBox');
@@ -1316,7 +1304,6 @@ document.getElementById('netPingTestBtn')?.addEventListener('click', async () =>
   box.textContent = `🌐 Network Speed & Ping:\n• Quality: ${quality} | Round-Trip: ~${rtt}ms\n• Connection: ${eff} | Est. Downlink: ${downlink}`;
 });
 
-/* APK Special Power 4: APK Permission & Readiness Doctor */
 document.getElementById('permDoctorBtn')?.addEventListener('click', () => {
   triggerHaptic(16);
   const checks = [
@@ -1331,7 +1318,6 @@ document.getElementById('permDoctorBtn')?.addEventListener('click', () => {
   document.getElementById('deviceTelemetryBox').textContent = '🛡️ APK Permission & Capability Doctor:\n' + checks.join('\n');
 });
 
-/* APK Special Power 5: Shake-to-Action Sensor */
 window.addEventListener('devicemotion', (ev) => {
   if (!shakePowerOn) return;
   const acc = ev.accelerationIncludingGravity;
@@ -1346,7 +1332,6 @@ window.addEventListener('devicemotion', (ev) => {
   }
 });
 
-/* APK Special Power 6: Live Voice Command Hotkeys */
 function tryVoiceHotkey(heardText) {
   const low = String(heardText || '').trim().toLowerCase();
   if (!low) return false;
@@ -1439,7 +1424,6 @@ document.getElementById('retryQueueBtn').onclick = () => {
   ask(p);
 };
 
-/* Clipboard Quick Actions */
 async function readClipboardSafely() {
   if (!navigator.clipboard || !navigator.clipboard.readText) return '';
   try {
@@ -1487,7 +1471,6 @@ document.getElementById('nightShiftWindBtn')?.addEventListener('click', () => {
   renderBubbleNode('🌙 Night-Shift mode active: Warm night theme + calm voice set ho gaya hai.');
 });
 
-/* APK Telemetry & Offline Voice Notes */
 async function inspectDeviceTelemetry() {
   const env = detectAppEnvLabel();
   const net = getNetworkStatusLabel();
@@ -1570,6 +1553,10 @@ function renderVoiceNotes() {
 }
 
 document.getElementById('recordVoiceNoteBtn')?.addEventListener('click', async () => {
+  if (isListening || recognitionStarting) {
+    try { recognition?.stop(); } catch (e) {}
+    resetVoiceFlags();
+  }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
     document.getElementById('deviceTelemetryBox').textContent = 'Is browser/WebView mein MediaRecorder supported nahi hai.';
     return;
@@ -1614,65 +1601,10 @@ document.getElementById('stopVoiceNoteBtn')?.addEventListener('click', () => {
   }
 });
 
-/* Live Mic RMS & Pitch Meter */
-async function startLiveMicMeter() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-  if (micAnalyser && micStream && micStream.active) return;
-  try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    micAudioCtx = new AudioCtx();
-    const src = micAudioCtx.createMediaStreamSource(micStream);
-    micAnalyser = micAudioCtx.createAnalyser();
-    micAnalyser.fftSize = 1024;
-    src.connect(micAnalyser);
-    micTimeDomain = new Uint8Array(micAnalyser.fftSize);
-    micFreqDomain = new Uint8Array(micAnalyser.frequencyBinCount);
-  } catch (e) {}
-}
-
-function stopLiveMicMeter() {
-  liveMicLevelPct = 0;
-  liveMicPitchHz = 0;
-  const badge = document.getElementById('micMeterBadge');
-  if (badge) badge.textContent = 'Mic: 0% • 0Hz';
-  if (micStream) {
-    try { micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
-    micStream = null;
+function stopAnyMicConflict() {
+  if (mediaRecorderRef && mediaRecorderRef.state !== 'inactive') {
+    try { mediaRecorderRef.stop(); } catch (e) {}
   }
-  if (micAudioCtx) {
-    try { micAudioCtx.close(); } catch (e) {}
-    micAudioCtx = null;
-  }
-  micAnalyser = null;
-}
-
-function sampleMicMetrics() {
-  if (!micAnalyser || !micTimeDomain || !micFreqDomain || !isListening) return;
-  micAnalyser.getByteTimeDomainData(micTimeDomain);
-  micAnalyser.getByteFrequencyData(micFreqDomain);
-
-  let sumSq = 0;
-  for (let i = 0; i < micTimeDomain.length; i++) {
-    const v = (micTimeDomain[i] - 128) / 128;
-    sumSq += v * v;
-  }
-  const rms = Math.sqrt(sumSq / micTimeDomain.length);
-  liveMicLevelPct = Math.min(100, Math.round(rms * 340));
-
-  let maxVal = 0;
-  let maxIdx = 0;
-  for (let i = 2; i < micFreqDomain.length; i++) {
-    if (micFreqDomain[i] > maxVal) {
-      maxVal = micFreqDomain[i];
-      maxIdx = i;
-    }
-  }
-  const nyquist = (micAudioCtx?.sampleRate || 48000) / 2;
-  liveMicPitchHz = maxVal > 45 ? Math.round((maxIdx * nyquist) / micFreqDomain.length) : 0;
-
-  const badge = document.getElementById('micMeterBadge');
-  if (badge) badge.textContent = `Mic: ${liveMicLevelPct}% • ${liveMicPitchHz}Hz`;
 }
 
 /* PWA & Screen Wake Lock */
@@ -1712,7 +1644,6 @@ document.getElementById('wakeLockBtn')?.addEventListener('click', async () => {
   }
 });
 
-/* Command Palette */
 const paletteActions = [
   { label: '🍅 Pomodoro 25m', fn: () => startCountdownTimer(25, 'Pomodoro Focus Session', 'pomodoro') },
   { label: '💧 +500ml Water', fn: () => document.getElementById('addWater500').click() },
@@ -1768,7 +1699,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* Global Vault Search */
 document.getElementById('runGlobalSearchBtn')?.addEventListener('click', () => {
   const q = String(document.getElementById('globalVaultQuery')?.value || '').trim().toLowerCase();
   const out = document.getElementById('globalSearchResults');
@@ -1850,13 +1780,10 @@ function drawOrbVisualizer() {
     }
     ctx.clearRect(0, 0, w, h);
 
-    if (isListening) sampleMicMetrics();
-
     const active = isListening || assistantBusy;
     let energy = 0;
     if (isListening) {
-      const realMic = Math.min(1, liveMicLevelPct / 55);
-      energy = Math.max(realMic, 0.22 + 0.22 * Math.abs(Math.sin(timeMs / 190)));
+      energy = 0.25 + 0.25 * Math.abs(Math.sin(timeMs / 190));
     } else if (assistantBusy) {
       energy = 0.45 + 0.35 * Math.sin(timeMs / 130);
     }
@@ -2035,7 +1962,6 @@ document.getElementById('shareDismiss')?.addEventListener('click', () => {
   document.getElementById('shareCatchBox').style.display = 'none';
 });
 
-/* Artificial King Shift, Shayari & Unit Converter */
 function renderShiftLog() {
   document.getElementById('shiftStatusBadge').textContent = `Shift: ${shiftState}`;
   const box = document.getElementById('shiftLogBox');
@@ -2238,7 +2164,6 @@ document.getElementById('pomodoroStartBtn')?.addEventListener('click', () => {
   startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro');
 });
 
-/* Stealth & Local PIN */
 document.getElementById('stealthToggleBtn').onclick = () => {
   stealthOn = !stealthOn;
   applyBranding();
@@ -2271,7 +2196,6 @@ document.getElementById('lockNowBtn').onclick = () => {
   }
 };
 
-/* Sandbox & Snapshot Vault */
 function runSandbox() {
   const ed = document.getElementById('sandboxEditor');
   const fr = document.getElementById('sandboxFrame');
@@ -3348,7 +3272,8 @@ function scheduleAutoListen(delay = 1100) {
 function resetVoiceFlags() {
   isListening = false;
   recognitionStarting = false;
-  stopLiveMicMeter();
+  const badge = document.getElementById('micMeterBadge');
+  if (badge) badge.textContent = 'Mic: Ready';
   syncVoiceControlsUI();
 }
 
@@ -3364,6 +3289,7 @@ function handleVoiceFallback(reason) {
 
 function startRecognition() {
   unlockSpeechOnGesture();
+  stopAnyMicConflict();
   triggerHaptic(18);
   if (!SpeechRecognition) {
     const autoEl = document.getElementById('autoListen');
@@ -3376,8 +3302,9 @@ function startRecognition() {
   stopSpeaking();
   recognitionStarting = true;
   setStatus('Starting Mic');
+  const badge = document.getElementById('micMeterBadge');
+  if (badge) badge.textContent = 'Mic: Live';
   syncVoiceControlsUI();
-  startLiveMicMeter();
 
   try {
     if (recognition) {
