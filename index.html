@@ -793,11 +793,6 @@ let companionName = 'ALTAF AI';
 let orbTheme = '';
 let activePreset = 'companion';
 
-let audioCtx = null;
-let analyserNode = null;
-let micStream = null;
-let waveDataArray = null;
-
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function nowTimeLabel() {
@@ -857,26 +852,6 @@ function getAccentHex() {
   return '#38e2ff';
 }
 
-async function startMicVisualizer() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-  try {
-    if (!micStream) {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-    }
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === 'suspended') await audioCtx.resume();
-    if (!analyserNode) {
-      analyserNode = audioCtx.createAnalyser();
-      analyserNode.fftSize = 128;
-      analyserNode.smoothingTimeConstant = 0.78;
-      const source = audioCtx.createMediaStreamSource(micStream);
-      source.connect(analyserNode);
-      waveDataArray = new Uint8Array(analyserNode.frequencyBinCount);
-    }
-  } catch (e) {}
-}
-
 function drawOrbVisualizer() {
   const canvas = document.getElementById('orbWaveCanvas');
   if (!canvas) return;
@@ -893,19 +868,14 @@ function drawOrbVisualizer() {
     const active = isListening || assistantBusy;
     let energy = 0;
 
-    if (isListening && analyserNode && waveDataArray) {
-      analyserNode.getByteFrequencyData(waveDataArray);
-      let sum = 0;
-      for (let i = 0; i < waveDataArray.length; i++) sum += waveDataArray[i];
-      energy = Math.min(1, (sum / waveDataArray.length) / 140);
+    if (isListening) {
+      energy = 0.35 + 0.3 * Math.abs(Math.sin(timeMs / 180));
     } else if (assistantBusy) {
       energy = 0.45 + 0.35 * Math.sin(timeMs / 130);
-    } else if (isListening) {
-      energy = 0.25 + 0.25 * Math.abs(Math.sin(timeMs / 220));
     }
 
     const baseR = 84;
-    const pulseR = baseR + energy * 18;
+    const pulseR = baseR + energy * 16;
     const accent = getAccentHex();
 
     ctx.save();
@@ -914,7 +884,7 @@ function drawOrbVisualizer() {
     for (let i = 0; i <= points; i++) {
       const angle = (i / points) * Math.PI * 2;
       const wave = active
-        ? Math.sin(angle * 6 + timeMs / 160) * (3 + energy * 10)
+        ? Math.sin(angle * 6 + timeMs / 160) * (3 + energy * 9)
         : Math.sin(angle * 3 + timeMs / 700) * 1.2;
       const r = pulseR + wave;
       const x = cx + Math.cos(angle) * r;
@@ -930,7 +900,7 @@ function drawOrbVisualizer() {
     ctx.restore();
 
     if (orbCore) {
-      const scale = active ? 1 + energy * 0.08 : 1;
+      const scale = active ? 1 + energy * 0.07 : 1;
       orbCore.style.transform = `scale(${scale.toFixed(3)})`;
     }
   };
@@ -1802,10 +1772,10 @@ function speak(text, onDone, forceSpeak = false) {
     }
   };
 
-  setTimeout(playNext, 60);
+  setTimeout(playNext, 80);
 }
 
-function scheduleAutoListen(delay = 900) {
+function scheduleAutoListen(delay = 1100) {
   if (!document.getElementById('autoListen')?.checked || manualStop || assistantBusy) return;
   setTimeout(() => {
     if (!isListening && !recognitionStarting && !assistantBusy && document.getElementById('autoListen')?.checked && !manualStop) {
@@ -1823,9 +1793,11 @@ function startRecognition() {
     syncVoiceControlsUI();
     return;
   }
-  if (isListening || recognitionStarting) return;
+  if (isListening || recognitionStarting || assistantBusy) return;
 
+  try { speechSynthesis?.cancel(); } catch (e) {}
   try { recognition?.abort(); } catch (e) {}
+
   recognition = new SpeechRecognition();
   const selectedLang = document.getElementById('voiceLang')?.value || 'auto';
   recognition.lang = selectedLang === 'auto' ? 'hi-IN' : selectedLang;
@@ -1836,19 +1808,19 @@ function startRecognition() {
     recognitionStarting = false;
     isListening = true;
     setStatus('Listening');
-    startMicVisualizer();
   };
 
   recognition.onresult = (e) => {
     const lastResult = e.results[e.results.length - 1];
-    const heard = lastResult[0].transcript;
+    const heard = String(lastResult[0].transcript || '').trim();
+    if (!heard) return;
     liveTranscript.textContent = '"' + heard + '"';
     if (lastResult.isFinal) {
-      input.value = heard;
       const lang = detectLanguage(heard);
       if (document.getElementById('voiceLang').value === 'auto') {
         recognition.lang = lang === 'en' ? 'en-IN' : lang === 'ur' ? 'ur-PK' : 'hi-IN';
       }
+      try { recognition.stop(); } catch (err) {}
       ask(heard);
     }
   };
@@ -1856,11 +1828,18 @@ function startRecognition() {
   recognition.onerror = (e) => {
     recognitionStarting = false;
     isListening = false;
-    if (e.error !== 'no-speech' && e.error !== 'aborted') {
-      renderBubbleNode('Mic error: ' + e.error + '. App/Browser settings mein microphone permission allow karein.');
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
       manualStop = true;
       document.getElementById('autoListen').checked = false;
       saveSettings();
+      renderBubbleNode('Microphone permission allow nahi hai. App/Browser settings mein Microphone ON karein.');
+    } else if (e.error === 'audio-capture') {
+      manualStop = true;
+      document.getElementById('autoListen').checked = false;
+      saveSettings();
+      renderBubbleNode('Mic audio capture nahi ho pa raha. Koi aur app mic use kar rahi ho toh band karein.');
+    } else if (e.error !== 'no-speech' && e.error !== 'aborted') {
+      renderBubbleNode('Voice input issue (' + e.error + '). Ek baar mic dabakar dubara try karein.');
     }
     syncVoiceControlsUI();
     if (!assistantBusy) setStatus('Ready');
@@ -1871,7 +1850,7 @@ function startRecognition() {
     isListening = false;
     syncVoiceControlsUI();
     if (document.getElementById('autoListen')?.checked && !manualStop && !assistantBusy) {
-      scheduleAutoListen(950);
+      scheduleAutoListen(1100);
     } else if (!assistantBusy) {
       setStatus('Ready');
     }
@@ -2656,7 +2635,10 @@ async function ask(text, isRegenerate = false) {
   stopSpeaking();
   assistantBusy = true;
   if (isListening || recognitionStarting) {
-    try { recognition?.stop(); } catch (e) {}
+    try { recognition?.abort(); } catch (e) {}
+    isListening = false;
+    recognitionStarting = false;
+    syncVoiceControlsUI();
   }
 
   if (!isRegenerate) {
@@ -2720,7 +2702,7 @@ async function ask(text, isRegenerate = false) {
     speak(answer, () => {
       assistantBusy = false;
       setStatus('Ready');
-      scheduleAutoListen(900);
+      scheduleAutoListen(1100);
     });
   }
 }
