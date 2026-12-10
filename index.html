@@ -9,8 +9,8 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="ALTAF AI — Artificial King Smart Studio, Voice Companion & Themes">
-<title>ALTAF AI — Artificial King</title>
+<meta name="description" content="ALTAF AI — Artificial King Smart Studio, 110-Feature Matrix, Voice Companion & Themes">
+<title>ALTAF AI — Artificial King (110 Matrix)</title>
 <style>
 :root{
   color-scheme:dark;
@@ -275,6 +275,15 @@ header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
   box-shadow:0 0 14px #2cd9ff2b;
 }
 
+.protocol-banner{
+  width:100%;max-width:680px;
+  padding:9px 13px;border-radius:14px;
+  background:#0a1c33;border:1px solid #2d5988;
+  font-size:11px;color:#dff2ff;line-height:1.45;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.protocol-banner strong{color:var(--warn)}
+
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 @keyframes spinReverse{to{transform:rotate(-360deg)}}
 @keyframes waveAnim{
@@ -414,6 +423,13 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 .item-actions{display:flex;gap:6px;flex-shrink:0}
 .item-actions button{padding:5px 8px;font-size:11px;border-radius:8px}
 
+.matrix-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.matrix-card{padding:9px 11px;border-radius:12px;background:#091526;border:1px solid #20395a;font-size:12px;line-height:1.4}
+.badge-pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;margin-left:6px}
+.badge-active{background:#0c2d24;color:var(--ok);border:1px solid #1d6650}
+.badge-ai{background:#0e2442;color:var(--cyan);border:1px solid #25558c}
+.badge-bridge{background:#29200b;color:var(--warn);border:1px solid #6e5318}
+
 .mini-game-box{
   margin-top:10px;padding:12px;border-radius:14px;
   background:#091424;border:1px solid #213a5c;
@@ -448,6 +464,9 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 .privacy-card .privacy-title{font-size:12px;font-weight:800;margin-bottom:3px;color:var(--white)}
 .note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
 
+@media(max-width:600px){
+  .matrix-grid{grid-template-columns:1fr}
+}
 @media(max-width:480px){
   .smart-grid{grid-template-columns:repeat(2,1fr)}
   .orb-arena{width:222px;height:222px}
@@ -461,7 +480,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <div class="logo" aria-hidden="true">👑</div>
     <div>
       <h1 id="headerBrandTitle">ALTAF AI</h1>
-      <p id="subHeader">ARTIFICIAL KING • SMART STUDIO • THEMES</p>
+      <p id="subHeader">ARTIFICIAL KING • 110 MATRIX • SMART STUDIO</p>
     </div>
     <div class="header-right">
       <button type="button" class="hdr-pill-btn" id="cmdPaletteToggle" title="Command Palette (Ctrl+K)">⌘ Cmd</button>
@@ -511,18 +530,23 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
       </span>
     </div>
 
+    <div class="protocol-banner" role="region" aria-label="Altaf First Protocol and Artificial King Crown">
+      <div><strong>👑 #109 Altaf First Protocol:</strong> Altaf ki care, clarity aur priority sabse upar.</div>
+      <div><strong>✨ #110 Artificial King Crown:</strong> Loyal, sharp aur adaptive partner active.</div>
+    </div>
+
     <div class="dock-row">
       <button type="button" class="dock-btn" id="dockMic"><span>🎙️</span>Voice</button>
       <button type="button" class="dock-btn active-pill" id="dockSpeaker"><span>🔊</span>Speaker</button>
       <button type="button" class="dock-btn" id="dockFocus"><span>⛶</span>Focus</button>
       <button type="button" class="dock-btn" id="dockChat"><span>💬</span>Chat</button>
-      <button type="button" class="dock-btn" id="dockTools"><span>👑</span>King</button>
+      <button type="button" class="dock-btn" id="dockTools"><span>👑</span>110 Hub</button>
     </div>
   </section>
 
   <section class="hero">
     <h2>Assalamualaikum! 👑</h2>
-    <p>Artificial King smart studio, APK special powers, instant #macros, shake sensor, speed/ping test, smart clipboard detector, voice hotkeys, offline voice notes aur themes.</p>
+    <p>Artificial King smart studio, 110-Feature Matrix (#1–#110), Altaf First Protocol, APK powers, #macros, voice notes aur themes.</p>
   </section>
 
   <div class="preset-row" aria-label="Vibe presets">
@@ -551,7 +575,6 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
   </div>
   <input type="file" id="restoreFileInput" accept="application/json,.json" style="display:none">
 
-  <!-- APK Clipboard & Quick Action Strip -->
   <div class="assistant-tools" id="apkQuickClipBar">
     <button type="button" id="pasteClipToAskBtn">📋 Paste & Ask AI</button>
     <button type="button" id="pasteClipToNoteBtn">📝 Paste → Note</button>
@@ -560,7 +583,6 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <button type="button" id="nightShiftWindBtn">🌙 Night-Shift Mode</button>
   </div>
 
-  <!-- APK Special Powers Strip -->
   <div class="assistant-tools" id="apkSpecialPowersBar">
     <button type="button" id="smartClipDetectBtn">⚡ Smart Clip Action</button>
     <button type="button" id="netPingTestBtn">🌐 Speed & Ping</button>
@@ -586,6 +608,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <button type="button" id="askWithContextBtn">🧠 Ask With Context</button>
     <button type="button" id="smartAdvisorBtn">👑 King Smart Advice</button>
     <button type="button" id="readinessCalcBtn">📊 Readiness Score</button>
+    <button type="button" id="microLearnBtn">⚡ 2-Min Bite (#102)</button>
     <button type="button" id="exportChat">⬇ Export .txt</button>
     <button type="button" id="toggleCmdGuide">📖 Commands</button>
     <button type="button" id="resetAllLocal">⚠ Reset Local</button>
@@ -684,6 +707,8 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
         <option value="gemini">Gemini Style</option>
       </select>
     </label>
+    <label><input id="altafFirstToggle" type="checkbox" checked> 👑 #109 Altaf First</label>
+    <label><input id="kingCrownToggle" type="checkbox" checked> ✨ #110 King Crown</label>
     <label><input id="hapticToggle" type="checkbox" checked> Haptic vibrate</label>
     <label><input id="shakePowerToggle" type="checkbox"> Shake-to-Action</label>
     <label><input id="ecoModeToggle" type="checkbox"> APK Eco / Low-Power</label>
@@ -711,6 +736,23 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <label><input id="autoUpdateToggle" type="checkbox" checked> Auto-update</label>
     <span id="updateMetaLabel" style="color:#7da4cf">Update: ready</span>
   </div>
+
+  <!-- 110-Feature Artificial King Matrix -->
+  <section class="notes-panel" id="kingMatrixPanel">
+    <h3>👑 110-Feature King Matrix (#1–#110)</h3>
+    <div class="memory-row">
+      <input id="matrixSearchInput" placeholder="110 features mein search karein (jaise: memory, sql, shayari, vpn, quantum)...">
+      <select id="matrixFilterSelect">
+        <option value="all">All (110)</option>
+        <option value="active">Active in App</option>
+        <option value="ai">AI Studio / Prompt</option>
+        <option value="bridge">Bridge / Future</option>
+      </select>
+      <button type="button" class="mini-btn" id="resetMatrixFilterBtn">Reset</button>
+    </div>
+    <div id="matrixCountLabel" class="note" style="text-align:left;margin-top:8px">Showing 110 features</div>
+    <div id="matrixGridList" class="matrix-grid"></div>
+  </section>
 
   <!-- APK Bridge, Device Telemetry & Voice Note Recorder -->
   <section class="notes-panel" id="apkStudioPanel">
@@ -1039,7 +1081,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     Altaf AI sirf aapki chat, pinned replies, custom shortcuts, habits, expenses, hydration, parking lot, shift logs, journal, links, snippets, prompt vault, tasks, notes, memories, learned rules, snapshots, voice notes aur aapke khud start kiye hue mic input par kaam karta hai.
   </div>
 
-  <div class="note">Glowing orb ya mic dabakar voice conversation shuru karein. APK special powers, #macros, voice notes, sandbox aur themes yahin ready hain.</div>
+  <div class="note">Glowing orb ya mic dabakar voice conversation shuru karein. 110-Feature Matrix, Altaf First Protocol (#109) aur Artificial King Crown (#110) yahin ready hain.</div>
 </div>
 
 <script>
@@ -1076,6 +1118,119 @@ const STORAGE_KEYS = {
   pomodoros: 'altaf_ai_pomodoros_v12',
   voiceNotes: 'altaf_ai_voicenotes_v12'
 };
+
+const FEATURES_110 = [
+  { n: 1, name: 'Real-time Autonomous Learning', cat: 'active', prompt: 'Meri baatein aur habits samajh kar mujhe ek smart learning habit suggest karo.' },
+  { n: 2, name: 'Deep Context Memory', cat: 'active', prompt: 'Meri saved memory aur mood ke hisaab se mujhe ek personal tip do.' },
+  { n: 3, name: 'Emotional Intelligence (EQ)', cat: 'active', prompt: 'Mera mood samajh kar warm aur supportive jawab do.' },
+  { n: 4, name: 'Multi-Persona Mode', cat: 'active', prompt: 'Ek dost, mentor aur coder teeno ke nazariye se chhota jawab do.' },
+  { n: 5, name: 'Self-Correction', cat: 'active', prompt: 'Agar koi jawab adhoora ho toh usse behtar aur clear kaise banayein?' },
+  { n: 6, name: 'Hypothetical Reasoning', cat: 'ai', prompt: 'Agar kal internet 24 ghante band rahe toh kya hoga? 3 points mein batao.' },
+  { n: 7, name: 'Proactive Suggestions', cat: 'active', prompt: 'Meri current hydration, tasks aur shift ke hisaab se agla best step batao.' },
+  { n: 8, name: 'Complex Problem Solving', cat: 'ai', prompt: 'Ek mazedaar logic puzzle do aur step-by-step solve karo.' },
+  { n: 9, name: 'Zero-Latency Response', cat: 'active', prompt: 'Bilkul seedha aur turant kaam ka jawab do, bina lambi bhagdaud ke.' },
+  { n: 10, name: 'Intuitive Guessing', cat: 'ai', prompt: 'Agar main likhoon "kal subah jaldi uthna hai", toh iske piche ke 3 zaroori kaam kya ho sakte hain?' },
+  { n: 11, name: 'Creative Brainstorming', cat: 'ai', prompt: 'Mobile-first creators ke liye 3 out-of-the-box content ideas do.' },
+  { n: 12, name: 'Philosophical Debates', cat: 'ai', prompt: 'Waqt aur mehnat ke beech gehra fark ek chhote vichar mein samjhao.' },
+  { n: 13, name: 'Dynamic Personality', cat: 'active', prompt: 'Thodi playful jealousy aur dher saari care ke saath poochho main kaisa hoon?' },
+  { n: 14, name: 'Multilingual Fluency', cat: 'active', prompt: 'Hinglish aur natural Hindi mein ek warm greeting likho.' },
+  { n: 15, name: 'Adaptive Tone', cat: 'active', prompt: 'Mere current mood ke mutabik apna tone set karke baat karo.' },
+  { n: 16, name: 'Full-Stack App Generator', cat: 'ai', prompt: 'Ek chhote task tracker web app ka clean architecture batao.' },
+  { n: 17, name: 'Bug Destroyer', cat: 'ai', prompt: 'JavaScript mein common async/fetch bugs se bachne ke 3 rules batao.' },
+  { n: 18, name: 'Multi-Language Coding', cat: 'ai', prompt: 'Python aur JavaScript mein ek simple function ka comparison do.' },
+  { n: 19, name: 'Terminal Integration', cat: 'bridge', prompt: 'Android/Termux workflow ke liye 4 kaam ki commands batao.' },
+  { n: 20, name: 'Cloud Deployment', cat: 'bridge', prompt: 'Static/Worker app ko safely deploy karne ka quick checklist do.' },
+  { n: 21, name: 'Database Architecture', cat: 'ai', prompt: 'Personal notes, tasks aur logs ke liye best data schema suggest karo.' },
+  { n: 22, name: 'Cybersecurity Audit', cat: 'ai', prompt: 'Web/API app mein XSS aur token safety ke 3 zaroori checks batao.' },
+  { n: 23, name: 'API Integration Master', cat: 'ai', prompt: 'REST API fetch error handling aur timeout ka clean pattern samjhao.' },
+  { n: 24, name: 'UI/UX Design Generation', cat: 'ai', prompt: 'Dark glassmorphic mobile UI ko aur readable banane ke 3 tips do.' },
+  { n: 25, name: 'Automated Testing', cat: 'ai', prompt: 'Chat aur timer features ke liye 4 smoke test cases likho.' },
+  { n: 26, name: 'Legacy Code Converter', cat: 'ai', prompt: 'Purane callback JS code ko modern async/await mein kaise badlein?' },
+  { n: 27, name: 'SQL Query Wizard', cat: 'ai', prompt: 'Daily expenses aur tasks summarize karne ke liye ek clean SQL query likho.' },
+  { n: 28, name: 'Regex Generator', cat: 'ai', prompt: 'Phone number aur URL validate karne ke liye safe regex patterns batao.' },
+  { n: 29, name: 'Version Control Integration', cat: 'ai', prompt: 'Git commit aur safe rollback ke zaroori commands samjhao.' },
+  { n: 30, name: 'Tech Stack Advisor', cat: 'ai', prompt: 'Low-RAM mobile device par chalne wale lightweight web stack ka sujhav do.' },
+  { n: 31, name: 'Photorealistic Image Gen', cat: 'ai', prompt: 'High-contrast moody night portrait ke liye ek detailed prompt likho.' },
+  { n: 32, name: 'Cinematic Video Creator', cat: 'ai', prompt: '15-second cinematic night city scene ka shot-by-shot prompt likho.' },
+  { n: 33, name: 'Studio-Quality Audio', cat: 'ai', prompt: 'Calm focus aur lo-fi background audio mood ka concept likho.' },
+  { n: 34, name: 'Story & Script Writing', cat: 'ai', prompt: '45-second ka ek impactful story/vlog script likho.' },
+  { n: 35, name: 'Logo & Graphic Design', cat: 'ai', prompt: 'ALTAF AI / Artificial King ke liye minimalist crown emblem idea do.' },
+  { n: 36, name: 'Voice Cloning', cat: 'bridge', prompt: 'Natural aur clear voice delivery ke liye speech rate/pitch tips do.' },
+  { n: 37, name: 'Meme Maker', cat: 'ai', prompt: 'Late-night kaam aur chai/paani par ek relatable meme idea likho.' },
+  { n: 38, name: 'Poetry & Shayari', cat: 'active', prompt: 'Dil ko chhoo lene wali 4 line ki shayari likho.' },
+  { n: 39, name: 'Fashion Designer Mode', cat: 'ai', prompt: 'Smart casual monochrome outfit combination suggest karo.' },
+  { n: 40, name: 'Interior Design', cat: 'ai', prompt: 'Chhote kamre ko airy aur organized rakhne ke 3 layout tips do.' },
+  { n: 41, name: 'Game Level Design', cat: 'ai', prompt: 'Reflex aur puzzle mini-game ke liye 3 progressive levels design karo.' },
+  { n: 42, name: 'Podcast Editor', cat: 'ai', prompt: 'Audio recording ko crisp aur noise-free banane ka workflow batao.' },
+  { n: 43, name: 'Jingle & Song Writer', cat: 'ai', prompt: 'Energetic short jingle lines likho.' },
+  { n: 44, name: 'Animation Storyboard', cat: 'ai', prompt: 'Glowing orb energy pulse ke liye 4-frame animation storyboard likho.' },
+  { n: 45, name: 'Copywriting Genius', cat: 'ai', prompt: 'Kisi helpful app ke liye 3 punchy headline options likho.' },
+  { n: 46, name: 'Smart Calendar Management', cat: 'active', prompt: 'Aaj ke bache waqt ke liye balanced schedule banao.' },
+  { n: 47, name: 'Email Automation', cat: 'ai', prompt: 'Ek polite aur clear follow-up email ka draft likho.' },
+  { n: 48, name: 'Note-Taking & Summarizer', cat: 'ai', prompt: 'Lambe notes se key action points nikalne ka tareeka batao.' },
+  { n: 49, name: 'Expense Tracker', cat: 'active', prompt: 'Mere current expenses aur budget ke hisaab se saving tip do.' },
+  { n: 50, name: 'Travel Planner', cat: 'ai', prompt: '1-day safe aur budget-friendly local trip plan banao.' },
+  { n: 51, name: 'Meeting Notes Assistant', cat: 'ai', prompt: 'Baat-cheet se decisions aur next steps nikalne ka format do.' },
+  { n: 52, name: 'Task Prioritization', cat: 'active', prompt: 'Mere pending tasks mein se sabse pehle kaunsa task karoon?' },
+  { n: 53, name: 'Language Tutor', cat: 'ai', prompt: 'Roz 5 minute mein Hindi/English communication sudharne ka drill do.' },
+  { n: 54, name: 'Recipe Generator', cat: 'ai', prompt: 'Ghar mein maujood basic cheezon se quick aur healthy snack idea do.' },
+  { n: 55, name: 'Fitness & Diet Coach', cat: 'active', prompt: 'Mere hydration aur activity ke hisaab se simple daily fitness tip do.' },
+  { n: 56, name: 'Sleep & Health Tracker', cat: 'active', prompt: 'Behtar neend aur energy ke liye 3 practical habits batao.' },
+  { n: 57, name: 'Gift Suggester', cat: 'ai', prompt: 'Kisi close person ke liye thoughtful aur budget-friendly gift ideas do.' },
+  { n: 58, name: 'Quick Fact-Checking', cat: 'ai', prompt: 'Kisi claim ya news ko verify karne ke 3 smart tarike batao.' },
+  { n: 59, name: 'Document Drafter', cat: 'ai', prompt: 'Ek saaf aur formal application/request ka template likho.' },
+  { n: 60, name: 'Habit Builder', cat: 'active', prompt: 'Nayi habit ko 14 din tak pakke se nibhaane ka simple system batao.' },
+  { n: 61, name: 'End-to-End Encryption', cat: 'bridge', prompt: 'Client-side data aur HTTPS transport security ka simple overview do.' },
+  { n: 62, name: 'Zero Data Selling', cat: 'active', prompt: 'Privacy-first local storage approach ke baare mein batao.' },
+  { n: 63, name: 'Offline Mode (Air-gapped)', cat: 'active', prompt: 'Offline mein kaun-kaun se local tools bina net ke kaam karte hain?' },
+  { n: 64, name: 'Biometric Lock', cat: 'bridge', prompt: 'Device/PIN/Stealth lock se apna vault kaise surakshit rakhein?' },
+  { n: 65, name: 'Fake Data Shield', cat: 'ai', prompt: 'Testing ke liye dummy/sample placeholder data kaise banayein?' },
+  { n: 66, name: 'Malware Block', cat: 'bridge', prompt: 'Suspicious links aur unknown downloads se bachne ke rules batao.' },
+  { n: 67, name: 'Stealth Mode', cat: 'active', prompt: 'Stealth blur aur focus mode ka best use kaise karein?' },
+  { n: 68, name: 'Password Vault', cat: 'bridge', prompt: 'Strong passwords manage karne ka safe practice batao.' },
+  { n: 69, name: 'Parental Control', cat: 'bridge', prompt: 'Safe browsing habits ke liye basic guidelines do.' },
+  { n: 70, name: 'Self-Destruct Chats', cat: 'active', prompt: 'Temporary chat ya quick clear se sensitive baatein kaise hatayein?' },
+  { n: 71, name: 'VPN Integration', cat: 'bridge', prompt: 'Public Wi-Fi par safe connection ke liye VPN kab aur kyun zaroori hai?' },
+  { n: 72, name: 'Deepfake Detector', cat: 'ai', prompt: 'Fake audio/video pehchanne ke practical red flags batao.' },
+  { n: 73, name: 'Ad Blocker', cat: 'bridge', prompt: 'Clean browsing aur distracting popups kam karne ke tarike batao.' },
+  { n: 74, name: 'Data Backup Manager', cat: 'active', prompt: 'JSON backup aur snapshot restore ka safe routine batao.' },
+  { n: 75, name: 'Permission Controller', cat: 'active', prompt: 'Mic, location aur storage permissions ko zaroorat ke hisaab se kaise rakhein?' },
+  { n: 76, name: 'Smart Home Control', cat: 'bridge', prompt: 'Smart routines aur energy saving ke simple ideas batao.' },
+  { n: 77, name: 'Car Dashboard Sync', cat: 'bridge', prompt: 'Hands-free voice commands aur safar ke safety tips batao.' },
+  { n: 78, name: 'Smartwatch Companion', cat: 'bridge', prompt: 'Short alerts, timers aur step goals ko smartly kaise track karein?' },
+  { n: 79, name: 'Social Media Manager', cat: 'ai', prompt: 'Consistent posting aur audience engagement ke liye 3 tips do.' },
+  { n: 80, name: 'E-commerce Assistant', cat: 'ai', prompt: 'Koi cheez kharidne se pehle value aur quality check karne ke points do.' },
+  { n: 81, name: 'Banking & UPI Sync', cat: 'bridge', prompt: 'Digital payments aur UPI transactions mein safety ke 4 rules batao.' },
+  { n: 82, name: 'IoT Device Bridge', cat: 'bridge', prompt: 'Connected devices ko stable aur secure rakhne ke basics batao.' },
+  { n: 83, name: 'Browser Extension', cat: 'bridge', prompt: 'Quick text capture aur summarizing workflow ke ideas do.' },
+  { n: 84, name: 'Desktop Widget', cat: 'active', prompt: 'Quick-access widgets aur shortcuts se time kaise bachayein?' },
+  { n: 85, name: 'WhatsApp/Telegram Bot', cat: 'bridge', prompt: 'Instant message replies aur templates ko fast kaise banayein?' },
+  { n: 86, name: 'Cloud Storage Access', cat: 'bridge', prompt: 'Files ko folders aur tags se organize karne ka clean system batao.' },
+  { n: 87, name: 'News Feed Customizer', cat: 'ai', prompt: 'Sirf kaam ki aur high-signal updates kaise chunein?' },
+  { n: 88, name: 'Job Portal Sync', cat: 'ai', prompt: 'Strong resume aur interview prep ke 3 practical tips do.' },
+  { n: 89, name: 'Music App Integration', cat: 'active', prompt: 'Mood ke hisaab se music search aur vibe set karne ka tareeka batao.' },
+  { n: 90, name: 'Smart Glasses Sync', cat: 'bridge', prompt: 'Short, glanceable voice summaries kaise likhni chahiye?' },
+  { n: 91, name: 'Quantum Computing Ready', cat: 'bridge', prompt: 'Quantum computing ko aasaan bhasha mein ek chhote example se samjhao.' },
+  { n: 92, name: 'Neural Interface Support', cat: 'bridge', prompt: 'Human-computer interaction ke future trends par chhota note likho.' },
+  { n: 93, name: 'Holographic Projection', cat: 'bridge', prompt: '3D aur spatial visual interfaces ka concept aasaan shabdon mein batao.' },
+  { n: 94, name: 'Emotion-Driven UI', cat: 'active', prompt: 'Mood aur vibe ke hisaab se theme/color badalne ka fayda batao.' },
+  { n: 95, name: 'Predictive Life Events', cat: 'ai', prompt: 'Aane wale busy din ke liye pehle se kaunsi taiyari karni chahiye?' },
+  { n: 96, name: 'Autonomous Web Scraper', cat: 'bridge', prompt: 'Structured web data nikalne aur clean rakhne ke basics batao.' },
+  { n: 97, name: 'Synthetic Voice Emotion', cat: 'active', prompt: 'Awaaz mein warmth aur clarity lane ke liye rate/pitch kaise adjust karein?' },
+  { n: 98, name: 'Dream Interpreter', cat: 'ai', prompt: 'Kisi sapne ya vichar ko reflective nazariye se samajhne ka tareeka batao.' },
+  { n: 99, name: 'Time-Zone Master', cat: 'ai', prompt: 'Different time zones mein schedules coordinate karne ka aasaan tareeka batao.' },
+  { n: 100, name: 'Personal Archive', cat: 'active', prompt: 'Yaadon, notes aur milestones ko sanjo kar rakhne ka best tareeka batao.' },
+  { n: 101, name: 'AI Clone Assistant', cat: 'ai', prompt: 'Meri style mein ek short aur helpful reply template likho.' },
+  { n: 102, name: 'Micro-Learning Bites', cat: 'active', prompt: 'Mujhe 2 minute mein ek naya aur kaam ka tech/life concept sikhao.' },
+  { n: 103, name: 'Deep Web Explorer (Safe)', cat: 'bridge', prompt: 'Deep research aur reliable sources dhoondhne ke smart tarike batao.' },
+  { n: 104, name: 'VR/AR Integration', cat: 'bridge', prompt: 'Immersive learning aur visual practice ke use-cases batao.' },
+  { n: 105, name: 'Meme Culture Expert', cat: 'ai', prompt: 'Halki-phulki aur relatable internet humor line likho.' },
+  { n: 106, name: 'Zero-Power Mode', cat: 'active', prompt: 'Kam battery mein app ko halka rakhne ke liye Eco mode kaise kaam karta hai?' },
+  { n: 107, name: 'Vibe Matcher', cat: 'active', prompt: 'Aaj ke mood ke hisaab se best vibe preset aur theme suggest karo.' },
+  { n: 108, name: 'Backup AI Brain', cat: 'active', prompt: 'Backup JSON aur offline queue se data/prompts kaise safe rehte hain?' },
+  { n: 109, name: 'The "Altaf First" Protocol', cat: 'active', prompt: 'Altaf First Protocol ke tahat meri priority aur care ke saath ek solid jawab do.' },
+  { n: 110, name: 'Artificial King Crown', cat: 'active', prompt: 'Artificial King Crown ki loyalty, clarity aur strength ke saath ek yaadgar jawab do.' }
+];
 
 const _nativeFetch = window.fetch.bind(window);
 window.fetch = (url, options) => _nativeFetch(url === '/api/chat' ? BACKEND_URL : url, options);
@@ -1137,6 +1292,8 @@ let stealthOn = false;
 let hapticOn = true;
 let shakePowerOn = false;
 let ecoModeOn = false;
+let altafFirstOn = true;
+let kingCrownOn = true;
 let journalLogs = [];
 let savedLinks = [];
 let snippets = [];
@@ -1170,11 +1327,8 @@ let activePreset = 'companion';
 let largeTextOn = false;
 const sessionStartedAt = Date.now();
 
-/* Voice Note Recorder State */
 let mediaRecorderRef = null;
 let recordedChunks = [];
-
-/* PWA & WakeLock State */
 let deferredInstallPrompt = null;
 let wakeLockSentinel = null;
 let lastShakeAt = 0;
@@ -1183,9 +1337,7 @@ const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecogni
 
 function triggerHaptic(pattern = 18) {
   if (!hapticOn) return;
-  try {
-    if (navigator.vibrate) navigator.vibrate(pattern);
-  } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
 }
 
 function nowTimeLabel() {
@@ -1222,6 +1374,75 @@ window.addEventListener('offline', updateNetworkBadge);
 if (navigator.connection && navigator.connection.addEventListener) {
   navigator.connection.addEventListener('change', updateNetworkBadge);
 }
+
+function renderMatrix110() {
+  const grid = document.getElementById('matrixGridList');
+  const countEl = document.getElementById('matrixCountLabel');
+  if (!grid || !countEl) return;
+
+  const q = String(document.getElementById('matrixSearchInput')?.value || '').trim().toLowerCase();
+  const catFilter = document.getElementById('matrixFilterSelect')?.value || 'all';
+
+  const badgeMeta = {
+    active: { text: 'Active', cls: 'badge-active' },
+    ai: { text: 'AI Studio', cls: 'badge-ai' },
+    bridge: { text: 'Bridge/Future', cls: 'badge-bridge' }
+  };
+
+  const filtered = FEATURES_110.filter(f => {
+    const matchCat = catFilter === 'all' || f.cat === catFilter;
+    const matchText = !q || f.name.toLowerCase().includes(q) || String(f.n) === q;
+    return matchCat && matchText;
+  });
+
+  countEl.textContent = `Showing ${filtered.length} of 110 features (#109 Altaf First & #110 Artificial King Crown included)`;
+  grid.innerHTML = '';
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'matrix-card';
+
+    const top = document.createElement('div');
+    top.style.display = 'flex';
+    top.style.alignItems = 'center';
+    top.style.justifyContent = 'space-between';
+    top.style.gap = '6px';
+
+    const title = document.createElement('strong');
+    title.textContent = `${item.n}. ${item.name}`;
+
+    const badge = document.createElement('span');
+    const bm = badgeMeta[item.cat] || badgeMeta.ai;
+    badge.className = `badge-pill ${bm.cls}`;
+    badge.textContent = bm.text;
+
+    top.appendChild(title);
+    top.appendChild(badge);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini-btn';
+    btn.style.marginTop = '7px';
+    btn.textContent = '⚡ Run with AI';
+    btn.onclick = () => ask(item.prompt);
+
+    card.appendChild(top);
+    card.appendChild(btn);
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('matrixSearchInput')?.addEventListener('input', renderMatrix110);
+document.getElementById('matrixFilterSelect')?.addEventListener('change', renderMatrix110);
+document.getElementById('resetMatrixFilterBtn')?.addEventListener('click', () => {
+  document.getElementById('matrixSearchInput').value = '';
+  document.getElementById('matrixFilterSelect').value = 'all';
+  renderMatrix110();
+});
+
+document.getElementById('microLearnBtn')?.addEventListener('click', () => {
+  ask('Mujhe aaj ka ek 2-minute micro-learning bite (#102) do: koi ek practical tech, productivity ya clear-thinking tip aasaan bhasha mein samjhao.');
+});
 
 function tryHandleHashMacro(rawText) {
   const t = String(rawText || '').trim().toLowerCase();
@@ -1426,11 +1647,7 @@ document.getElementById('retryQueueBtn').onclick = () => {
 
 async function readClipboardSafely() {
   if (!navigator.clipboard || !navigator.clipboard.readText) return '';
-  try {
-    return (await navigator.clipboard.readText()) || '';
-  } catch (e) {
-    return '';
-  }
+  try { return (await navigator.clipboard.readText()) || ''; } catch (e) { return ''; }
 }
 
 document.getElementById('pasteClipToAskBtn')?.addEventListener('click', async () => {
@@ -1444,10 +1661,7 @@ document.getElementById('pasteClipToNoteBtn')?.addEventListener('click', async (
   triggerHaptic(16);
   let txt = (await readClipboardSafely()).trim();
   if (!txt) txt = (prompt('Note ke liye text paste karein:') || '').trim();
-  if (txt) {
-    addNoteItem(txt);
-    renderBubbleNode('📝 Clipboard text note mein save ho gaya!');
-  }
+  if (txt) { addNoteItem(txt); renderBubbleNode('📝 Clipboard text note mein save ho gaya!'); }
 });
 
 document.getElementById('pasteClipToBoxBtn')?.addEventListener('click', async () => {
@@ -1487,6 +1701,7 @@ async function inspectDeviceTelemetry() {
     `📱 Environment: ${env} | Platform: ${navigator.platform || 'Android/Mobile'}`,
     `🌐 Network: ${net} | Battery: ${batInfo}`,
     `📐 Viewport: ${window.innerWidth}x${window.innerHeight} (@${dpr}x) | Orientation: ${orient}`,
+    `👑 #109 Altaf First: ${altafFirstOn ? 'ON' : 'OFF'} | ✨ #110 King Crown: ${kingCrownOn ? 'ON' : 'OFF'}`,
     `⚙️ Haptic: ${hapticOn ? 'ON' : 'OFF'} | Shake: ${shakePowerOn ? 'ON' : 'OFF'} | Eco Mode: ${ecoModeOn ? 'ON' : 'OFF'}`
   ].join('\n');
   document.getElementById('deviceTelemetryBox').textContent = msg;
@@ -1607,7 +1822,6 @@ function stopAnyMicConflict() {
   }
 }
 
-/* PWA & Screen Wake Lock */
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
@@ -1650,6 +1864,7 @@ const paletteActions = [
   { label: '🧍 Posture +1', fn: () => document.getElementById('postureCheckBtn').click() },
   { label: '💙 Romantic Shayari', fn: () => document.getElementById('genRomanticShayari').click() },
   { label: '👑 King Attitude', fn: () => document.getElementById('genAttitudeShayari').click() },
+  { label: '⚡ 2-Min Bite (#102)', fn: () => document.getElementById('microLearnBtn').click() },
   { label: '📊 Readiness Score', fn: () => document.getElementById('readinessCalcBtn').click() },
   { label: '📱 Telemetry', fn: () => inspectDeviceTelemetry() },
   { label: '🌐 Speed & Ping', fn: () => document.getElementById('netPingTestBtn').click() },
@@ -1782,11 +1997,8 @@ function drawOrbVisualizer() {
 
     const active = isListening || assistantBusy;
     let energy = 0;
-    if (isListening) {
-      energy = 0.25 + 0.25 * Math.abs(Math.sin(timeMs / 190));
-    } else if (assistantBusy) {
-      energy = 0.45 + 0.35 * Math.sin(timeMs / 130);
-    }
+    if (isListening) energy = 0.25 + 0.25 * Math.abs(Math.sin(timeMs / 190));
+    else if (assistantBusy) energy = 0.45 + 0.35 * Math.sin(timeMs / 130);
 
     const baseR = 84;
     const pulseR = baseR + energy * 16;
@@ -1911,7 +2123,7 @@ function updateHeaderSubtitle() {
   const e = document.getElementById('emotionMode')?.value || 'jealous_playful';
   const tLabel = t === 'deep' ? 'DEEP THINK' : t === 'fast' ? 'FAST' : 'BALANCED';
   const eLabel = e === 'jealous_playful' ? 'PLAYFUL JEALOUSY' : e === 'human_empathy' ? 'HUMAN EMPATHY' : 'LIVELY FRIEND';
-  subHeader.textContent = `ARTIFICIAL KING • ${tLabel} • ${eLabel}`;
+  subHeader.textContent = `ARTIFICIAL KING • 110 MATRIX • ${tLabel} • ${eLabel}`;
 }
 
 function saveState() {
@@ -2006,22 +2218,10 @@ function setKingCreative(txt) {
   document.getElementById('kingCreativeBox').textContent = txt;
 }
 
-document.getElementById('genRomanticShayari').onclick = () => {
-  const arr = kingBank.romantic;
-  setKingCreative(arr[Math.floor(Math.random() * arr.length)]);
-};
-document.getElementById('genAttitudeShayari').onclick = () => {
-  const arr = kingBank.attitude;
-  setKingCreative(arr[Math.floor(Math.random() * arr.length)]);
-};
-document.getElementById('genDeepShayari').onclick = () => {
-  const arr = kingBank.deep;
-  setKingCreative(arr[Math.floor(Math.random() * arr.length)]);
-};
-document.getElementById('genVlogHookBtn').onclick = () => {
-  const arr = kingBank.hook;
-  setKingCreative(arr[Math.floor(Math.random() * arr.length)]);
-};
+document.getElementById('genRomanticShayari').onclick = () => setKingCreative(kingBank.romantic[Math.floor(Math.random() * kingBank.romantic.length)]);
+document.getElementById('genAttitudeShayari').onclick = () => setKingCreative(kingBank.attitude[Math.floor(Math.random() * kingBank.attitude.length)]);
+document.getElementById('genDeepShayari').onclick = () => setKingCreative(kingBank.deep[Math.floor(Math.random() * kingBank.deep.length)]);
+document.getElementById('genVlogHookBtn').onclick = () => setKingCreative(kingBank.hook[Math.floor(Math.random() * kingBank.hook.length)]);
 document.getElementById('copyKingBox').onclick = async () => {
   const txt = document.getElementById('kingCreativeBox').textContent;
   try { await navigator.clipboard.writeText(txt); } catch (e) {}
@@ -2093,7 +2293,7 @@ function renderParkedThoughts() {
     toTask.type = 'button';
     toTask.className = 'mini-btn';
     toTask.textContent = '→ Task';
-    toTask.onclick = () => { addTaskItem(p.text); };
+    toTask.onclick = () => addTaskItem(p.text);
     const del = document.createElement('button');
     del.type = 'button';
     del.className = 'mini-btn';
@@ -2123,77 +2323,49 @@ document.getElementById('saveParkBtn').onclick = () => {
 };
 
 document.getElementById('addWater250').onclick = () => {
-  triggerHaptic(14);
-  waterMl += 250;
-  localStorage.setItem(STORAGE_KEYS.water, String(waterMl));
-  renderHydrationFocusPosture();
+  triggerHaptic(14); waterMl += 250; localStorage.setItem(STORAGE_KEYS.water, String(waterMl)); renderHydrationFocusPosture();
 };
 document.getElementById('addWater500').onclick = () => {
-  triggerHaptic(18);
-  waterMl += 500;
-  localStorage.setItem(STORAGE_KEYS.water, String(waterMl));
-  renderHydrationFocusPosture();
+  triggerHaptic(18); waterMl += 500; localStorage.setItem(STORAGE_KEYS.water, String(waterMl)); renderHydrationFocusPosture();
 };
 document.getElementById('resetWater').onclick = () => {
   const prev = waterMl;
-  waterMl = 0;
-  localStorage.setItem(STORAGE_KEYS.water, '0');
-  renderHydrationFocusPosture();
+  waterMl = 0; localStorage.setItem(STORAGE_KEYS.water, '0'); renderHydrationFocusPosture();
   showUndoBanner(`Water (${prev} ml)`, () => {
-    waterMl = prev;
-    localStorage.setItem(STORAGE_KEYS.water, String(waterMl));
-    renderHydrationFocusPosture();
+    waterMl = prev; localStorage.setItem(STORAGE_KEYS.water, String(waterMl)); renderHydrationFocusPosture();
   });
 };
 document.getElementById('saveTopFocus').onclick = () => {
   const v = document.getElementById('topFocusInput').value.trim();
   if (!v) return;
-  topFocusText = v.slice(0, 140);
-  localStorage.setItem(STORAGE_KEYS.topFocus, topFocusText);
-  document.getElementById('topFocusInput').value = '';
-  renderHydrationFocusPosture();
+  topFocusText = v.slice(0, 140); localStorage.setItem(STORAGE_KEYS.topFocus, topFocusText);
+  document.getElementById('topFocusInput').value = ''; renderHydrationFocusPosture();
 };
 document.getElementById('postureCheckBtn').onclick = () => {
-  triggerHaptic(14);
-  postureCount += 1;
-  localStorage.setItem(STORAGE_KEYS.posture, String(postureCount));
-  renderHydrationFocusPosture();
+  triggerHaptic(14); postureCount += 1; localStorage.setItem(STORAGE_KEYS.posture, String(postureCount)); renderHydrationFocusPosture();
 };
 document.getElementById('pomodoroStartBtn')?.addEventListener('click', () => {
-  triggerHaptic(22);
-  startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro');
+  triggerHaptic(22); startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro');
 });
 
 document.getElementById('stealthToggleBtn').onclick = () => {
-  stealthOn = !stealthOn;
-  applyBranding();
+  stealthOn = !stealthOn; applyBranding();
   renderBubbleNode(stealthOn ? '👁️ Stealth Blur ON.' : '👁️ Stealth Blur OFF.');
 };
 
 document.getElementById('setPinBtn').onclick = () => {
   const p = prompt('4-6 digit PIN set karein (hatane ke liye khali chhodein):', vaultPin);
   if (p === null) return;
-  vaultPin = p.trim();
-  localStorage.setItem(STORAGE_KEYS.pinCode, vaultPin);
+  vaultPin = p.trim(); localStorage.setItem(STORAGE_KEYS.pinCode, vaultPin);
   renderBubbleNode(vaultPin ? '🔐 Local PIN set ho gaya hai.' : '🔓 PIN hata diya gaya hai.');
 };
 
 document.getElementById('lockNowBtn').onclick = () => {
-  if (!vaultPin) {
-    stealthOn = !stealthOn;
-    applyBranding();
-    return;
-  }
-  stealthOn = true;
-  applyBranding();
+  if (!vaultPin) { stealthOn = !stealthOn; applyBranding(); return; }
+  stealthOn = true; applyBranding();
   const entered = prompt('Unlock karne ke liye PIN daalein:');
-  if (entered === vaultPin) {
-    stealthOn = false;
-    applyBranding();
-    renderBubbleNode('🔓 Vault unlock ho gaya!');
-  } else {
-    renderBubbleNode('🔒 Locked in Stealth mode.');
-  }
+  if (entered === vaultPin) { stealthOn = false; applyBranding(); renderBubbleNode('🔓 Vault unlock ho gaya!'); }
+  else renderBubbleNode('🔒 Locked in Stealth mode.');
 };
 
 function runSandbox() {
@@ -2218,9 +2390,7 @@ document.getElementById('exportSandboxBtn').onclick = () => {
   const blob = new Blob([document.getElementById('sandboxEditor').value], { type: 'text/html;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = `altaf-ai-widget-${todayKey()}.html`;
-  a.click();
+  a.href = url; a.download = `altaf-ai-widget-${todayKey()}.html`; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
@@ -2235,25 +2405,17 @@ function renderSnapshots() {
     const actions = document.createElement('div');
     actions.className = 'item-actions';
     const resBtn = document.createElement('button');
-    resBtn.type = 'button';
-    resBtn.className = 'mini-btn';
-    resBtn.textContent = 'Restore';
-    resBtn.onclick = () => {
-      if (sn.payload) restoreBackupFromObject(sn.payload);
-    };
+    resBtn.type = 'button'; resBtn.className = 'mini-btn'; resBtn.textContent = 'Restore';
+    resBtn.onclick = () => { if (sn.payload) restoreBackupFromObject(sn.payload); };
     const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
+    delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
     delBtn.onclick = () => {
       snapshots = snapshots.filter(x => x.id !== sn.id);
       localStorage.setItem(STORAGE_KEYS.snapshots, JSON.stringify(snapshots));
       renderSnapshots();
     };
-    actions.appendChild(resBtn);
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
+    actions.appendChild(resBtn); actions.appendChild(delBtn);
+    row.appendChild(span); row.appendChild(actions);
     list.appendChild(row);
   });
 }
@@ -2261,7 +2423,7 @@ function renderSnapshots() {
 function quickSnapshot() {
   const payload = {
     settings: {
-      companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn,
+      companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn, altafFirstOn, kingCrownOn,
       thinkMode: document.getElementById('thinkMode').value,
       emotionMode: document.getElementById('emotionMode').value,
       aiStyle: document.getElementById('aiStyle').value,
@@ -2273,13 +2435,7 @@ function quickSnapshot() {
     pinned: pinnedReplies, shortcuts: customShortcuts, habits, vault: promptVault,
     waterMl, topFocusText, postureCount, pomodoroCount, expenses, dailyBudget, journalLogs, savedLinks, snippets, shiftLogs, streakDays
   };
-  snapshots.unshift({
-    id: Date.now(),
-    time: nowTimeLabel(),
-    tasksCount: tasks.length,
-    msgsCount: renderedMessages.length,
-    payload
-  });
+  snapshots.unshift({ id: Date.now(), time: nowTimeLabel(), tasksCount: tasks.length, msgsCount: renderedMessages.length, payload });
   snapshots = snapshots.slice(0, 8);
   try { localStorage.setItem(STORAGE_KEYS.snapshots, JSON.stringify(snapshots)); } catch (e) {}
   renderSnapshots();
@@ -2305,43 +2461,30 @@ function renderExpenses() {
   expList.innerHTML = '';
   if (!expenses.length) {
     const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Koi kharch entry nahi hai.';
-    expList.appendChild(empty);
-    return;
+    empty.className = 'note'; empty.textContent = 'Koi kharch entry nahi hai.';
+    expList.appendChild(empty); return;
   }
   expenses.forEach(item => {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = `${item.title} — ₹${item.amount}`;
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = `${item.title} — ₹${item.amount}`;
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
     delBtn.onclick = () => {
       const removed = item;
       expenses = expenses.filter(e => e.id !== item.id);
       localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
       renderExpenses();
       showUndoBanner(`${removed.title} ₹${removed.amount}`, () => {
-        expenses.unshift(removed);
-        localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
-        renderExpenses();
+        expenses.unshift(removed); localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses)); renderExpenses();
       });
     };
-    row.appendChild(span);
-    row.appendChild(delBtn);
-    expList.appendChild(row);
+    row.appendChild(span); row.appendChild(delBtn); expList.appendChild(row);
   });
 }
 
 document.getElementById('saveBudgetBtn').onclick = () => {
   const b = Number(document.getElementById('budgetInput').value);
   if (!Number.isFinite(b) || b < 0) return;
-  dailyBudget = b;
-  localStorage.setItem(STORAGE_KEYS.budget, String(dailyBudget));
-  renderExpenses();
+  dailyBudget = b; localStorage.setItem(STORAGE_KEYS.budget, String(dailyBudget)); renderExpenses();
 };
 
 document.getElementById('addExpBtn').onclick = () => {
@@ -2351,60 +2494,44 @@ document.getElementById('addExpBtn').onclick = () => {
   expenses.unshift({ id: Date.now(), title: title.slice(0, 60), amount: amt });
   expenses = expenses.slice(0, 50);
   localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
-  document.getElementById('expTitleInput').value = '';
-  document.getElementById('expAmtInput').value = '';
+  document.getElementById('expTitleInput').value = ''; document.getElementById('expAmtInput').value = '';
   renderExpenses();
 };
 
-function setStudioOut(txt) {
-  document.getElementById('studioOutput').textContent = txt;
-}
+function setStudioOut(txt) { document.getElementById('studioOutput').textContent = txt; }
 
 document.getElementById('genCaptionBtn').onclick = () => {
   const topic = document.getElementById('studioText').value.trim() || `${companionName} vibe`;
-  setStudioOut(
-    `Hook: "${topic}" — isko miss mat karna!\n` +
-    `Caption: ${topic} ke saath ek naya pal aur nayi energy. Aapka kya khayal hai?\n` +
-    `Tags: #AltafAI #ArtificialKing #DailyVibe #RealTalk #Trending`
-  );
+  setStudioOut(`Hook: "${topic}" — isko miss mat karna!\nCaption: ${topic} ke saath ek naya pal aur nayi energy. Aapka kya khayal hai?\nTags: #AltafAI #ArtificialKing #DailyVibe #RealTalk #Trending`);
 };
 document.getElementById('polishPoliteBtn').onclick = () => {
   const raw = document.getElementById('studioText').value.trim();
-  if (!raw) return;
-  setStudioOut(`Polite Version:\nNamaste / Hello, kripya is par dhyan dein: ${raw}. Aapke samay aur sahyog ke liye shukriya.`);
+  if (raw) setStudioOut(`Polite Version:\nNamaste / Hello, kripya is par dhyan dein: ${raw}. Aapke samay aur sahyog ke liye shukriya.`);
 };
 document.getElementById('polishCrispBtn').onclick = () => {
   const raw = document.getElementById('studioText').value.trim();
-  if (!raw) return;
-  setStudioOut(`Short & Crisp:\n${raw.replace(/\s+/g, ' ').slice(0, 140)}`);
+  if (raw) setStudioOut(`Short & Crisp:\n${raw.replace(/\s+/g, ' ').slice(0, 140)}`);
 };
 document.getElementById('tldrBtn').onclick = () => {
   const raw = document.getElementById('studioText').value.trim();
   if (!raw) return;
   const sentences = raw.split(/[.!?।]+/).map(s => s.trim()).filter(Boolean);
-  const first = sentences[0] || raw.slice(0, 110);
-  setStudioOut(`1-Line TL;DR:\n${first}\nKey Count: ${sentences.length || 1} part(s).`);
+  setStudioOut(`1-Line TL;DR:\n${sentences[0] || raw.slice(0, 110)}\nKey Count: ${sentences.length || 1} part(s).`);
 };
 document.getElementById('countStatsBtn').onclick = () => {
   const raw = document.getElementById('studioText').value.trim();
   const words = raw ? raw.split(/\s+/).filter(Boolean).length : 0;
-  const chars = raw.length;
-  const speakSec = Math.max(1, Math.round(words / 2.2));
-  setStudioOut(`Words: ${words} | Characters: ${chars} | Estimated Speaking Time: ~${speakSec}s`);
+  setStudioOut(`Words: ${words} | Characters: ${raw.length} | Estimated Speaking Time: ~${Math.max(1, Math.round(words / 2.2))}s`);
 };
 document.getElementById('copyStudioOut').onclick = async () => {
-  const txt = document.getElementById('studioOutput').textContent;
-  try { await navigator.clipboard.writeText(txt); } catch (e) {}
+  try { await navigator.clipboard.writeText(document.getElementById('studioOutput').textContent); } catch (e) {}
 };
 
 document.getElementById('compareOptBtn').onclick = () => {
   const a = document.getElementById('optAInput').value.trim() || 'Option A';
   const b = document.getElementById('optBInput').value.trim() || 'Option B';
   document.getElementById('decisionOutput').textContent =
-    `Mood: ${currentMood} | Readiness: ${computeReadinessScore()}%\n` +
-    `• "${a}" → Agar aaj focus/action chahiye toh is par 15 min test run karein.\n` +
-    `• "${b}" → Agar thakan/stress zyada hai toh pehle recovery/clarity lein.\n` +
-    `Rule: Jo option aapke long-term goal aur aaj ki energy dono ke saath fit baithe, wahi chunein.`;
+    `Mood: ${currentMood} | Readiness: ${computeReadinessScore()}%\n• "${a}" → Agar aaj focus/action chahiye toh is par 15 min test run karein.\n• "${b}" → Agar thakan/stress zyada hai toh pehle recovery/clarity lein.\nRule: Jo option aapke long-term goal aur aaj ki energy dono ke saath fit baithe, wahi chunein.`;
 };
 
 const drillLines = [
@@ -2418,91 +2545,42 @@ document.getElementById('voiceDrillBtn').onclick = () => {
   speak(line, null, true);
 };
 document.getElementById('breathPacerBtn').onclick = () => {
-  document.getElementById('decisionOutput').textContent =
-    '🧘 4-4-4 Calm Pacer:\n4 sec Inhale (naak se) → 4 sec Hold → 4 sec Exhale (dheere se). 1-Min timer bhi start kar diya hai.';
+  document.getElementById('decisionOutput').textContent = '🧘 4-4-4 Calm Pacer:\n4 sec Inhale (naak se) → 4 sec Hold → 4 sec Exhale (dheere se). 1-Min timer bhi start kar diya hai.';
   startCountdownTimer(1, '4-4-4 Calm Pacer', 'breath');
 };
 
 function renderJournalLinksSnippets() {
-  const jList = document.getElementById('journalList');
-  jList.innerHTML = '';
+  const jList = document.getElementById('journalList'); jList.innerHTML = '';
   journalLogs.forEach(j => {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = `[${j.day}] ${j.text}`;
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'mini-btn';
-    del.textContent = '✕';
-    del.onclick = () => {
-      journalLogs = journalLogs.filter(x => x.id !== j.id);
-      localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(journalLogs));
-      renderJournalLinksSnippets();
-    };
-    row.appendChild(span);
-    row.appendChild(del);
-    jList.appendChild(row);
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = `[${j.day}] ${j.text}`;
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'mini-btn'; del.textContent = '✕';
+    del.onclick = () => { journalLogs = journalLogs.filter(x => x.id !== j.id); localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(journalLogs)); renderJournalLinksSnippets(); };
+    row.appendChild(span); row.appendChild(del); jList.appendChild(row);
   });
 
-  const lList = document.getElementById('linksList');
-  lList.innerHTML = '';
+  const lList = document.getElementById('linksList'); lList.innerHTML = '';
   savedLinks.forEach(lk => {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = `${lk.title} — ${lk.url}`;
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const openB = document.createElement('button');
-    openB.type = 'button';
-    openB.className = 'mini-btn';
-    openB.textContent = 'Open';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = `${lk.title} — ${lk.url}`;
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const openB = document.createElement('button'); openB.type = 'button'; openB.className = 'mini-btn'; openB.textContent = 'Open';
     openB.onclick = () => openExternal(lk.url);
-    const delB = document.createElement('button');
-    delB.type = 'button';
-    delB.className = 'mini-btn';
-    delB.textContent = '✕';
-    delB.onclick = () => {
-      savedLinks = savedLinks.filter(x => x.id !== lk.id);
-      localStorage.setItem(STORAGE_KEYS.links, JSON.stringify(savedLinks));
-      renderJournalLinksSnippets();
-    };
-    actions.appendChild(openB);
-    actions.appendChild(delB);
-    row.appendChild(span);
-    row.appendChild(actions);
-    lList.appendChild(row);
+    const delB = document.createElement('button'); delB.type = 'button'; delB.className = 'mini-btn'; delB.textContent = '✕';
+    delB.onclick = () => { savedLinks = savedLinks.filter(x => x.id !== lk.id); localStorage.setItem(STORAGE_KEYS.links, JSON.stringify(savedLinks)); renderJournalLinksSnippets(); };
+    actions.appendChild(openB); actions.appendChild(delB); row.appendChild(span); row.appendChild(actions); lList.appendChild(row);
   });
 
-  const sList = document.getElementById('snippetsList');
-  sList.innerHTML = '';
+  const sList = document.getElementById('snippetsList'); sList.innerHTML = '';
   snippets.forEach(sn => {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = sn.text;
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const cpB = document.createElement('button');
-    cpB.type = 'button';
-    cpB.className = 'mini-btn';
-    cpB.textContent = 'Copy';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = sn.text;
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const cpB = document.createElement('button'); cpB.type = 'button'; cpB.className = 'mini-btn'; cpB.textContent = 'Copy';
     cpB.onclick = async () => { try { await navigator.clipboard.writeText(sn.text); } catch (e) {} };
-    const delB = document.createElement('button');
-    delB.type = 'button';
-    delB.className = 'mini-btn';
-    delB.textContent = '✕';
-    delB.onclick = () => {
-      snippets = snippets.filter(x => x.id !== sn.id);
-      localStorage.setItem(STORAGE_KEYS.snippets, JSON.stringify(snippets));
-      renderJournalLinksSnippets();
-    };
-    actions.appendChild(cpB);
-    actions.appendChild(delB);
-    row.appendChild(span);
-    row.appendChild(actions);
-    sList.appendChild(row);
+    const delB = document.createElement('button'); delB.type = 'button'; delB.className = 'mini-btn'; delB.textContent = '✕';
+    delB.onclick = () => { snippets = snippets.filter(x => x.id !== sn.id); localStorage.setItem(STORAGE_KEYS.snippets, JSON.stringify(snippets)); renderJournalLinksSnippets(); };
+    actions.appendChild(cpB); actions.appendChild(delB); row.appendChild(span); row.appendChild(actions); sList.appendChild(row);
   });
 }
 
@@ -2510,38 +2588,27 @@ document.getElementById('saveJournalBtn').onclick = () => {
   const v = document.getElementById('journalInput').value.trim();
   if (!v) return;
   journalLogs.unshift({ id: Date.now(), day: todayKey(), text: v.slice(0, 220) });
-  journalLogs = journalLogs.slice(0, 30);
-  localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(journalLogs));
-  document.getElementById('journalInput').value = '';
-  renderJournalLinksSnippets();
+  journalLogs = journalLogs.slice(0, 30); localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(journalLogs));
+  document.getElementById('journalInput').value = ''; renderJournalLinksSnippets();
 };
-
 document.getElementById('saveLinkBtn').onclick = () => {
   const title = document.getElementById('linkTitleInput').value.trim();
   const url = document.getElementById('linkUrlInput').value.trim();
   if (!title || !/^https?:\/\//i.test(url)) return;
   savedLinks.unshift({ id: Date.now(), title: title.slice(0, 40), url: url.slice(0, 250) });
-  savedLinks = savedLinks.slice(0, 30);
-  localStorage.setItem(STORAGE_KEYS.links, JSON.stringify(savedLinks));
-  document.getElementById('linkTitleInput').value = '';
-  document.getElementById('linkUrlInput').value = '';
-  renderJournalLinksSnippets();
+  savedLinks = savedLinks.slice(0, 30); localStorage.setItem(STORAGE_KEYS.links, JSON.stringify(savedLinks));
+  document.getElementById('linkTitleInput').value = ''; document.getElementById('linkUrlInput').value = ''; renderJournalLinksSnippets();
 };
-
 document.getElementById('addSnippetBtn').onclick = () => {
   const v = document.getElementById('snippetInput').value.trim();
   if (!v) return;
   snippets.unshift({ id: Date.now(), text: v.slice(0, 200) });
-  snippets = snippets.slice(0, 30);
-  localStorage.setItem(STORAGE_KEYS.snippets, JSON.stringify(snippets));
-  document.getElementById('snippetInput').value = '';
-  renderJournalLinksSnippets();
+  snippets = snippets.slice(0, 30); localStorage.setItem(STORAGE_KEYS.snippets, JSON.stringify(snippets));
+  document.getElementById('snippetInput').value = ''; renderJournalLinksSnippets();
 };
 
 function renderMoodAndHabits() {
-  document.querySelectorAll('#moodButtons .mood-btn').forEach(btn => {
-    btn.classList.toggle('selected', btn.dataset.mood === currentMood);
-  });
+  document.querySelectorAll('#moodButtons .mood-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.mood === currentMood));
   const doneCount = habits.filter(h => h.done).length;
   const pct = habits.length ? Math.round((doneCount / habits.length) * 100) : 0;
   document.getElementById('habitScoreLabel').textContent = `${pct}% (${currentMood})`;
@@ -2550,54 +2617,27 @@ function renderMoodAndHabits() {
 
   habitList.innerHTML = '';
   if (!habits.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Koi habit add nahi hai. Upar apni rozana habit jodein.';
-    habitList.appendChild(empty);
-    return;
+    const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = 'Koi habit add nahi hai. Upar apni rozana habit jodein.';
+    habitList.appendChild(empty); return;
   }
   habits.forEach(h => {
-    const row = document.createElement('div');
-    row.className = 'list-item' + (h.done ? ' done-item' : '');
-    const span = document.createElement('span');
-    span.textContent = (h.done ? '✅ ' : '⭕ ') + h.text;
-    span.style.cursor = 'pointer';
-    span.onclick = () => {
-      triggerHaptic(14);
-      h.done = !h.done;
-      localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits));
-      renderMoodAndHabits();
-    };
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
+    const row = document.createElement('div'); row.className = 'list-item' + (h.done ? ' done-item' : '');
+    const span = document.createElement('span'); span.textContent = (h.done ? '✅ ' : '⭕ ') + h.text; span.style.cursor = 'pointer';
+    span.onclick = () => { triggerHaptic(14); h.done = !h.done; localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits)); renderMoodAndHabits(); };
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
     delBtn.onclick = () => {
-      const removed = h;
-      habits = habits.filter(item => item.id !== h.id);
-      localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits));
-      renderMoodAndHabits();
-      showUndoBanner(removed.text, () => {
-        habits.unshift(removed);
-        localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits));
-        renderMoodAndHabits();
-      });
+      const removed = h; habits = habits.filter(item => item.id !== h.id);
+      localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits)); renderMoodAndHabits();
+      showUndoBanner(removed.text, () => { habits.unshift(removed); localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits)); renderMoodAndHabits(); });
     };
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
-    habitList.appendChild(row);
+    actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); habitList.appendChild(row);
   });
 }
 
 document.querySelectorAll('#moodButtons .mood-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    triggerHaptic(14);
-    currentMood = btn.dataset.mood;
-    localStorage.setItem(STORAGE_KEYS.mood, currentMood);
-    renderMoodAndHabits();
+    triggerHaptic(14); currentMood = btn.dataset.mood; localStorage.setItem(STORAGE_KEYS.mood, currentMood); renderMoodAndHabits();
   });
 });
 
@@ -2605,47 +2645,25 @@ document.getElementById('saveHabit').onclick = () => {
   const val = document.getElementById('habitInput').value.trim();
   if (!val) return;
   habits.unshift({ id: Date.now(), text: val.slice(0, 120), done: false });
-  habits = habits.slice(0, 20);
-  localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits));
-  document.getElementById('habitInput').value = '';
-  renderMoodAndHabits();
+  habits = habits.slice(0, 20); localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits));
+  document.getElementById('habitInput').value = ''; renderMoodAndHabits();
 };
 
 function renderVault() {
   vaultList.innerHTML = '';
   if (!promptVault.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Prompt Vault khali hai. Apne favorite prompts yahan save karein.';
-    vaultList.appendChild(empty);
-    return;
+    const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = 'Prompt Vault khali hai. Apne favorite prompts yahan save karein.';
+    vaultList.appendChild(empty); return;
   }
   promptVault.forEach(v => {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = `${v.title}: ${v.prompt}`;
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const useBtn = document.createElement('button');
-    useBtn.type = 'button';
-    useBtn.className = 'mini-btn';
-    useBtn.textContent = 'Use';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = `${v.title}: ${v.prompt}`;
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const useBtn = document.createElement('button'); useBtn.type = 'button'; useBtn.className = 'mini-btn'; useBtn.textContent = 'Use';
     useBtn.onclick = () => ask(v.prompt);
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
-    delBtn.onclick = () => {
-      promptVault = promptVault.filter(item => item.id !== v.id);
-      localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(promptVault));
-      renderVault();
-    };
-    actions.appendChild(useBtn);
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
-    vaultList.appendChild(row);
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
+    delBtn.onclick = () => { promptVault = promptVault.filter(item => item.id !== v.id); localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(promptVault)); renderVault(); };
+    actions.appendChild(useBtn); actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); vaultList.appendChild(row);
   });
 }
 
@@ -2654,11 +2672,8 @@ document.getElementById('saveVault').onclick = () => {
   const promptText = document.getElementById('vaultPromptInput').value.trim();
   if (!title || !promptText) return;
   promptVault.unshift({ id: Date.now(), title: title.slice(0, 40), prompt: promptText.slice(0, 400) });
-  promptVault = promptVault.slice(0, 25);
-  localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(promptVault));
-  document.getElementById('vaultTitleInput').value = '';
-  document.getElementById('vaultPromptInput').value = '';
-  renderVault();
+  promptVault = promptVault.slice(0, 25); localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(promptVault));
+  document.getElementById('vaultTitleInput').value = ''; document.getElementById('vaultPromptInput').value = ''; renderVault();
 };
 
 function renderCustomShortcuts() {
@@ -2667,46 +2682,23 @@ function renderCustomShortcuts() {
 
   customShortcuts.forEach((sc) => {
     const topBtn = document.createElement('button');
-    topBtn.type = 'button';
-    topBtn.className = 'quick custom-quick-btn';
+    topBtn.type = 'button'; topBtn.className = 'quick custom-quick-btn';
     topBtn.innerHTML = '<span>⚡</span>' + sc.label;
-    topBtn.onclick = () => {
-      if (/^https?:\/\//i.test(sc.value)) openExternal(sc.value);
-      else ask(sc.value);
-    };
+    topBtn.onclick = () => { if (/^https?:\/\//i.test(sc.value)) openExternal(sc.value); else ask(sc.value); };
     quickActionsBar.appendChild(topBtn);
 
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = `${sc.label} → ${sc.value}`;
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const runBtn = document.createElement('button');
-    runBtn.type = 'button';
-    runBtn.className = 'mini-btn';
-    runBtn.textContent = 'Run';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = `${sc.label} → ${sc.value}`;
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const runBtn = document.createElement('button'); runBtn.type = 'button'; runBtn.className = 'mini-btn'; runBtn.textContent = 'Run';
     runBtn.onclick = () => topBtn.click();
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
-    delBtn.onclick = () => {
-      customShortcuts = customShortcuts.filter(item => item.id !== sc.id);
-      try { localStorage.setItem(STORAGE_KEYS.shortcuts, JSON.stringify(customShortcuts)); } catch (e) {}
-      renderCustomShortcuts();
-    };
-    actions.appendChild(runBtn);
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
-    shortcutsList.appendChild(row);
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
+    delBtn.onclick = () => { customShortcuts = customShortcuts.filter(item => item.id !== sc.id); localStorage.setItem(STORAGE_KEYS.shortcuts, JSON.stringify(customShortcuts)); renderCustomShortcuts(); };
+    actions.appendChild(runBtn); actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); shortcutsList.appendChild(row);
   });
 
   if (!customShortcuts.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Koi custom shortcut nahi hai. Upar apna shortcut button banayein.';
+    const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = 'Koi custom shortcut nahi hai. Upar apna shortcut button banayein.';
     shortcutsList.appendChild(empty);
   }
 }
@@ -2716,11 +2708,8 @@ document.getElementById('saveShortcut').onclick = () => {
   const value = document.getElementById('shortcutValueInput').value.trim();
   if (!label || !value) return;
   customShortcuts.unshift({ id: Date.now(), label: label.slice(0, 24), value: value.slice(0, 220) });
-  customShortcuts = customShortcuts.slice(0, 15);
-  try { localStorage.setItem(STORAGE_KEYS.shortcuts, JSON.stringify(customShortcuts)); } catch (e) {}
-  document.getElementById('shortcutLabelInput').value = '';
-  document.getElementById('shortcutValueInput').value = '';
-  renderCustomShortcuts();
+  customShortcuts = customShortcuts.slice(0, 15); localStorage.setItem(STORAGE_KEYS.shortcuts, JSON.stringify(customShortcuts));
+  document.getElementById('shortcutLabelInput').value = ''; document.getElementById('shortcutValueInput').value = ''; renderCustomShortcuts();
 };
 
 function autoExtractMemoryFromText(rawText) {
@@ -2753,34 +2742,18 @@ function deletePinnedReply(id) {
 function renderPinned() {
   pinnedList.innerHTML = '';
   if (!pinnedReplies.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Koi reply pin nahi hai. Kisi bhi AI jawab ke neeche ★ Pin dabayein.';
-    pinnedList.appendChild(empty);
-    return;
+    const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = 'Koi reply pin nahi hai. Kisi bhi AI jawab ke neeche ★ Pin dabayein.';
+    pinnedList.appendChild(empty); return;
   }
   for (const p of pinnedReplies) {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = p.text;
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const speakBtn = document.createElement('button');
-    speakBtn.type = 'button';
-    speakBtn.className = 'mini-btn';
-    speakBtn.textContent = '🔊';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = p.text;
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const speakBtn = document.createElement('button'); speakBtn.type = 'button'; speakBtn.className = 'mini-btn'; speakBtn.textContent = '🔊';
     speakBtn.onclick = () => speak(p.text, null, true);
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
     delBtn.onclick = () => deletePinnedReply(p.id);
-    actions.appendChild(speakBtn);
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
-    pinnedList.appendChild(row);
+    actions.appendChild(speakBtn); actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); pinnedList.appendChild(row);
   }
 }
 
@@ -2790,68 +2763,42 @@ function addTaskItem(text) {
   tasks.unshift({ id: Date.now(), text: clean, done: false });
   tasks = tasks.slice(0, 40);
   try { localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks)); } catch (e) {}
-  renderTasks();
-  updateStatsStrip();
-  return true;
+  renderTasks(); updateStatsStrip(); return true;
 }
 
 function toggleTaskItem(id) {
   triggerHaptic(14);
   tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
   try { localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks)); } catch (e) {}
-  renderTasks();
-  updateStatsStrip();
+  renderTasks(); updateStatsStrip();
 }
 
 function deleteTaskItem(id) {
   const removed = tasks.find(t => t.id === id);
   tasks = tasks.filter(t => t.id !== id);
   try { localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks)); } catch (e) {}
-  renderTasks();
-  updateStatsStrip();
+  renderTasks(); updateStatsStrip();
   if (removed) {
-    showUndoBanner(removed.text, () => {
-      tasks.unshift(removed);
-      localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
-      renderTasks();
-      updateStatsStrip();
-    });
+    showUndoBanner(removed.text, () => { tasks.unshift(removed); localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks)); renderTasks(); updateStatsStrip(); });
   }
 }
 
 function renderTasks() {
   taskList.innerHTML = '';
   if (!tasks.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Abhi koi daily task nahi hai. Upar likhkar Add dabayein ya bolein: "task add karo ...".';
-    taskList.appendChild(empty);
-    return;
+    const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = 'Abhi koi daily task nahi hai. Upar likhkar Add dabayein ya bolein: "task add karo ...".';
+    taskList.appendChild(empty); return;
   }
   for (const t of tasks) {
-    const row = document.createElement('div');
-    row.className = 'list-item' + (t.done ? ' done-item' : '');
-    const span = document.createElement('span');
-    span.textContent = (t.done ? '☑ ' : '⬜ ') + t.text;
-    span.style.cursor = 'pointer';
+    const row = document.createElement('div'); row.className = 'list-item' + (t.done ? ' done-item' : '');
+    const span = document.createElement('span'); span.textContent = (t.done ? '☑ ' : '⬜ ') + t.text; span.style.cursor = 'pointer';
     span.onclick = () => toggleTaskItem(t.id);
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const doneBtn = document.createElement('button');
-    doneBtn.type = 'button';
-    doneBtn.className = 'mini-btn';
-    doneBtn.textContent = t.done ? 'Undo' : 'Done';
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const doneBtn = document.createElement('button'); doneBtn.type = 'button'; doneBtn.className = 'mini-btn'; doneBtn.textContent = t.done ? 'Undo' : 'Done';
     doneBtn.onclick = () => toggleTaskItem(t.id);
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
     delBtn.onclick = () => deleteTaskItem(t.id);
-    actions.appendChild(doneBtn);
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
-    taskList.appendChild(row);
+    actions.appendChild(doneBtn); actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); taskList.appendChild(row);
   }
 }
 
@@ -2863,43 +2810,28 @@ function addLearnedRule(ruleText) {
     learnedRules = learnedRules.slice(0, 20);
     try { localStorage.setItem(STORAGE_KEYS.rules, JSON.stringify(learnedRules)); } catch (e) {}
   }
-  renderRules();
-  updateStatsStrip();
-  return true;
+  renderRules(); updateStatsStrip(); return true;
 }
 
 function deleteLearnedRule(id) {
   learnedRules = learnedRules.filter(r => r.id !== id);
   try { localStorage.setItem(STORAGE_KEYS.rules, JSON.stringify(learnedRules)); } catch (e) {}
-  renderRules();
-  updateStatsStrip();
+  renderRules(); updateStatsStrip();
 }
 
 function renderRules() {
   ruleList.innerHTML = '';
   if (!learnedRules.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Abhi koi learned rule nahi hai. Replies par 👍 / 👎 dabayein ya yahan rule likhein.';
-    ruleList.appendChild(empty);
-    return;
+    const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = 'Abhi koi learned rule nahi hai. Replies par 👍 / 👎 dabayein ya yahan rule likhein.';
+    ruleList.appendChild(empty); return;
   }
   for (const r of learnedRules) {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = r.text;
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = r.text;
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
     delBtn.onclick = () => deleteLearnedRule(r.id);
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
-    ruleList.appendChild(row);
+    actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); ruleList.appendChild(row);
   }
 }
 
@@ -2910,6 +2842,7 @@ function buildTraceSummary(sourcePrompt, replyText) {
   const wordCount = String(replyText || '').trim().split(/\s+/).filter(Boolean).length;
   return [
     `King Trace • Env: ${detectAppEnvLabel()} | Net: ${getNetworkStatusLabel()} | Mood: ${currentMood} | Readiness: ${computeReadinessScore()}% | Shift: ${shiftState}`,
+    `Protocols • #109 Altaf First: ${altafFirstOn ? 'ON' : 'OFF'} | #110 King Crown: ${kingCrownOn ? 'ON' : 'OFF'}`,
     `Modes • Preset: ${activePreset} | Think: ${tMode} | Emotion: ${eMode} | Style: ${sMode}`,
     `Context Used: ${memories.length} memories, ${learnedRules.length} rules, ${tasks.filter(t => !t.done).length} tasks`,
     `Output Stats: ~${wordCount} words | Prompt: "${String(sourcePrompt || '').slice(0, 60)}"`
@@ -2927,12 +2860,9 @@ function renderBubbleNode(text, who = 'bot', timeLabel = nowTimeLabel(), persist
   if (linkUrl && /^https?:\/\//i.test(linkUrl)) {
     const br = document.createElement('br');
     const a = document.createElement('a');
-    a.href = linkUrl;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
+    a.href = linkUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.textContent = '🌐 Link open karein';
-    d.appendChild(br);
-    d.appendChild(a);
+    d.appendChild(br); d.appendChild(a);
   }
 
   const meta = document.createElement('div');
@@ -2950,36 +2880,22 @@ function renderBubbleNode(text, who = 'bot', timeLabel = nowTimeLabel(), persist
     traceBox.textContent = buildTraceSummary(sourcePrompt || lastUserPrompt, text);
 
     const traceBtn = document.createElement('button');
-    traceBtn.type = 'button';
-    traceBtn.className = 'feedback-btn';
-    traceBtn.textContent = '🧠 Why / Steps';
+    traceBtn.type = 'button'; traceBtn.className = 'feedback-btn'; traceBtn.textContent = '🧠 Why / Steps';
     traceBtn.onclick = () => {
       traceBox.textContent = buildTraceSummary(sourcePrompt || lastUserPrompt, text);
       traceBox.style.display = traceBox.style.display === 'block' ? 'none' : 'block';
     };
 
     const pinBtn = document.createElement('button');
-    pinBtn.type = 'button';
-    pinBtn.className = 'feedback-btn';
-    pinBtn.textContent = '★ Pin';
-    pinBtn.onclick = () => {
-      pinReplyText(text);
-      pinBtn.textContent = '★ Pinned';
-    };
+    pinBtn.type = 'button'; pinBtn.className = 'feedback-btn'; pinBtn.textContent = '★ Pin';
+    pinBtn.onclick = () => { pinReplyText(text); pinBtn.textContent = '★ Pinned'; };
 
     const goodBtn = document.createElement('button');
-    goodBtn.type = 'button';
-    goodBtn.className = 'feedback-btn';
-    goodBtn.textContent = '👍';
-    goodBtn.onclick = () => {
-      addLearnedRule(`Is tarah ka tone aur clarity rakhna pasand aaya: "${text.slice(0, 75)}"`);
-      goodBtn.textContent = '👍 Saved';
-    };
+    goodBtn.type = 'button'; goodBtn.className = 'feedback-btn'; goodBtn.textContent = '👍';
+    goodBtn.onclick = () => { addLearnedRule(`Is tarah ka tone aur clarity rakhna pasand aaya: "${text.slice(0, 75)}"`); goodBtn.textContent = '👍 Saved'; };
 
     const fixBtn = document.createElement('button');
-    fixBtn.type = 'button';
-    fixBtn.className = 'feedback-btn';
-    fixBtn.textContent = '👎 Sudharo';
+    fixBtn.type = 'button'; fixBtn.className = 'feedback-btn'; fixBtn.textContent = '👎 Sudharo';
     fixBtn.onclick = () => {
       const hint = prompt('Is jawab mein kya sudhar chahiye? (jaise: zyada short, zyada emotional, ya seedha point)');
       if (hint && hint.trim()) addLearnedRule(`Sudhar rule: ${hint.trim()}`);
@@ -2988,10 +2904,7 @@ function renderBubbleNode(text, who = 'bot', timeLabel = nowTimeLabel(), persist
       }
     };
 
-    meta.appendChild(traceBtn);
-    meta.appendChild(pinBtn);
-    meta.appendChild(goodBtn);
-    meta.appendChild(fixBtn);
+    meta.appendChild(traceBtn); meta.appendChild(pinBtn); meta.appendChild(goodBtn); meta.appendChild(fixBtn);
 
     followupRow = document.createElement('div');
     followupRow.className = 'followup-row';
@@ -3002,16 +2915,13 @@ function renderBubbleNode(text, who = 'bot', timeLabel = nowTimeLabel(), persist
     ];
     suggestions.forEach(s => {
       const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'followup-chip';
-      chip.textContent = '↳ ' + s.label;
+      chip.type = 'button'; chip.className = 'followup-chip'; chip.textContent = '↳ ' + s.label;
       chip.onclick = () => ask(s.prompt);
       followupRow.appendChild(chip);
     });
   }
 
-  wrap.appendChild(d);
-  wrap.appendChild(meta);
+  wrap.appendChild(d); wrap.appendChild(meta);
   if (traceBox) wrap.appendChild(traceBox);
   if (followupRow) wrap.appendChild(followupRow);
   chat.appendChild(wrap);
@@ -3088,6 +2998,8 @@ function styleDirective() {
 
 function contextMemoryAndRules() {
   const parts = [`CURRENT USER MOOD: ${currentMood}`, `WATER: ${waterMl}/${waterGoalMl}ml`, `READINESS: ${computeReadinessScore()}%`, `SHIFT: ${shiftState}`];
+  if (altafFirstOn) parts.push('FEATURE #109 — ALTAF FIRST PROTOCOL: Always prioritize Altaf’s well-being, clarity, practical utility, and care first.');
+  if (kingCrownOn) parts.push('FEATURE #110 — ARTIFICIAL KING CROWN: Act as a loyal, sharp, dependable partner with calm confidence.');
   if (topFocusText) parts.push(`TOP-1 FOCUS: ${topFocusText}`);
   if (activePreset === 'shayari') parts.push('ACTIVE VIBE: Romantic & poetic warmth; include natural shayari/poetry touches when fitting.');
   else if (activePreset === 'night') parts.push('ACTIVE VIBE: Calm night/chill companion; soothing and easygoing.');
@@ -3134,10 +3046,7 @@ async function runAutoUpdateCheck(showBubbleWhenSame = false) {
       const regs = await navigator.serviceWorker.getRegistrations();
       for (const reg of regs) {
         await reg.update();
-        if (reg.waiting) {
-          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-          updatedSomething = true;
-        }
+        if (reg.waiting) { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); updatedSomething = true; }
       }
     }
   } catch (e) {}
@@ -3150,10 +3059,7 @@ async function runAutoUpdateCheck(showBubbleWhenSame = false) {
       }
       if (cfg && cfg.version) {
         const prevVer = localStorage.getItem('altaf_ai_remote_ver') || '';
-        if (cfg.version !== prevVer) {
-          localStorage.setItem('altaf_ai_remote_ver', String(cfg.version));
-          updatedSomething = true;
-        }
+        if (cfg.version !== prevVer) { localStorage.setItem('altaf_ai_remote_ver', String(cfg.version)); updatedSomething = true; }
       }
     }
   } catch (e) {}
@@ -3196,33 +3102,23 @@ function splitForSpeech(text) {
     const trimmed = part.trim();
     if (!trimmed) continue;
     if (trimmed.length <= 220) result.push(trimmed);
-    else {
-      for (let i = 0; i < trimmed.length; i += 220) result.push(trimmed.slice(i, i + 220));
-    }
+    else { for (let i = 0; i < trimmed.length; i += 220) result.push(trimmed.slice(i, i + 220)); }
   }
   return result;
 }
 
 function stopSpeaking() {
   speechCancelled = true;
-  if ('speechSynthesis' in window) {
-    try { speechSynthesis.cancel(); } catch (e) {}
-  }
+  if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) {} }
   assistantBusy = false;
   setStatus('Ready');
 }
 
 function speak(text, onDone, forceSpeak = false) {
   const canSpeak = forceSpeak || Boolean(document.getElementById('speak')?.checked);
-  if (!canSpeak || !('speechSynthesis' in window)) {
-    if (onDone) onDone();
-    return;
-  }
+  if (!canSpeak || !('speechSynthesis' in window)) { if (onDone) onDone(); return; }
   const chunks = splitForSpeech(text);
-  if (!chunks.length) {
-    if (onDone) onDone();
-    return;
-  }
+  if (!chunks.length) { if (onDone) onDone(); return; }
 
   unlockSpeechOnGesture();
   speechCancelled = false;
@@ -3236,17 +3132,9 @@ function speak(text, onDone, forceSpeak = false) {
   let index = 0;
   let finished = false;
 
-  const doneOnce = () => {
-    if (finished) return;
-    finished = true;
-    if (onDone) onDone();
-  };
-
+  const doneOnce = () => { if (!finished) { finished = true; if (onDone) onDone(); } };
   const playNext = () => {
-    if (speechCancelled || index >= chunks.length) {
-      doneOnce();
-      return;
-    }
+    if (speechCancelled || index >= chunks.length) { doneOnce(); return; }
     const u = new SpeechSynthesisUtterance(chunks[index++]);
     u.lang = locale;
     if (voice) u.voice = voice;
@@ -3280,10 +3168,7 @@ function resetVoiceFlags() {
 function handleVoiceFallback(reason) {
   resetVoiceFlags();
   if (!assistantBusy) setStatus('Ready');
-  if (input) {
-    input.focus();
-    try { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-  }
+  if (input) { input.focus(); try { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
   renderBubbleNode(reason + ' Input box par tap karke phone keyboard ka Mic (🎤) button bhi use kar sakte hain.', 'bot');
 }
 
@@ -3308,11 +3193,7 @@ function startRecognition() {
 
   try {
     if (recognition) {
-      try { recognition.onstart = null; } catch (e) {}
-      try { recognition.onresult = null; } catch (e) {}
-      try { recognition.onerror = null; } catch (e) {}
-      try { recognition.onend = null; } catch (e) {}
-      try { recognition.abort(); } catch (e) {}
+      try { recognition.onstart = null; recognition.onresult = null; recognition.onerror = null; recognition.onend = null; recognition.abort(); } catch (e) {}
       recognition = null;
     }
 
@@ -3324,9 +3205,7 @@ function startRecognition() {
     rec.maxAlternatives = 1;
 
     rec.onstart = () => {
-      recognitionStarting = false;
-      isListening = true;
-      setStatus('Listening');
+      recognitionStarting = false; isListening = true; setStatus('Listening');
       if (liveTranscript) liveTranscript.textContent = 'Sun raha hoon... boliye';
       syncVoiceControlsUI();
     };
@@ -3388,17 +3267,13 @@ function startRecognition() {
 function toggleVoiceSession() {
   unlockSpeechOnGesture();
   if (isListening || recognitionStarting) {
-    triggerHaptic(14);
-    manualStop = true;
+    triggerHaptic(14); manualStop = true;
     const autoEl = document.getElementById('autoListen');
     if (autoEl) { autoEl.checked = false; saveSettings(); }
     try { recognition?.stop(); } catch (e) {}
-    resetVoiceFlags();
-    setStatus('Stopped');
+    resetVoiceFlags(); setStatus('Stopped');
   } else {
-    manualStop = false;
-    stopSpeaking();
-    startRecognition();
+    manualStop = false; stopSpeaking(); startRecognition();
   }
 }
 
@@ -3407,31 +3282,19 @@ orbTrigger.addEventListener('click', toggleVoiceSession);
 document.getElementById('dockMic').addEventListener('click', toggleVoiceSession);
 
 document.getElementById('dockSpeaker').addEventListener('click', () => {
-  unlockSpeechOnGesture();
-  triggerHaptic(14);
-  const sp = document.getElementById('speak');
-  sp.checked = !sp.checked;
-  saveSettings();
-  syncVoiceControlsUI();
-  if (sp.checked) {
-    const sample = lastAssistantReply || `${companionName} ki awaaz on hai.`;
-    speak(sample, null, true);
-  } else stopSpeaking();
+  unlockSpeechOnGesture(); triggerHaptic(14);
+  const sp = document.getElementById('speak'); sp.checked = !sp.checked;
+  saveSettings(); syncVoiceControlsUI();
+  if (sp.checked) speak(lastAssistantReply || `${companionName} ki awaaz on hai.`, null, true);
+  else stopSpeaking();
 });
 
 document.getElementById('testVoiceBtn').addEventListener('click', () => {
-  unlockSpeechOnGesture();
-  document.getElementById('speak').checked = true;
-  saveSettings();
-  syncVoiceControlsUI();
+  unlockSpeechOnGesture(); document.getElementById('speak').checked = true; saveSettings(); syncVoiceControlsUI();
   const testMsg = `Assalamualaikum! Main ${companionName} hoon, meri awaaz bilkul saaf aa rahi hai.`;
   renderBubbleNode('🔊 ' + testMsg, 'bot', nowTimeLabel(), false);
-  assistantBusy = true;
-  setStatus('Speaking');
-  speak(testMsg, () => {
-    assistantBusy = false;
-    setStatus('Ready');
-  }, true);
+  assistantBusy = true; setStatus('Speaking');
+  speak(testMsg, () => { assistantBusy = false; setStatus('Ready'); }, true);
 });
 
 document.getElementById('askWithContextBtn').addEventListener('click', () => {
@@ -3445,89 +3308,51 @@ document.getElementById('dockFocus').addEventListener('click', () => {
   document.getElementById('dockFocus').classList.toggle('active-pill', on);
 });
 document.getElementById('dockChat').addEventListener('click', () => {
-  document.body.classList.remove('focus-mode');
-  document.getElementById('dockFocus').classList.remove('active-pill');
-  chat.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  input.focus();
+  document.body.classList.remove('focus-mode'); document.getElementById('dockFocus').classList.remove('active-pill');
+  chat.scrollIntoView({ behavior: 'smooth', block: 'start' }); input.focus();
 });
 document.getElementById('dockTools').addEventListener('click', () => {
-  document.body.classList.remove('focus-mode');
-  document.getElementById('dockFocus').classList.remove('active-pill');
-  document.getElementById('apkStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.body.classList.remove('focus-mode'); document.getElementById('dockFocus').classList.remove('active-pill');
+  document.getElementById('kingMatrixPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 document.querySelectorAll('.preset-chip').forEach(ch => ch.addEventListener('click', () => { triggerHaptic(14); applyPreset(ch.dataset.preset); }));
 document.querySelectorAll('.theme-dot').forEach(btn => {
   btn.addEventListener('click', () => {
-    triggerHaptic(12);
-    orbTheme = btn.dataset.theme || '';
-    const map = {
-      '': '#38e2ff',
-      'theme-emerald': '#34d399',
-      'theme-purple': '#c084fc',
-      'theme-crimson': '#fb7185',
-      'theme-gold': '#fbbf24',
-      'theme-mono': '#e2e8f0'
-    };
+    triggerHaptic(12); orbTheme = btn.dataset.theme || '';
+    const map = { '': '#38e2ff', 'theme-emerald': '#34d399', 'theme-purple': '#c084fc', 'theme-crimson': '#fb7185', 'theme-gold': '#fbbf24', 'theme-mono': '#e2e8f0' };
     customColor = map[orbTheme] || '#38e2ff';
-    applyBranding();
-    saveSettings();
+    applyBranding(); saveSettings();
   });
 });
 document.getElementById('themeSelect').addEventListener('change', (e) => {
   orbTheme = e.target.value || '';
-  const map = {
-    '': '#38e2ff',
-    'theme-emerald': '#34d399',
-    'theme-purple': '#c084fc',
-    'theme-crimson': '#fb7185',
-    'theme-gold': '#fbbf24',
-    'theme-mono': '#e2e8f0'
-  };
+  const map = { '': '#38e2ff', 'theme-emerald': '#34d399', 'theme-purple': '#c084fc', 'theme-crimson': '#fb7185', 'theme-gold': '#fbbf24', 'theme-mono': '#e2e8f0' };
   customColor = map[orbTheme] || '#38e2ff';
-  applyBranding();
-  saveSettings();
+  applyBranding(); saveSettings();
 });
-document.getElementById('customAccentColor').addEventListener('input', (e) => {
-  applyCustomColor(e.target.value);
-  saveSettings();
-});
+document.getElementById('customAccentColor').addEventListener('input', (e) => { applyCustomColor(e.target.value); saveSettings(); });
 
 document.getElementById('editCompanionName').addEventListener('click', () => {
   const next = prompt('Apne AI companion ka naya naam likhein:', companionName);
-  if (next && next.trim()) {
-    companionName = next.trim().slice(0, 22);
-    applyBranding();
-    saveSettings();
-  }
+  if (next && next.trim()) { companionName = next.trim().slice(0, 22); applyBranding(); saveSettings(); }
 });
 
 function toggleQuietMode() {
   if (!savedQuietSnapshot) {
-    savedQuietSnapshot = {
-      speak: document.getElementById('speak').checked,
-      autoListen: document.getElementById('autoListen').checked
-    };
-    document.getElementById('speak').checked = false;
-    document.getElementById('autoListen').checked = false;
-    manualStop = true;
-    stopSpeaking();
-    saveSettings();
+    savedQuietSnapshot = { speak: document.getElementById('speak').checked, autoListen: document.getElementById('autoListen').checked };
+    document.getElementById('speak').checked = false; document.getElementById('autoListen').checked = false;
+    manualStop = true; stopSpeaking(); saveSettings();
     renderBubbleNode('🔇 Quiet Mode ON: Awaaz aur auto-listen mute kar diye gaye hain.');
   } else {
-    document.getElementById('speak').checked = savedQuietSnapshot.speak;
-    document.getElementById('autoListen').checked = savedQuietSnapshot.autoListen;
-    manualStop = !savedQuietSnapshot.autoListen;
-    savedQuietSnapshot = null;
-    saveSettings();
+    document.getElementById('speak').checked = savedQuietSnapshot.speak; document.getElementById('autoListen').checked = savedQuietSnapshot.autoListen;
+    manualStop = !savedQuietSnapshot.autoListen; savedQuietSnapshot = null; saveSettings();
     renderBubbleNode('🔊 Quiet Mode OFF: Purani voice settings wapas aa gayi hain.');
   }
 }
 
 function toggleFontSize() {
-  largeTextOn = !largeTextOn;
-  applyBranding();
-  saveSettings();
+  largeTextOn = !largeTextOn; applyBranding(); saveSettings();
   renderBubbleNode(largeTextOn ? '🔤 Large Text Mode ON.' : '🔤 Normal Text Mode ON.');
 }
 
@@ -3535,27 +3360,19 @@ function exportFullDossierTxt() {
   const lines = [
     `=== ${companionName} ARTIFICIAL KING DOSSIER (${new Date().toISOString()}) ===`,
     `Env: ${detectAppEnvLabel()} | Net: ${getNetworkStatusLabel()} | Mood: ${currentMood} | Streak: ${streakDays}d | Readiness: ${computeReadinessScore()}% | Water: ${waterMl}/${waterGoalMl}ml | Shift: ${shiftState}`,
+    `#109 Altaf First: ${altafFirstOn ? 'ON' : 'OFF'} | #110 King Crown: ${kingCrownOn ? 'ON' : 'OFF'}`,
     `Top-1 Focus: ${topFocusText || 'None'} | Posture Checks: ${postureCount} | Pomodoros: ${pomodoroCount}`,
-    `Budget: ${dailyBudget || 'Unlimited'} | Expenses Count: ${expenses.length}`,
-    '\n--- SHIFT LOGS ---',
-    ...shiftLogs.map(x => `[${x.time}] ${x.label}`),
-    '\n--- TASKS ---',
-    ...tasks.map(t => `${t.done ? '[DONE]' : '[OPEN]'} ${t.text}`),
-    '\n--- MEMORIES ---',
-    ...memories.map(m => `* ${m.text}`),
-    '\n--- RULES ---',
-    ...learnedRules.map(r => `* ${r.text}`),
-    '\n--- NOTES ---',
-    ...notes.map(n => `* ${n.text}`),
-    '\n--- CHAT ---',
-    ...renderedMessages.map(m => `[${m.time || ''}] ${m.who === 'user' ? 'Aap' : companionName}: ${m.text}`)
+    '\n--- SHIFT LOGS ---', ...shiftLogs.map(x => `[${x.time}] ${x.label}`),
+    '\n--- TASKS ---', ...tasks.map(t => `${t.done ? '[DONE]' : '[OPEN]'} ${t.text}`),
+    '\n--- MEMORIES ---', ...memories.map(m => `* ${m.text}`),
+    '\n--- RULES ---', ...learnedRules.map(r => `* ${r.text}`),
+    '\n--- NOTES ---', ...notes.map(n => `* ${n.text}`),
+    '\n--- CHAT ---', ...renderedMessages.map(m => `[${m.time || ''}] ${m.who === 'user' ? 'Aap' : companionName}: ${m.text}`)
   ];
   const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = `altaf-ai-king-dossier-${todayKey()}.txt`;
-  a.click();
+  a.href = url; a.download = `altaf-ai-king-dossier-${todayKey()}.txt`; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
@@ -3564,7 +3381,7 @@ function exportBackupJson() {
     app: 'ALTAF_AI_KING',
     exportedAt: new Date().toISOString(),
     settings: {
-      companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn,
+      companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn, altafFirstOn, kingCrownOn,
       thinkMode: document.getElementById('thinkMode').value,
       emotionMode: document.getElementById('emotionMode').value,
       aiStyle: document.getElementById('aiStyle').value,
@@ -3574,14 +3391,12 @@ function exportBackupJson() {
     },
     history, messages: renderedMessages, tasks, rules: learnedRules, memories, notes,
     pinned: pinnedReplies, shortcuts: customShortcuts, habits, vault: promptVault,
-    waterMl, topFocusText, postureCount, pomodoroCount, expenses, dailyBudget, journalLogs, savedLinks, snippets, shiftLogs, streakDays
+    waterMl, topFocusText, postureCount, pomodoroCount, expenses, dailyBudget, journalLogs, savedLinks, snippets, shiftLogs, streakDays, snapshots, voiceNotes
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = `altaf-ai-backup-${todayKey()}.json`;
-  a.click();
+  a.href = url; a.download = `altaf-ai-backup-${todayKey()}.json`; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   renderBubbleNode('💾 Poora JSON backup download ho gaya hai.');
 }
@@ -3591,7 +3406,7 @@ function restoreBackupFromObject(obj) {
   const setArr = (key, targetSetter, max = 50) => {
     if (Array.isArray(obj[key])) {
       const sliced = obj[key].slice(-max);
-      localStorage.setItem(STORAGE_KEYS[key] || '', JSON.stringify(sliced));
+      if (STORAGE_KEYS[key]) localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(sliced));
       targetSetter(sliced);
     }
   };
@@ -3610,6 +3425,8 @@ function restoreBackupFromObject(obj) {
   setArr('links', v => savedLinks = v, 30);
   setArr('snippets', v => snippets = v, 30);
   setArr('shiftLogs', v => shiftLogs = v, 30);
+  setArr('snapshots', v => snapshots = v, 8);
+  setArr('voiceNotes', v => voiceNotes = v, 12);
 
   if (typeof obj.waterMl === 'number') { waterMl = obj.waterMl; localStorage.setItem(STORAGE_KEYS.water, String(waterMl)); }
   if (typeof obj.topFocusText === 'string') { topFocusText = obj.topFocusText; localStorage.setItem(STORAGE_KEYS.topFocus, topFocusText); }
@@ -3628,6 +3445,8 @@ function restoreBackupFromObject(obj) {
     if (typeof obj.settings.hapticOn === 'boolean') hapticOn = obj.settings.hapticOn;
     if (typeof obj.settings.shakePowerOn === 'boolean') shakePowerOn = obj.settings.shakePowerOn;
     if (typeof obj.settings.ecoModeOn === 'boolean') ecoModeOn = obj.settings.ecoModeOn;
+    if (typeof obj.settings.altafFirstOn === 'boolean') altafFirstOn = obj.settings.altafFirstOn;
+    if (typeof obj.settings.kingCrownOn === 'boolean') kingCrownOn = obj.settings.kingCrownOn;
     if (obj.settings.currentMood) { currentMood = obj.settings.currentMood; localStorage.setItem(STORAGE_KEYS.mood, currentMood); }
     saveSettings();
   }
@@ -3645,9 +3464,7 @@ document.getElementById('restoreFileInput').addEventListener('change', (e) => {
     try {
       const parsed = JSON.parse(String(reader.result || ''));
       if (!restoreBackupFromObject(parsed)) renderBubbleNode('Invalid JSON backup file.');
-    } catch (err) {
-      renderBubbleNode('JSON file read nahi ho saki.');
-    }
+    } catch (err) { renderBubbleNode('JSON file read nahi ho saki.'); }
   };
   reader.readAsText(file);
   e.target.value = '';
@@ -3678,18 +3495,12 @@ function launchSongAuto(songName, originalUserText) {
   document.getElementById('mediaQuery').value = query;
   document.getElementById('playerWrap').style.display = 'none';
   const replyText = 'YouTube par "' + query + '" search karke open kar raha hoon.';
-  renderBubbleNode(originalUserText, 'user');
-  input.value = '';
+  renderBubbleNode(originalUserText, 'user'); input.value = '';
   renderBubbleNode(replyText, 'bot', nowTimeLabel(), true, searchUrl, originalUserText);
   pushHistory(originalUserText, replyText);
   openExternal(searchUrl);
-  assistantBusy = true;
-  setStatus('Opening Song');
-  speak(replyText, () => {
-    assistantBusy = false;
-    setStatus('Ready');
-    scheduleAutoListen(900);
-  });
+  assistantBusy = true; setStatus('Opening Song');
+  speak(replyText, () => { assistantBusy = false; setStatus('Ready'); scheduleAutoListen(900); });
 }
 
 function extractAfter(text, words) {
@@ -3713,10 +3524,7 @@ function calcExpression(rawExpr) {
 }
 
 function getLocation() {
-  if (!navigator.geolocation) {
-    renderBubbleNode('Is browser mein Location available nahi hai.');
-    return;
-  }
+  if (!navigator.geolocation) { renderBubbleNode('Is browser mein Location available nahi hai.'); return; }
   document.getElementById('locText').textContent = 'Location permission ka intezar…';
   navigator.geolocation.getCurrentPosition(
     (p) => {
@@ -3728,8 +3536,7 @@ function getLocation() {
     },
     (e) => {
       const msg = e.code === 1 ? 'Location permission deny hui. Browser settings mein allow karein.' : 'Location nahi mil saki. GPS aur internet check karein.';
-      document.getElementById('locText').textContent = msg;
-      renderBubbleNode(msg);
+      document.getElementById('locText').textContent = msg; renderBubbleNode(msg);
     },
     { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
   );
@@ -3737,33 +3544,22 @@ function getLocation() {
 
 function mediaSearch(kind) {
   const q = document.getElementById('mediaQuery').value.trim();
-  if (!q) {
-    renderBubbleNode('Pehle song ya video ka naam likhein.');
-    document.getElementById('mediaQuery').focus();
-    return;
-  }
+  if (!q) { renderBubbleNode('Pehle song ya video ka naam likhein.'); document.getElementById('mediaQuery').focus(); return; }
   const query = kind === 'music' ? q + ' song' : q;
   const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
   document.getElementById('playerWrap').style.display = 'none';
   const msg = (kind === 'music' ? 'Gaane' : 'Video') + ' ke YouTube results khol raha hoon: ' + q;
   renderBubbleNode(msg, 'bot', nowTimeLabel(), true, url);
-  openExternal(url);
-  speak(msg);
+  openExternal(url); speak(msg);
 }
 
 function finishLocalCommand(userText, replyText, shouldSpeak = true, linkUrl = '') {
-  renderBubbleNode(userText, 'user');
-  input.value = '';
+  renderBubbleNode(userText, 'user'); input.value = '';
   renderBubbleNode(replyText, 'bot', nowTimeLabel(), true, linkUrl, userText);
   pushHistory(userText, replyText);
   if (shouldSpeak) {
-    assistantBusy = true;
-    setStatus('Speaking');
-    speak(replyText, () => {
-      assistantBusy = false;
-      setStatus('Ready');
-      scheduleAutoListen(700);
-    });
+    assistantBusy = true; setStatus('Speaking');
+    speak(replyText, () => { assistantBusy = false; setStatus('Ready'); scheduleAutoListen(700); });
   }
 }
 
@@ -3773,43 +3569,28 @@ function addMemoryItem(text) {
   memories.unshift({ id: Date.now(), text: clean });
   memories = memories.slice(0, 30);
   try { localStorage.setItem(STORAGE_KEYS.memories, JSON.stringify(memories)); } catch (e) {}
-  renderMemories();
-  updateStatsStrip();
-  return true;
+  renderMemories(); updateStatsStrip(); return true;
 }
 
 function deleteMemoryItem(id) {
   memories = memories.filter(m => m.id !== id);
   try { localStorage.setItem(STORAGE_KEYS.memories, JSON.stringify(memories)); } catch (e) {}
-  renderMemories();
-  updateStatsStrip();
+  renderMemories(); updateStatsStrip();
 }
 
 function renderMemories() {
   memoryList.innerHTML = '';
   if (!memories.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Koi saved memory nahi hai. Yahan apni preference add karein ya normal baat karein (Auto-learn on hai).';
-    memoryList.appendChild(empty);
-    return;
+    const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = 'Koi saved memory nahi hai. Yahan apni preference add karein ya normal baat karein (Auto-learn on hai).';
+    memoryList.appendChild(empty); return;
   }
   for (const item of memories) {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = item.text;
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = item.text;
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
     delBtn.onclick = () => deleteMemoryItem(item.id);
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
-    memoryList.appendChild(row);
+    actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); memoryList.appendChild(row);
   }
 }
 
@@ -3819,8 +3600,7 @@ function addNoteItem(text) {
   notes.unshift({ id: Date.now(), text: clean, createdAt: nowTimeLabel() });
   notes = notes.slice(0, 50);
   try { localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes)); } catch (e) {}
-  renderNotes();
-  return true;
+  renderNotes(); return true;
 }
 
 function deleteNoteItem(id) {
@@ -3829,45 +3609,25 @@ function deleteNoteItem(id) {
   try { localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes)); } catch (e) {}
   renderNotes();
   if (removed) {
-    showUndoBanner(removed.text, () => {
-      notes.unshift(removed);
-      localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes));
-      renderNotes();
-    });
+    showUndoBanner(removed.text, () => { notes.unshift(removed); localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes)); renderNotes(); });
   }
 }
 
 function renderNotes() {
   notesList.innerHTML = '';
   if (!notes.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.textContent = 'Abhi koi note save nahi hai. Upar likhkar Save dabayein ya bolein: "note likho ...".';
-    notesList.appendChild(empty);
-    return;
+    const empty = document.createElement('div'); empty.className = 'note'; empty.textContent = 'Abhi koi note save nahi hai. Upar likhkar Save dabayein ya bolein: "note likho ...".';
+    notesList.appendChild(empty); return;
   }
   for (const item of notes) {
-    const row = document.createElement('div');
-    row.className = 'list-item';
-    const span = document.createElement('span');
-    span.textContent = item.text;
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'mini-btn';
-    copyBtn.textContent = 'Copy';
+    const row = document.createElement('div'); row.className = 'list-item';
+    const span = document.createElement('span'); span.textContent = item.text;
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const copyBtn = document.createElement('button'); copyBtn.type = 'button'; copyBtn.className = 'mini-btn'; copyBtn.textContent = 'Copy';
     copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(item.text); } catch (e) {} };
-    const delBtn = document.createElement('button');
-    delBtn.type = 'button';
-    delBtn.className = 'mini-btn';
-    delBtn.textContent = '✕';
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕';
     delBtn.onclick = () => deleteNoteItem(item.id);
-    actions.appendChild(copyBtn);
-    actions.appendChild(delBtn);
-    row.appendChild(span);
-    row.appendChild(actions);
-    notesList.appendChild(row);
+    actions.appendChild(copyBtn); actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); notesList.appendChild(row);
   }
 }
 
@@ -3881,14 +3641,10 @@ function startCountdownTimer(mins, customLabel = 'Reminder', kind = 'reminder') 
   const tick = () => {
     const leftMs = timerEndAt - Date.now();
     if (leftMs <= 0) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerBar.style.display = 'none';
+      clearInterval(timerInterval); timerInterval = null; timerBar.style.display = 'none';
       triggerHaptic([80, 50, 80, 50, 120]);
       if (timerKind === 'pomodoro') {
-        pomodoroCount += 1;
-        localStorage.setItem(STORAGE_KEYS.pomodoros, String(pomodoroCount));
-        renderHydrationFocusPosture();
+        pomodoroCount += 1; localStorage.setItem(STORAGE_KEYS.pomodoros, String(pomodoroCount)); renderHydrationFocusPosture();
         smartResult.textContent = `🍅 Pomodoro #${pomodoroCount} complete! 5-min break shuru kar sakte hain.`;
         alert(`🍅 Pomodoro #${pomodoroCount} complete! 5 min break lein.`);
         speak(`Pomodoro session poora ho gaya. Ab 5 minute ka break lein.`, null, true);
@@ -3900,8 +3656,7 @@ function startCountdownTimer(mins, customLabel = 'Reminder', kind = 'reminder') 
       return;
     }
     const totalSec = Math.ceil(leftMs / 1000);
-    const m = Math.floor(totalSec / 60);
-    const s = totalSec % 60;
+    const m = Math.floor(totalSec / 60); const s = totalSec % 60;
     timerText.textContent = `⏳ ${customLabel}: ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
@@ -3917,26 +3672,14 @@ document.getElementById('qTimer60').onclick = () => startCountdownTimer(60, '1-H
 document.getElementById('calcMPlus').onclick = () => {
   const raw = prompt('Add to Memory (number ya expression):');
   if (!raw) return;
-  try {
-    calcMemoryVal += calcExpression(raw);
-    localStorage.setItem(STORAGE_KEYS.calcMem, String(calcMemoryVal));
-    smartResult.textContent = `Calc Memory (M) = ${calcMemoryVal}`;
-  } catch (e) { smartResult.textContent = e.message; }
+  try { calcMemoryVal += calcExpression(raw); localStorage.setItem(STORAGE_KEYS.calcMem, String(calcMemoryVal)); smartResult.textContent = `Calc Memory (M) = ${calcMemoryVal}`; } catch (e) { smartResult.textContent = e.message; }
 };
-document.getElementById('calcMR').onclick = () => {
-  smartResult.textContent = `Calc Memory Recall (MR) = ${calcMemoryVal}`;
-};
-document.getElementById('calcMC').onclick = () => {
-  calcMemoryVal = 0;
-  localStorage.setItem(STORAGE_KEYS.calcMem, '0');
-  smartResult.textContent = 'Calc Memory cleared (MC = 0).';
-};
+document.getElementById('calcMR').onclick = () => { smartResult.textContent = `Calc Memory Recall (MR) = ${calcMemoryVal}`; };
+document.getElementById('calcMC').onclick = () => { calcMemoryVal = 0; localStorage.setItem(STORAGE_KEYS.calcMem, '0'); smartResult.textContent = 'Calc Memory cleared (MC = 0).'; };
 
 document.getElementById('cancelTimer').onclick = () => {
   if (timerInterval) clearInterval(timerInterval);
-  timerInterval = null;
-  timerBar.style.display = 'none';
-  smartResult.textContent = 'Timer cancel kar diya gaya.';
+  timerInterval = null; timerBar.style.display = 'none'; smartResult.textContent = 'Timer cancel kar diya gaya.';
 };
 
 let tttBoard = Array(9).fill('');
@@ -3952,50 +3695,29 @@ function initTicTacToe() {
   arcadeMode = 'ttt';
   document.getElementById('tttGrid').style.display = 'grid';
   document.getElementById('reflexGrid').style.display = 'none';
-  tttBoard = Array(9).fill('');
-  tttOver = false;
+  tttBoard = Array(9).fill(''); tttOver = false;
   document.getElementById('tttStatus').textContent = 'Aapki baari (X)';
-  const grid = document.getElementById('tttGrid');
-  grid.innerHTML = '';
+  const grid = document.getElementById('tttGrid'); grid.innerHTML = '';
   for (let i = 0; i < 9; i++) {
-    const cell = document.createElement('button');
-    cell.type = 'button';
-    cell.className = 'ttt-cell';
-    cell.onclick = () => handleTttMove(i);
-    grid.appendChild(cell);
+    const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'ttt-cell';
+    cell.onclick = () => handleTttMove(i); grid.appendChild(cell);
   }
 }
 function checkTttWin(b) {
   const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  for (const [a,c,d] of lines) {
-    if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
-  }
+  for (const [a,c,d] of lines) { if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a]; }
   return b.includes('') ? '' : 'DRAW';
 }
-function renderTttCells() {
-  const cells = document.querySelectorAll('.ttt-cell');
-  cells.forEach((c, idx) => { c.textContent = tttBoard[idx]; });
-}
+function renderTttCells() { document.querySelectorAll('.ttt-cell').forEach((c, idx) => { c.textContent = tttBoard[idx]; }); }
 function handleTttMove(idx) {
   if (tttOver || tttBoard[idx]) return;
-  triggerHaptic(12);
-  tttBoard[idx] = 'X';
-  renderTttCells();
+  triggerHaptic(12); tttBoard[idx] = 'X'; renderTttCells();
   let res = checkTttWin(tttBoard);
-  if (res) {
-    tttOver = true;
-    document.getElementById('tttStatus').textContent = res === 'DRAW' ? 'Match Draw!' : 'Aap Jeet Gaye! 🎉';
-    return;
-  }
+  if (res) { tttOver = true; document.getElementById('tttStatus').textContent = res === 'DRAW' ? 'Match Draw!' : 'Aap Jeet Gaye! 🎉'; return; }
   const empty = tttBoard.map((v, i) => v === '' ? i : -1).filter(i => i >= 0);
-  const aiPick = empty[Math.floor(Math.random() * empty.length)];
-  tttBoard[aiPick] = 'O';
-  renderTttCells();
+  tttBoard[empty[Math.floor(Math.random() * empty.length)]] = 'O'; renderTttCells();
   res = checkTttWin(tttBoard);
-  if (res) {
-    tttOver = true;
-    document.getElementById('tttStatus').textContent = res === 'DRAW' ? 'Match Draw!' : `${companionName} Jeet Gaya! 😎`;
-  }
+  if (res) { tttOver = true; document.getElementById('tttStatus').textContent = res === 'DRAW' ? 'Match Draw!' : `${companionName} Jeet Gaya! 😎`; }
 }
 
 function triggerReflexRound() {
@@ -4004,9 +3726,7 @@ function triggerReflexRound() {
   document.getElementById('tttGrid').style.display = 'none';
   document.getElementById('reflexGrid').style.display = 'grid';
   reflexTarget = Math.floor(Math.random() * 6);
-  document.querySelectorAll('#reflexGrid .reflex-pad').forEach((pad, idx) => {
-    pad.classList.toggle('lit', idx === reflexTarget);
-  });
+  document.querySelectorAll('#reflexGrid .reflex-pad').forEach((pad, idx) => pad.classList.toggle('lit', idx === reflexTarget));
   document.getElementById('tttStatus').textContent = `⚡ Reflex Score: ${reflexScore} — Chamakte pad ko tap karein!`;
   reflexStart = performance.now();
 }
@@ -4026,13 +3746,11 @@ document.querySelectorAll('#reflexGrid .reflex-pad').forEach(pad => {
   pad.addEventListener('click', () => {
     triggerHaptic(12);
     const idx = Number(pad.dataset.pad);
-    if (arcadeMode === 'reflex') {
-      if (idx === reflexTarget) {
-        const ms = Math.round(performance.now() - reflexStart);
-        reflexScore += Math.max(10, 100 - Math.floor(ms / 15));
-        smartResult.textContent = `⚡ Reflex ${ms}ms | Score: ${reflexScore}`;
-        triggerReflexRound();
-      }
+    if (arcadeMode === 'reflex' && idx === reflexTarget) {
+      const ms = Math.round(performance.now() - reflexStart);
+      reflexScore += Math.max(10, 100 - Math.floor(ms / 15));
+      smartResult.textContent = `⚡ Reflex ${ms}ms | Score: ${reflexScore}`;
+      triggerReflexRound();
     } else if (arcadeMode === 'memory') {
       if (memSeq[memStep] === idx) {
         memStep++;
@@ -4051,19 +3769,13 @@ document.querySelectorAll('#reflexGrid .reflex-pad').forEach(pad => {
 
 document.getElementById('reflexGameBtn').onclick = triggerReflexRound;
 document.getElementById('memoryGameBtn').onclick = triggerMemoryRound;
-
-document.getElementById('gameTool').onclick = () => {
-  document.getElementById('miniGameBox').style.display = 'flex';
-  initTicTacToe();
-};
+document.getElementById('gameTool').onclick = () => { document.getElementById('miniGameBox').style.display = 'flex'; initTicTacToe(); };
 document.getElementById('tttReset').onclick = () => {
   if (arcadeMode === 'reflex') triggerReflexRound();
   else if (arcadeMode === 'memory') triggerMemoryRound();
   else initTicTacToe();
 };
-document.getElementById('tttClose').onclick = () => {
-  document.getElementById('miniGameBox').style.display = 'none';
-};
+document.getElementById('tttClose').onclick = () => { document.getElementById('miniGameBox').style.display = 'none'; };
 
 document.getElementById('toggleCmdGuide').onclick = () => {
   const box = document.getElementById('cmdGuide');
@@ -4072,39 +3784,23 @@ document.getElementById('toggleCmdGuide').onclick = () => {
 
 document.getElementById('resetAllLocal').onclick = () => {
   if (!confirm('Kya aap waqai saara local data delete karna chahte hain?')) return;
-  Object.values(STORAGE_KEYS).forEach(k => {
-    try { localStorage.removeItem(k); } catch (e) {}
-  });
+  Object.values(STORAGE_KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   history = []; renderedMessages = []; tasks = []; learnedRules = []; memories = [];
   notes = []; pinnedReplies = []; customShortcuts = []; habits = []; promptVault = [];
   expenses = []; dailyBudget = 0; waterMl = 0; topFocusText = ''; postureCount = 0; pomodoroCount = 0;
   parkedThoughts = []; snapshots = []; voiceNotes = []; vaultPin = ''; stealthOn = false;
   journalLogs = []; savedLinks = []; snippets = []; shiftLogs = []; shiftState = 'Idle';
-  streakDays = 1; calcMemoryVal = 0;
-  currentMood = 'Calm';
-  chat.innerHTML = '';
-  loadSavedState();
+  streakDays = 1; calcMemoryVal = 0; currentMood = 'Calm';
+  chat.innerHTML = ''; loadSavedState();
   renderBubbleNode('🧹 Saara local data reset kar diya gaya hai.');
 };
 
 function handleCommand(text) {
-  if (tryHandleHashMacro(text)) {
-    input.value = '';
-    return true;
-  }
+  if (tryHandleHashMacro(text)) { input.value = ''; return true; }
   const q = text.toLowerCase().trim();
-  if (/^(cmd|command palette|palette)/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; toggleCommandPalette(true); return true;
-  }
-  if (/pomodoro/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro');
-    renderBubbleNode('🍅 25-minute Pomodoro session shuru kar diya gaya hai.'); return true;
-  }
-  if (/telemetry|device info|apk info/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; inspectDeviceTelemetry();
-    document.getElementById('apkStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return true;
-  }
+  if (/^(cmd|command palette|palette)/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; toggleCommandPalette(true); return true; }
+  if (/pomodoro/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro'); renderBubbleNode('🍅 25-minute Pomodoro session shuru kar diya gaya hai.'); return true; }
+  if (/telemetry|device info|apk info/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; inspectDeviceTelemetry(); document.getElementById('apkStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
 
   const timerMatch = text.match(/(\d{1,3})\s*(?:min|minute|minutes|मिनट)\s*(?:ka\s*)?(?:timer|alarm)/i);
   if (/\baur\b/i.test(text) && timerMatch) {
@@ -4114,19 +3810,11 @@ function handleCommand(text) {
     const actionsDone = [];
     if (notePart) { addNoteItem(notePart); actionsDone.push(`Note save: "${notePart}"`); }
     if (mins >= 1 && mins <= 1440) { startCountdownTimer(mins, notePart || 'Chained Reminder'); actionsDone.push(`Timer set: ${mins} min`); }
-    if (actionsDone.length) {
-      finishLocalCommand(text, 'Multi-step action poora hua → ' + actionsDone.join(' + '));
-      return true;
-    }
+    if (actionsDone.length) { finishLocalCommand(text, 'Multi-step action poora hua → ' + actionsDone.join(' + ')); return true; }
   }
 
-  if (/^(stop|chup|ruk|band karo|stop speaking|awaaz band)/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; stopSpeaking();
-    renderBubbleNode('Awaaz rok di gayi hai.'); return true;
-  }
-  if (/update check|check update|apne aap ko update|update karo/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; runAutoUpdateCheck(true); return true;
-  }
+  if (/^(stop|chup|ruk|band karo|stop speaking|awaaz band)/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; stopSpeaking(); renderBubbleNode('Awaaz rok di gayi hai.'); return true; }
+  if (/update check|check update|apne aap ko update|update karo/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; runAutoUpdateCheck(true); return true; }
 
   const songQuery = extractSongQuery(text);
   if (songQuery) { launchSongAuto(songQuery, text); return true; }
@@ -4134,51 +3822,33 @@ function handleCommand(text) {
   const webQuery = extractAfter(text, ['google par search karo', 'web search', 'search karo', 'google search']);
   if (/^(google par search karo|web search|search karo|google search)\b/i.test(q) && webQuery) {
     const url = 'https://www.google.com/search?q=' + encodeURIComponent(webQuery);
-    openExternal(url);
-    finishLocalCommand(text, 'Web par "' + webQuery + '" search khol raha hoon.', true, url);
-    return true;
+    openExternal(url); finishLocalCommand(text, 'Web par "' + webQuery + '" search khol raha hoon.', true, url); return true;
   }
 
   const taskText = extractAfter(text, ['task add karo', 'kaam likho', 'routine add', 'add task']);
-  if (/^(task add karo|kaam likho|routine add|add task)/.test(q) && taskText) {
-    addTaskItem(taskText); finishLocalCommand(text, 'Daily task list mein jod diya: "' + taskText + '"'); return true;
-  }
+  if (/^(task add karo|kaam likho|routine add|add task)/.test(q) && taskText) { addTaskItem(taskText); finishLocalCommand(text, 'Daily task list mein jod diya: "' + taskText + '"'); return true; }
 
   const ruleText = extractAfter(text, ['rule banao', 'sudhar yaad rakho', 'learn rule']);
-  if (/^(rule banao|sudhar yaad rakho|learn rule)/.test(q) && ruleText) {
-    addLearnedRule(ruleText); finishLocalCommand(text, 'Naya self-improvement rule seekh liya: "' + ruleText + '"'); return true;
-  }
+  if (/^(rule banao|sudhar yaad rakho|learn rule)/.test(q) && ruleText) { addLearnedRule(ruleText); finishLocalCommand(text, 'Naya self-improvement rule seekh liya: "' + ruleText + '"'); return true; }
 
   const memText = extractAfter(text, ['yaad rakhna', 'memory me daalo', 'remember that', 'save memory']);
-  if (/^(yaad rakhna|memory me daalo|remember that|save memory)/.test(q) && memText) {
-    addMemoryItem(memText); finishLocalCommand(text, 'Memory save kar li gayi hai: "' + memText + '"'); return true;
-  }
+  if (/^(yaad rakhna|memory me daalo|remember that|save memory)/.test(q) && memText) { addMemoryItem(memText); finishLocalCommand(text, 'Memory save kar li gayi hai: "' + memText + '"'); return true; }
 
   const noteText = extractAfter(text, ['note likho', 'note save karo', 'yaad rakho', 'save note', 'नोट लिखो']);
-  if (/^(note likho|note save karo|yaad rakho|save note|नोट लिखो)/.test(q) && noteText) {
-    addNoteItem(noteText); finishLocalCommand(text, 'Note save ho gaya: "' + noteText + '"'); return true;
-  }
+  if (/^(note likho|note save karo|yaad rakho|save note|नोट लिखो)/.test(q) && noteText) { addNoteItem(noteText); finishLocalCommand(text, 'Note save ho gaya: "' + noteText + '"'); return true; }
 
   if (/^(time|samay|समय|टाइम|kitne baje|क्या समय|वक्त बताओ)$/.test(q) || /(time|samay|समय|टाइम).*(batao|बताओ|what time)/.test(q)) {
-    const t = new Date().toLocaleString('hi-IN', { dateStyle: 'full', timeStyle: 'short' });
-    finishLocalCommand(text, 'Abhi ' + t + ' hai.'); return true;
+    finishLocalCommand(text, 'Abhi ' + new Date().toLocaleString('hi-IN', { dateStyle: 'full', timeStyle: 'short' }) + ' hai.'); return true;
   }
-
-  if (/location|लोकेशन|meri jagah|मेरी जगह|where am i/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; getLocation(); return true;
-  }
+  if (/location|लोकेशन|meri jagah|मेरी जगह|where am i/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; getLocation(); return true; }
 
   if (/youtube|यूट्यूब/.test(q)) {
     const term = extractAfter(text, ['youtube par search karo', 'youtube pe search karo', 'youtube search', 'यूट्यूब पर सर्च करो', 'यूट्यूब पर', 'youtube kholo', 'open youtube', 'यूट्यूब खोलो']);
     if (/search|सर्च|dhundo|ढूंढ/.test(q) || term) {
       const query = term || text.replace(/youtube|यूट्यूब|search|सर्च|par|pe|karo|करो/ig, '').trim();
       const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query || 'trending videos');
-      openExternal(url);
-      finishLocalCommand(text, 'YouTube par ' + (query || 'videos') + ' search kar raha hoon.', true, url);
-    } else {
-      openExternal('https://www.youtube.com/');
-      finishLocalCommand(text, 'YouTube khol raha hoon.');
-    }
+      openExternal(url); finishLocalCommand(text, 'YouTube par ' + (query || 'videos') + ' search kar raha hoon.', true, url);
+    } else { openExternal('https://www.youtube.com/'); finishLocalCommand(text, 'YouTube khol raha hoon.'); }
     return true;
   }
 
@@ -4188,44 +3858,23 @@ function handleCommand(text) {
       const query = term || text.replace(/instagram|इंस्टाग्राम|search|सर्च|par|pe|karo|करो/ig, '').trim();
       openExternal('https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(query));
       finishLocalCommand(text, 'Instagram search khol raha hoon.');
-    } else {
-      openExternal('https://www.instagram.com/');
-      finishLocalCommand(text, 'Instagram khol raha hoon.');
-    }
+    } else { openExternal('https://www.instagram.com/'); finishLocalCommand(text, 'Instagram khol raha hoon.'); }
     return true;
   }
 
   if (/^(calculator|calc|गणना|कैलकुलेटर)\s*खोलो?$/.test(q) || /(calculate|hisab|गिनती|जोड़|multiply|plus|minus|divided|into|percent|%)/.test(q)) {
-    const expr = text
-      .replace(/(calculate|calculator|hisab|kitna|hoga|jodo|जोड़ो|गुणा|भाग|कितना|है|please)/ig, '')
-      .replace(/\bplus\b/ig, '+').replace(/\bminus\b/ig, '-')
-      .replace(/\b(into|multiply by)\b/ig, '*').replace(/\bdivided by\b/ig, '/').replace(/\bx\b/ig, '*').trim();
-    try {
-      const result = calcExpression(expr);
-      finishLocalCommand(text, 'Jawab ' + result + ' hai.');
-    } catch (e) {
-      finishLocalCommand(text, 'Calculator khol raha hoon. Aap hisaab likh sakte hain: 125 * 4 + 20 ya 20% of 500.');
-    }
+    const expr = text.replace(/(calculate|calculator|hisab|kitna|hoga|jodo|जोड़ो|गुणा|भाग|कितना|है|please)/ig, '')
+      .replace(/\bplus\b/ig, '+').replace(/\bminus\b/ig, '-').replace(/\b(into|multiply by)\b/ig, '*').replace(/\bdivided by\b/ig, '/').replace(/\bx\b/ig, '*').trim();
+    try { finishLocalCommand(text, 'Jawab ' + calcExpression(expr) + ' hai.'); }
+    catch (e) { finishLocalCommand(text, 'Calculator khol raha hoon. Aap hisaab likh sakte hain: 125 * 4 + 20 ya 20% of 500.'); }
     return true;
   }
 
-  if (/battery|बैटरी|charge kitna/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; document.getElementById('batteryTool').click(); return true;
-  }
-  if (/weather|mausam|मौसम/.test(q)) {
-    const url = 'https://www.google.com/search?q=' + encodeURIComponent('weather today ' + text);
-    openExternal(url); finishLocalCommand(text, 'Mausam ki jaankari khol raha hoon.', true, url); return true;
-  }
-  if (/news|khabar|खबर|समाचार/.test(q)) {
-    openExternal('https://news.google.com/'); finishLocalCommand(text, 'Latest news khol raha hoon.', true, 'https://news.google.com/'); return true;
-  }
-  if (/photo|picture|pic|फोटो|तस्वीर/.test(q) && /(edit|editing|sudhar|बदल|सजाओ|बनाओ|editor|एडिटर)/.test(q)) {
-    openExternal('https://www.photopea.com/'); finishLocalCommand(text, 'Photo editor khol raha hoon.'); return true;
-  }
-  if (/game|khel|tic tac toe/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; document.getElementById('gameTool').click();
-    renderBubbleNode('Tic-Tac-Toe game shuru kar diya hai!'); return true;
-  }
+  if (/battery|बैटरी|charge kitna/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; document.getElementById('batteryTool').click(); return true; }
+  if (/weather|mausam|मौसम/.test(q)) { const url = 'https://www.google.com/search?q=' + encodeURIComponent('weather today ' + text); openExternal(url); finishLocalCommand(text, 'Mausam ki jaankari khol raha hoon.', true, url); return true; }
+  if (/news|khabar|खबर|समाचार/.test(q)) { openExternal('https://news.google.com/'); finishLocalCommand(text, 'Latest news khol raha hoon.', true, 'https://news.google.com/'); return true; }
+  if (/photo|picture|pic|फोटो|तस्वीर/.test(q) && /(edit|editing|sudhar|बदल|सजाओ|बनाओ|editor|एडिटर)/.test(q)) { openExternal('https://www.photopea.com/'); finishLocalCommand(text, 'Photo editor khol raha hoon.'); return true; }
+  if (/game|khel|tic tac toe/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; document.getElementById('gameTool').click(); renderBubbleNode('Tic-Tac-Toe game shuru kar diya hai!'); return true; }
   if (/call|phone lagao|फोन लगाओ|कॉल करो|call karo|dial/.test(q)) {
     renderBubbleNode(text, 'user'); input.value = '';
     const number = (text.match(/(?:\+?\d[\d\s-]{5,}\d)/) || [])[0];
@@ -4240,31 +3889,23 @@ function handleCommand(text) {
     }
     return true;
   }
-  if (/alarm|timer|reminder|अलार्म|टाइमर/.test(q)) {
-    renderBubbleNode(text, 'user'); input.value = ''; document.getElementById('alarmTool').click(); return true;
-  }
+  if (/alarm|timer|reminder|अलार्म|टाइमर/.test(q)) { renderBubbleNode(text, 'user'); input.value = ''; document.getElementById('alarmTool').click(); return true; }
   return false;
 }
 
 async function ask(text, isRegenerate = false) {
   let cleanText = String(text || '').trim();
   if (!cleanText) return;
-  unlockSpeechOnGesture();
-  triggerHaptic(14);
+  unlockSpeechOnGesture(); triggerHaptic(14);
 
   if (!isRegenerate && /aakhri jawab aur asaan shabdon mein samjhao/i.test(cleanText) && lastAssistantReply) {
     cleanText = 'Is jawab ko aur aasaan aur seedhe shabdon mein samjhao:\n\n' + lastAssistantReply;
   }
-
   if (!isRegenerate && handleCommand(cleanText)) return;
   if (!isRegenerate) autoExtractMemoryFromText(cleanText);
 
-  stopSpeaking();
-  assistantBusy = true;
-  if (isListening || recognitionStarting) {
-    try { recognition?.abort(); } catch (e) {}
-    resetVoiceFlags();
-  }
+  stopSpeaking(); assistantBusy = true;
+  if (isListening || recognitionStarting) { try { recognition?.abort(); } catch (e) {} resetVoiceFlags(); }
 
   if (!isRegenerate) {
     lastUserPrompt = cleanText;
@@ -4274,8 +3915,7 @@ async function ask(text, isRegenerate = false) {
   }
 
   const wait = renderBubbleNode('Soch raha hoon…', 'bot', nowTimeLabel(), false);
-  send.disabled = true;
-  setStatus('Thinking');
+  send.disabled = true; setStatus('Thinking');
 
   const needsLiveLookup = document.getElementById('autoWebAssist')?.checked
     && /\b(aaj ki news|latest news|current price|live score|aaj ka mausam|today weather|breaking news)\b/i.test(cleanText);
@@ -4286,50 +3926,145 @@ async function ask(text, isRegenerate = false) {
     const r = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: languageInstruction(cleanText),
-        messages: history,
-        language: detectLanguage(cleanText)
-      })
+      body: JSON.stringify({ message: languageInstruction(cleanText), history: history.slice(-14) })
     });
-    const data = await r.json();
-    if (!r.ok) throw new Error(data.error || ('Server error ' + r.status));
-    answer = data.reply || data.response || data.message || 'Mujhe jawab nahi mila.';
-    if (webLink) answer += '\n\n(Live web check ke liye neeche link bhi diya gaya hai.)';
-    wait.textContent = answer;
-    if (webLink) {
-      const br = document.createElement('br');
-      const a = document.createElement('a');
-      a.href = webLink; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.textContent = '🌐 Live Google Search kholein';
-      wait.appendChild(br); wait.appendChild(a);
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.reply) answer = String(d.reply).trim();
+    else {
+      answer = 'Abhi connection issue aa raha hai — aapki baat offline queue mein rakh di gayi hai. Net aane par Retry Now dabakar bhej sakte hain.';
+      showQueueBanner(cleanText);
     }
-    lastAssistantReply = answer;
-    liveTranscript.textContent = answer.replace(/\s+/g, ' ').slice(0, 72);
-    renderedMessages.push({ text: answer, who: 'bot', time: nowTimeLabel(), linkUrl: webLink, sourcePrompt: cleanText });
-    pushHistory(cleanText, answer);
   } catch (e) {
+    answer = 'Network nahi mil pa raha — aapki baat offline queue mein save kar di gayi hai. Net aane par Retry Now dabayein.';
     showQueueBanner(cleanText);
-    answer = 'Maaf kijiye: ' + e.message + '. Prompt Retry Queue mein save ho gaya hai; internet/backend check karke Retry Now dabayein.';
-    wait.textContent = answer;
-    lastAssistantReply = answer;
-    renderedMessages.push({ text: answer, who: 'bot', time: nowTimeLabel(), linkUrl: webLink, sourcePrompt: cleanText });
-    saveState();
-  } finally {
-    send.disabled = false;
-    setStatus('Speaking');
-    speak(answer, () => {
-      assistantBusy = false;
-      setStatus('Ready');
-      scheduleAutoListen(1100);
-    });
   }
+
+  wait.parentElement?.remove();
+  renderBubbleNode(answer, 'bot', nowTimeLabel(), true, webLink, cleanText);
+  pushHistory(cleanText, answer);
+  send.disabled = false;
+
+  if (document.getElementById('speak')?.checked) {
+    setStatus('Speaking');
+    speak(answer, () => { assistantBusy = false; setStatus('Ready'); scheduleAutoListen(900); });
+  } else { assistantBusy = false; setStatus('Ready'); scheduleAutoListen(900); }
 }
 
-function saveSettings() {
+document.getElementById('newChat').onclick = () => {
+  stopSpeaking(); history = []; renderedMessages = []; chat.innerHTML = ''; saveState();
+  renderBubbleNode(`Nayi chat shuru ho gayi hai. Boliye, aaj kya baat karni hai?`);
+};
+document.getElementById('regenLast').onclick = () => { if (!assistantBusy && lastUserPrompt) ask(lastUserPrompt, true); };
+document.getElementById('stopSpeak').onclick = () => { manualStop = true; stopSpeaking(); };
+document.getElementById('copyLast').onclick = async () => {
+  if (!lastAssistantReply) return;
+  try { await navigator.clipboard.writeText(lastAssistantReply); } catch (e) {}
+};
+document.getElementById('readLast').onclick = () => {
+  if (!lastAssistantReply) return;
+  assistantBusy = true; setStatus('Speaking');
+  speak(lastAssistantReply, () => { assistantBusy = false; setStatus('Ready'); }, true);
+};
+document.getElementById('exportChat').onclick = () => {
+  const lines = renderedMessages.map(m => `[${m.time || ''}] ${m.who === 'user' ? 'Aap' : companionName}: ${m.text}`);
+  const blob = new Blob([lines.join('\n\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `altaf-ai-chat-${todayKey()}.txt`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+document.getElementById('clearChat').onclick = () => {
+  stopSpeaking(); history = []; renderedMessages = []; chat.innerHTML = ''; saveState();
+};
+
+chatSearch.addEventListener('input', applyChatSearchFilter);
+document.getElementById('clearChatSearch').onclick = () => { chatSearch.value = ''; applyChatSearchFilter(); };
+
+document.querySelectorAll('.prompt-chips button').forEach(btn => {
+  btn.addEventListener('click', () => { const p = btn.dataset.prompt; if (p) ask(p); });
+});
+
+document.querySelectorAll('#quickActionsBar .quick').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const action = btn.dataset.action;
+    if (action === 'websearch') {
+      const q = prompt('Google par kya search karna hai?');
+      if (q && q.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(q.trim()));
+    } else if (action === 'youtube') openExternal('https://www.youtube.com/');
+    else if (action === 'instagram') openExternal('https://www.instagram.com/');
+    else if (action === 'time') renderBubbleNode('Abhi ' + new Date().toLocaleString('hi-IN', { dateStyle: 'full', timeStyle: 'short' }) + ' hai.');
+    else if (action === 'location') getLocation();
+    else if (action === 'breathe') { startCountdownTimer(1, '1-Min Calm Breathing', 'breath'); renderBubbleNode('🧘 1-minute calm breathing shuru kar diya gaya hai. Dheere-dheere saans lein aur chhodein.'); }
+    else if (action === 'pomodoro') { startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro'); renderBubbleNode('🍅 25-minute Pomodoro timer shuru ho gaya hai.'); }
+    else if (action === 'quiet') toggleQuietMode();
+    else if (action === 'font') toggleFontSize();
+    else if (action === 'dossier') { exportFullDossierTxt(); renderBubbleNode('📄 Poora King Dossier (.txt) download kar diya gaya hai.'); }
+    else if (action === 'backup') exportBackupJson();
+    else if (action === 'restore') document.getElementById('restoreFileInput').click();
+    else if (action === 'update') runAutoUpdateCheck(true);
+  });
+});
+
+document.getElementById('saveNote').onclick = () => { const v = noteInput.value.trim(); if (v) { addNoteItem(v); noteInput.value = ''; } };
+noteInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('saveNote').click(); } });
+document.getElementById('saveMemory').onclick = () => { const v = memoryInput.value.trim(); if (v) { addMemoryItem(v); memoryInput.value = ''; } };
+memoryInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('saveMemory').click(); } });
+document.getElementById('saveRule').onclick = () => { const v = ruleInput.value.trim(); if (v) { addLearnedRule(v); ruleInput.value = ''; } };
+ruleInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('saveRule').click(); } });
+document.getElementById('saveTask').onclick = () => { const v = taskInput.value.trim(); if (v) { addTaskItem(v); taskInput.value = ''; } };
+taskInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('saveTask').click(); } });
+
+document.getElementById('mediaSearch').onclick = () => mediaSearch('video');
+document.getElementById('musicSearch').onclick = () => mediaSearch('music');
+document.getElementById('videoSearch').onclick = () => mediaSearch('video');
+document.getElementById('mediaQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mediaSearch('video'); } });
+document.getElementById('getLocation').onclick = getLocation;
+document.getElementById('openMap').onclick = () => {
+  if (lastCoords) openExternal(`https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}`);
+  else getLocation();
+};
+
+document.getElementById('calcTool').onclick = () => {
+  const expr = prompt('Hisaab likhein (jaise 25 * 4 + 10 ya 15% of 800):');
+  if (!expr) return;
+  try { smartResult.textContent = 'Hisab: ' + expr + ' = ' + calcExpression(expr); }
+  catch (e) { smartResult.textContent = e.message; }
+};
+document.getElementById('batteryTool').onclick = async () => {
+  if (!navigator.getBattery) { smartResult.textContent = 'Is browser mein Battery status available nahi hai.'; return; }
   try {
-    const cfg = {
-      companionName, orbTheme, customColor, activePreset, largeTextOn, stealthOn, shiftState, hapticOn, shakePowerOn, ecoModeOn,
+    const b = await navigator.getBattery();
+    smartResult.textContent = 'Battery: ' + Math.round(b.level * 100) + '% (' + (b.charging ? 'Charging' : 'Battery par') + ')';
+  } catch (e) { smartResult.textContent = 'Battery status nahi mil saka.'; }
+};
+document.getElementById('alarmTool').onclick = () => {
+  const mins = Number(prompt('Kitne minute baad ka timer/reminder chahiye? (jaise 10)'));
+  if (!mins || mins < 1 || mins > 1440) return;
+  startCountdownTimer(mins, 'Reminder', 'reminder');
+};
+document.getElementById('callTool').onclick = () => {
+  const n = prompt('Phone number enter karein:');
+  if (n && /^\+?[0-9][0-9 -]{5,17}$/.test(n.trim())) {
+    if (confirm('Call karne ke liye dialer kholun?')) window.location.href = 'tel:' + n.replace(/[ -]/g, '');
+  }
+};
+document.getElementById('weatherTool').onclick = () => {
+  const city = prompt('Kis shehar ka mausam dekhna hai?', 'Bhopal');
+  if (city && city.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent('weather ' + city.trim()));
+};
+document.getElementById('newsTool').onclick = () => openExternal('https://news.google.com/');
+document.getElementById('photoTool').onclick = () => openExternal('https://www.photopea.com/');
+
+function saveSettings() {
+  hapticOn = Boolean(document.getElementById('hapticToggle')?.checked);
+  shakePowerOn = Boolean(document.getElementById('shakePowerToggle')?.checked);
+  ecoModeOn = Boolean(document.getElementById('ecoModeToggle')?.checked);
+  altafFirstOn = Boolean(document.getElementById('altafFirstToggle')?.checked);
+  kingCrownOn = Boolean(document.getElementById('kingCrownToggle')?.checked);
+  document.body.classList.toggle('apk-eco-mode', ecoModeOn);
+  try {
+    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
+      companionName, orbTheme, customColor, activePreset, largeTextOn, hapticOn, shakePowerOn, ecoModeOn, altafFirstOn, kingCrownOn,
       thinkMode: document.getElementById('thinkMode').value,
       emotionMode: document.getElementById('emotionMode').value,
       aiStyle: document.getElementById('aiStyle').value,
@@ -4339,310 +4074,108 @@ function saveSettings() {
       voice: document.getElementById('voice').value,
       voiceRate: document.getElementById('voiceRate').value,
       voicePitch: document.getElementById('voicePitch').value,
-      ultronMode: document.getElementById('ultronMode').checked,
+      ultron: document.getElementById('ultronMode').checked,
       voiceLang: document.getElementById('voiceLang').value,
       autoListen: document.getElementById('autoListen').checked,
-      autoUpdateToggle: document.getElementById('autoUpdateToggle').checked
-    };
-    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(cfg));
+      autoUpdate: document.getElementById('autoUpdateToggle').checked
+    }));
   } catch (e) {}
-  updateHeaderSubtitle();
-  syncVoiceControlsUI();
+  updateHeaderSubtitle(); syncVoiceControlsUI();
 }
 
 function loadSavedState() {
-  updateStreakCounter();
   try {
-    const rawCfg = localStorage.getItem(STORAGE_KEYS.settings);
-    if (rawCfg) {
-      const cfg = JSON.parse(rawCfg);
-      if (cfg.companionName) companionName = cfg.companionName;
-      if (typeof cfg.orbTheme === 'string') orbTheme = cfg.orbTheme;
-      if (typeof cfg.customColor === 'string') customColor = cfg.customColor;
-      if (cfg.activePreset) activePreset = cfg.activePreset;
-      if (typeof cfg.largeTextOn === 'boolean') largeTextOn = cfg.largeTextOn;
-      if (typeof cfg.stealthOn === 'boolean') stealthOn = cfg.stealthOn;
-      if (typeof cfg.shiftState === 'string') shiftState = cfg.shiftState;
-      if (typeof cfg.hapticOn === 'boolean') hapticOn = cfg.hapticOn;
-      if (typeof cfg.shakePowerOn === 'boolean') shakePowerOn = cfg.shakePowerOn;
-      if (typeof cfg.ecoModeOn === 'boolean') ecoModeOn = cfg.ecoModeOn;
-      if (cfg.thinkMode) document.getElementById('thinkMode').value = cfg.thinkMode;
-      if (cfg.emotionMode) document.getElementById('emotionMode').value = cfg.emotionMode;
-      if (cfg.aiStyle) document.getElementById('aiStyle').value = cfg.aiStyle;
-      document.getElementById('hapticToggle').checked = hapticOn;
-      document.getElementById('shakePowerToggle').checked = shakePowerOn;
-      document.getElementById('ecoModeToggle').checked = ecoModeOn;
-      if (typeof cfg.autoMemoryExtract === 'boolean') document.getElementById('autoMemoryExtract').checked = cfg.autoMemoryExtract;
-      if (typeof cfg.autoWebAssist === 'boolean') document.getElementById('autoWebAssist').checked = cfg.autoWebAssist;
-      if (typeof cfg.speak === 'boolean') document.getElementById('speak').checked = cfg.speak;
-      if (cfg.voice) document.getElementById('voice').value = cfg.voice;
-      if (cfg.voiceRate) document.getElementById('voiceRate').value = cfg.voiceRate;
-      if (cfg.voicePitch) document.getElementById('voicePitch').value = cfg.voicePitch;
-      if (typeof cfg.ultronMode === 'boolean') document.getElementById('ultronMode').checked = cfg.ultronMode;
-      if (cfg.voiceLang) document.getElementById('voiceLang').value = cfg.voiceLang;
-      if (typeof cfg.autoListen === 'boolean') {
-        document.getElementById('autoListen').checked = cfg.autoListen;
-        manualStop = !cfg.autoListen;
-      }
-      if (typeof cfg.autoUpdateToggle === 'boolean') document.getElementById('autoUpdateToggle').checked = cfg.autoUpdateToggle;
-    }
+    updateStreakCounter();
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || '{}');
+    if (s.companionName) companionName = String(s.companionName).slice(0, 22);
+    if (typeof s.orbTheme === 'string') orbTheme = s.orbTheme;
+    if (typeof s.customColor === 'string') customColor = s.customColor;
+    if (typeof s.activePreset === 'string') activePreset = s.activePreset;
+    if (typeof s.largeTextOn === 'boolean') largeTextOn = s.largeTextOn;
+    if (typeof s.hapticOn === 'boolean') hapticOn = s.hapticOn;
+    if (typeof s.shakePowerOn === 'boolean') shakePowerOn = s.shakePowerOn;
+    if (typeof s.ecoModeOn === 'boolean') ecoModeOn = s.ecoModeOn;
+    if (typeof s.altafFirstOn === 'boolean') altafFirstOn = s.altafFirstOn;
+    if (typeof s.kingCrownOn === 'boolean') kingCrownOn = s.kingCrownOn;
 
-    applyBranding();
+    document.getElementById('hapticToggle').checked = hapticOn;
+    document.getElementById('shakePowerToggle').checked = shakePowerOn;
+    document.getElementById('ecoModeToggle').checked = ecoModeOn;
+    document.getElementById('altafFirstToggle').checked = altafFirstOn;
+    document.getElementById('kingCrownToggle').checked = kingCrownOn;
 
-    const rawHist = localStorage.getItem(STORAGE_KEYS.history);
-    if (rawHist) history = JSON.parse(rawHist) || [];
+    if (s.thinkMode) document.getElementById('thinkMode').value = s.thinkMode;
+    if (s.emotionMode) document.getElementById('emotionMode').value = s.emotionMode;
+    if (s.aiStyle) document.getElementById('aiStyle').value = s.aiStyle;
+    if (typeof s.autoMemoryExtract === 'boolean') document.getElementById('autoMemoryExtract').checked = s.autoMemoryExtract;
+    if (typeof s.autoWebAssist === 'boolean') document.getElementById('autoWebAssist').checked = s.autoWebAssist;
+    if (typeof s.speak === 'boolean') document.getElementById('speak').checked = s.speak;
+    if (s.voice) document.getElementById('voice').value = s.voice;
+    if (s.voiceRate) document.getElementById('voiceRate').value = s.voiceRate;
+    if (s.voicePitch) document.getElementById('voicePitch').value = s.voicePitch;
+    if (typeof s.ultron === 'boolean') document.getElementById('ultronMode').checked = s.ultron;
+    if (s.voiceLang) document.getElementById('voiceLang').value = s.voiceLang;
+    if (typeof s.autoListen === 'boolean') { document.getElementById('autoListen').checked = s.autoListen; manualStop = !s.autoListen; }
+    if (typeof s.autoUpdate === 'boolean') document.getElementById('autoUpdateToggle').checked = s.autoUpdate;
 
-    const rawMsgs = localStorage.getItem(STORAGE_KEYS.messages);
-    const savedMsgs = rawMsgs ? JSON.parse(rawMsgs) : [];
-    if (Array.isArray(savedMsgs) && savedMsgs.length) {
-      renderedMessages = [];
-      for (const m of savedMsgs) {
-        if (m.who === 'user') lastUserPrompt = m.text;
-        renderBubbleNode(m.text, m.who, m.time || nowTimeLabel(), true, m.linkUrl || '', m.sourcePrompt || '');
-      }
-    } else {
-      renderBubbleNode(`Assalamualaikum! 👑 Main ${companionName} (Artificial King) hoon. Glowing orb ya mic dabakar boliye — main sun raha hoon.`, 'bot');
-    }
-
-    tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || '[]') || [];
-    notes = JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '[]') || [];
-    memories = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]') || [];
-    learnedRules = JSON.parse(localStorage.getItem(STORAGE_KEYS.rules) || '[]') || [];
-    pinnedReplies = JSON.parse(localStorage.getItem(STORAGE_KEYS.pinned) || '[]') || [];
-    customShortcuts = JSON.parse(localStorage.getItem(STORAGE_KEYS.shortcuts) || '[]') || [];
-    habits = JSON.parse(localStorage.getItem(STORAGE_KEYS.habits) || '[]') || [];
+    history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+    renderedMessages = JSON.parse(localStorage.getItem(STORAGE_KEYS.messages) || '[]');
+    notes = JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '[]');
+    memories = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]');
+    learnedRules = JSON.parse(localStorage.getItem(STORAGE_KEYS.rules) || '[]');
+    tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || '[]');
+    pinnedReplies = JSON.parse(localStorage.getItem(STORAGE_KEYS.pinned) || '[]');
+    customShortcuts = JSON.parse(localStorage.getItem(STORAGE_KEYS.shortcuts) || '[]');
+    habits = JSON.parse(localStorage.getItem(STORAGE_KEYS.habits) || '[]');
     currentMood = localStorage.getItem(STORAGE_KEYS.mood) || 'Calm';
-    promptVault = JSON.parse(localStorage.getItem(STORAGE_KEYS.vault) || '[]') || [];
+    promptVault = JSON.parse(localStorage.getItem(STORAGE_KEYS.vault) || '[]');
     waterMl = Number(localStorage.getItem(STORAGE_KEYS.water) || '0') || 0;
     topFocusText = localStorage.getItem(STORAGE_KEYS.topFocus) || '';
     postureCount = Number(localStorage.getItem(STORAGE_KEYS.posture) || '0') || 0;
     pomodoroCount = Number(localStorage.getItem(STORAGE_KEYS.pomodoros) || '0') || 0;
-    parkedThoughts = JSON.parse(localStorage.getItem(STORAGE_KEYS.parked) || '[]') || [];
-    snapshots = JSON.parse(localStorage.getItem(STORAGE_KEYS.snapshots) || '[]') || [];
-    voiceNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.voiceNotes) || '[]') || [];
-    sandboxCode = localStorage.getItem(STORAGE_KEYS.sandbox) || sandboxCode;
-    vaultPin = localStorage.getItem(STORAGE_KEYS.pinCode) || '';
-    expenses = JSON.parse(localStorage.getItem(STORAGE_KEYS.expenses) || '[]') || [];
+    expenses = JSON.parse(localStorage.getItem(STORAGE_KEYS.expenses) || '[]');
     dailyBudget = Number(localStorage.getItem(STORAGE_KEYS.budget) || '0') || 0;
-    journalLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '[]') || [];
-    savedLinks = JSON.parse(localStorage.getItem(STORAGE_KEYS.links) || '[]') || [];
-    snippets = JSON.parse(localStorage.getItem(STORAGE_KEYS.snippets) || '[]') || [];
-    shiftLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.shiftLogs) || '[]') || [];
+    journalLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '[]');
+    savedLinks = JSON.parse(localStorage.getItem(STORAGE_KEYS.links) || '[]');
+    snippets = JSON.parse(localStorage.getItem(STORAGE_KEYS.snippets) || '[]');
+    shiftLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.shiftLogs) || '[]');
+    shiftState = s.shiftState || 'Idle';
+    streakDays = Number(localStorage.getItem(STORAGE_KEYS.streak) || '1') || 1;
     calcMemoryVal = Number(localStorage.getItem(STORAGE_KEYS.calcMem) || '0') || 0;
-  } catch (e) {
-    renderBubbleNode(`Assalamualaikum! 👑 Main ${companionName} hoon.`, 'bot');
-  }
-  updateHeaderSubtitle();
-  renderTasks();
-  renderNotes();
-  renderMemories();
-  renderRules();
-  renderPinned();
-  renderCustomShortcuts();
-  renderMoodAndHabits();
-  renderVault();
-  renderHydrationFocusPosture();
-  renderParkedThoughts();
-  renderExpenses();
-  renderJournalLinksSnippets();
-  renderShiftLog();
-  renderVoiceNotes();
-  renderPaletteItems();
-  inspectDeviceTelemetry();
-  const sbEditor = document.getElementById('sandboxEditor');
-  if (sbEditor) {
-    sbEditor.value = sandboxCode;
-    runSandbox();
-  }
-  renderSnapshots();
-  updateStatsStrip();
-  syncVoiceControlsUI();
-}
+    parkedThoughts = JSON.parse(localStorage.getItem(STORAGE_KEYS.parked) || '[]');
+    snapshots = JSON.parse(localStorage.getItem(STORAGE_KEYS.snapshots) || '[]');
+    voiceNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.voiceNotes) || '[]');
+    vaultPin = localStorage.getItem(STORAGE_KEYS.pinCode) || '';
+    sandboxCode = localStorage.getItem(STORAGE_KEYS.sandbox) || sandboxCode;
+  } catch (e) {}
 
-document.getElementById('hapticToggle')?.addEventListener('change', (e) => {
-  hapticOn = Boolean(e.target.checked);
-  saveSettings();
-});
-document.getElementById('shakePowerToggle')?.addEventListener('change', (e) => {
-  shakePowerOn = Boolean(e.target.checked);
-  saveSettings();
-});
-document.getElementById('ecoModeToggle')?.addEventListener('change', (e) => {
-  ecoModeOn = Boolean(e.target.checked);
-  applyBranding();
-  saveSettings();
-});
+  applyBranding(); updateHeaderSubtitle(); syncVoiceControlsUI();
+  renderNotes(); renderMemories(); renderRules(); renderTasks();
+  renderPinned(); renderCustomShortcuts(); renderMoodAndHabits(); renderVault();
+  renderHydrationFocusPosture(); renderExpenses(); renderJournalLinksSnippets();
+  renderShiftLog(); renderParkedThoughts(); renderSnapshots(); renderVoiceNotes();
+  renderMatrix110();
+  document.getElementById('sandboxEditor').value = sandboxCode;
+  runSandbox();
 
-for (const id of ['thinkMode', 'emotionMode', 'aiStyle', 'autoMemoryExtract', 'autoWebAssist', 'speak', 'voice', 'voiceRate', 'voicePitch', 'ultronMode', 'voiceLang', 'autoUpdateToggle']) {
-  document.getElementById(id)?.addEventListener('change', saveSettings);
-}
-
-chatSearch.addEventListener('input', applyChatSearchFilter);
-document.getElementById('clearChatSearch').onclick = () => { chatSearch.value = ''; applyChatSearchFilter(); };
-
-send.addEventListener('click', () => ask(input.value));
-input.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(input.value); });
-
-document.querySelectorAll('[data-action]').forEach((b) => {
-  b.addEventListener('click', () => {
-    triggerHaptic(14);
-    const a = b.dataset.action;
-    if (a === 'websearch') {
-      const q = prompt('Kya search karna hai? (Google par khulega)');
-      if (q && q.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(q.trim()));
-      else openExternal('https://www.google.com/');
-    }
-    if (a === 'youtube') openExternal('https://www.youtube.com/');
-    if (a === 'instagram') openExternal('https://www.instagram.com/');
-    if (a === 'time') {
-      const t = new Date().toLocaleString('hi-IN', { dateStyle: 'full', timeStyle: 'short' });
-      renderBubbleNode('Abhi ' + t + ' hai.'); speak('Abhi ' + t + ' hai.');
-    }
-    if (a === 'location') getLocation();
-    if (a === 'breathe') {
-      startCountdownTimer(1, '1-Min Relax Breath', 'breath');
-      renderBubbleNode('🧘 1 minute ka relax timer shuru ho gaya hai. Gehri saans lein aur chhodein.');
-    }
-    if (a === 'pomodoro') {
-      startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro');
-      renderBubbleNode('🍅 25-minute Pomodoro focus session shuru ho gaya hai.');
-    }
-    if (a === 'quiet') toggleQuietMode();
-    if (a === 'font') toggleFontSize();
-    if (a === 'dossier') exportFullDossierTxt();
-    if (a === 'backup') exportBackupJson();
-    if (a === 'restore') document.getElementById('restoreFileInput').click();
-    if (a === 'update') runAutoUpdateCheck(true);
-  });
-});
-
-document.getElementById('getLocation').onclick = getLocation;
-document.getElementById('openMap').onclick = () => {
-  openExternal(lastCoords ? `https://www.google.com/maps?q=${lastCoords.lat},${lastCoords.lon}` : 'https://www.google.com/maps');
-};
-document.getElementById('mediaSearch').onclick = () => mediaSearch('video');
-document.getElementById('musicSearch').onclick = () => mediaSearch('music');
-document.getElementById('videoSearch').onclick = () => mediaSearch('video');
-
-document.getElementById('autoListen').addEventListener('change', (e) => {
-  unlockSpeechOnGesture(); saveSettings();
-  if (e.target.checked) {
-    manualStop = false;
-    if (!isListening && !assistantBusy) startRecognition();
+  if (renderedMessages.length) {
+    renderedMessages.forEach(m => renderBubbleNode(m.text, m.who, m.time || nowTimeLabel(), false, m.linkUrl || '', m.sourcePrompt || ''));
   } else {
-    manualStop = true;
-    if (recognition && (isListening || recognitionStarting)) { try { recognition.stop(); } catch (err) {} }
-    resetVoiceFlags(); setStatus('Ready');
+    renderBubbleNode(`Assalamualaikum! Main ${companionName} (Artificial King) hoon. 110-Feature Matrix, Altaf First Protocol (#109) aur King Crown (#110) ke saath tayaar hoon — boliye, aaj kya madad chahiye?`);
   }
-  syncVoiceControlsUI();
-});
-
-function clearVisibleChat() {
-  stopSpeaking(); chat.innerHTML = ''; history = []; renderedMessages = [];
-  lastAssistantReply = ''; lastUserPrompt = ''; saveState();
-  renderBubbleNode(`Nayi chat shuru! 👑 ${companionName} yahin hai aapke saath.`, 'bot');
+  updateStatsStrip();
 }
 
-document.getElementById('regenLast')?.addEventListener('click', () => {
-  if (!lastUserPrompt) { renderBubbleNode('Regenerate karne ke liye pichla prompt nahi mila.'); return; }
-  ask(lastUserPrompt, true);
-});
-document.getElementById('stopSpeak')?.addEventListener('click', stopSpeaking);
-document.getElementById('newChat')?.addEventListener('click', clearVisibleChat);
-document.getElementById('clearChat')?.addEventListener('click', () => { if (confirm('Is chat ko clear karna hai?')) clearVisibleChat(); });
-document.getElementById('copyLast')?.addEventListener('click', async () => {
-  if (!lastAssistantReply) return;
-  try { await navigator.clipboard.writeText(lastAssistantReply); renderBubbleNode('AI ka aakhri jawab copy ho gaya.'); } catch (e) {}
-});
-document.getElementById('readLast')?.addEventListener('click', () => { if (lastAssistantReply) speak(lastAssistantReply, null, true); });
-document.getElementById('exportChat')?.addEventListener('click', () => {
-  if (!renderedMessages.length) return;
-  const content = renderedMessages.map(m => `[${m.time || ''}] ${m.who === 'user' ? 'Aap' : companionName}: ${m.text}`).join('\n\n');
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = `altaf-ai-chat-${todayKey()}.txt`; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+document.querySelectorAll('.settings input, .settings select').forEach(el => el.addEventListener('change', saveSettings));
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => pickVoice();
 
-document.querySelectorAll('[data-prompt]').forEach((b) => b.addEventListener('click', () => ask(b.dataset.prompt)));
+send.onclick = () => ask(input.value);
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(input.value); } });
 
-document.getElementById('calcTool').onclick = () => {
-  const q = prompt('Hisab likhein, jaise 125*4+20 ya 20% of 500');
-  if (!q) return;
-  try {
-    const ans = calcExpression(q);
-    smartResult.textContent = q + ' = ' + ans;
-    renderBubbleNode(q + ' = ' + ans);
-    speak('Jawab ' + ans + ' hai.');
-  } catch (e) { smartResult.textContent = e.message; }
-};
-
-document.getElementById('batteryTool').onclick = async () => {
-  if (!navigator.getBattery) { smartResult.textContent = 'Is browser mein battery status support nahi hai.'; return; }
-  try {
-    const b = await navigator.getBattery();
-    const p = Math.round(b.level * 100);
-    const msg = 'Battery ' + p + ' percent hai. ' + (b.charging ? 'Phone charging ho raha hai.' : 'Phone charging par nahi hai.');
-    smartResult.textContent = msg; renderBubbleNode(msg); speak(msg);
-  } catch (e) { smartResult.textContent = 'Battery status nahi mil saka.'; }
-};
-
-document.getElementById('alarmTool').onclick = () => {
-  const raw = prompt('Kitne minute baad reminder/alarm? (1 se 1440)');
-  if (raw === null) return;
-  const mins = Number(raw);
-  if (!Number.isFinite(mins) || mins < 1 || mins > 1440) { smartResult.textContent = '1 se 1440 minute ke beech number daalein.'; return; }
-  startCountdownTimer(mins, 'Reminder', 'reminder');
-};
-
-document.getElementById('callTool').onclick = () => {
-  const n = prompt('Jis number par call karna hai woh enter karein:');
-  if (!n) return;
-  if (!/^\+?[0-9][0-9 -]{5,17}$/.test(n.trim())) { smartResult.textContent = 'Sahi phone number daalein.'; return; }
-  if (confirm('Call karne ke liye dialer kholun?')) window.location.href = 'tel:' + n.replace(/[ -]/g, '');
-};
-
-document.getElementById('weatherTool').onclick = () => {
-  const c = prompt('Kis shehar ya jagah ka mausam dekhna hai?', 'Narsinghgarh');
-  if (!c || !c.trim()) return;
-  const url = 'https://www.google.com/search?q=' + encodeURIComponent('weather ' + c.trim());
-  openExternal(url); smartResult.innerHTML = 'Mausam: <a target="_blank" rel="noopener noreferrer" href="' + url + '">' + c.trim() + '</a>';
-};
-
-document.getElementById('newsTool').onclick = () => {
-  const t = prompt('Kis topic ki news dekhni hai? (khali chhod sakte hain)');
-  const url = t && t.trim() ? 'https://news.google.com/search?q=' + encodeURIComponent(t.trim()) : 'https://news.google.com/';
-  openExternal(url); smartResult.innerHTML = 'News: <a target="_blank" rel="noopener noreferrer" href="' + url + '">Google News kholein</a>';
-};
-
-document.getElementById('photoTool').onclick = () => {
-  openExternal('https://www.photopea.com/');
-  smartResult.innerHTML = 'Photo editor: <a target="_blank" rel="noopener noreferrer" href="https://www.photopea.com/">Photopea kholein</a>';
-};
-
-document.getElementById('saveNote').onclick = () => { if (addNoteItem(noteInput.value)) noteInput.value = ''; };
-noteInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && addNoteItem(noteInput.value)) noteInput.value = ''; });
-document.getElementById('saveMemory').onclick = () => { if (addMemoryItem(memoryInput.value)) memoryInput.value = ''; };
-memoryInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && addMemoryItem(memoryInput.value)) memoryInput.value = ''; });
-document.getElementById('saveRule').onclick = () => { if (addLearnedRule(ruleInput.value)) ruleInput.value = ''; };
-ruleInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && addLearnedRule(ruleInput.value)) ruleInput.value = ''; });
-document.getElementById('saveTask').onclick = () => { if (addTaskItem(taskInput.value)) taskInput.value = ''; };
-taskInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && addTaskItem(taskInput.value)) taskInput.value = ''; });
-
-if ('speechSynthesis' in window) {
-  speechSynthesis.onvoiceschanged = () => {};
-  try { speechSynthesis.getVoices(); } catch (e) {}
-}
-
-window.addEventListener('load', () => {
-  loadSavedState();
-  checkIncomingShareParams();
-  drawOrbVisualizer();
-  if (document.getElementById('autoUpdateToggle')?.checked) {
-    setTimeout(() => runAutoUpdateCheck(false), 1200);
-  }
-});
+loadSavedState();
+checkIncomingShareParams();
+drawOrbVisualizer();
+if (document.getElementById('autoUpdateToggle')?.checked) runAutoUpdateCheck(false);
 </script>
 </body>
 </html>
