@@ -9,8 +9,8 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="ALTAF AI — Artificial King Smart Studio, 110-Feature Matrix, AI Photo Edit & Pro Video/Lyrics Studio">
-<title>ALTAF AI — Artificial King (110 Matrix + AI Photo & Pro Video)</title>
+<meta name="description" content="ALTAF AI — Artificial King Smart Studio, 110-Feature Matrix & Companion Hub">
+<title>ALTAF AI — Artificial King (110 Matrix + Smart Studio)</title>
 <style>
 :root{
   color-scheme:dark;
@@ -154,7 +154,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
 .orb-stage.is-active .wave-bars i:nth-child(4){animation-delay:.45s}
 .orb-stage.is-active .wave-bars i:nth-child(5){animation-delay:.6s}
 
-.dock-row{width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:4px}
+.dock-row{width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:4px}
 .dock-btn{
   border:1px solid #254368;border-radius:16px;background:#0a182b;color:#dceeff;
   padding:9px 4px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
@@ -281,25 +281,6 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 .badge-ai{background:#0e2442;color:var(--cyan);border:1px solid #25558c}
 .badge-bridge{background:#29200b;color:var(--warn);border:1px solid #6e5318}
 
-.slider-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
-.slider-cell{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#b8d0ec;background:#0c1c32;padding:7px 9px;border-radius:10px;border:1px solid #1d3657}
-.slider-cell input[type="range"]{width:100%;accent-color:var(--cyan)}
-.canvas-stage{
-  margin-top:10px;padding:8px;border-radius:14px;
-  background:#050c17;border:1px solid #234066;
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-}
-.canvas-stage canvas{
-  max-width:100%;width:100%;max-height:330px;
-  border-radius:10px;background:#03070e;object-fit:contain;
-}
-.timeline-bar{
-  width:100%;padding:8px 10px;border-radius:11px;
-  background:#0a182b;border:1px solid #213d61;
-  display:flex;align-items:center;gap:8px;font-size:11px;color:#cbe2ff;
-}
-.timeline-bar input[type="range"]{flex:1;accent-color:var(--cyan)}
-
 .mini-game-box{margin-top:10px;padding:12px;border-radius:14px;background:#091424;border:1px solid #213a5c;display:none;flex-direction:column;align-items:center;gap:10px}
 .ttt-grid{display:grid;grid-template-columns:repeat(3,64px);gap:6px}
 .ttt-cell{width:64px;height:64px;border-radius:12px;background:#0e1e36;border:1px solid #2a4a73;color:var(--cyan);font-size:24px;font-weight:800;cursor:pointer}
@@ -315,7 +296,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 .privacy-card .privacy-title{font-size:12px;font-weight:800;margin-bottom:3px;color:var(--white)}
 .note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
 
-@media(max-width:600px){.matrix-grid,.slider-row{grid-template-columns:1fr}}
+@media(max-width:600px){.matrix-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.smart-grid{grid-template-columns:repeat(2,1fr)}.orb-arena{width:222px;height:222px}.orb-core{width:146px;height:146px}}
 </style>
 </head>
@@ -325,7 +306,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <div class="logo" aria-hidden="true">👑</div>
     <div>
       <h1 id="headerBrandTitle">ALTAF AI</h1>
-      <p id="subHeader">ARTIFICIAL KING • 110 MATRIX • AI PHOTO & PRO VIDEO</p>
+      <p id="subHeader">ARTIFICIAL KING • 110 MATRIX • SMART STUDIO</p>
     </div>
     <div class="header-right">
       <button type="button" class="hdr-pill-btn" id="cmdPaletteToggle" title="Command Palette (Ctrl+K)">⌘ Cmd</button>
@@ -383,13 +364,12 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
       <button type="button" class="dock-btn active-pill" id="dockSpeaker"><span>🔊</span>Speaker</button>
       <button type="button" class="dock-btn" id="dockFocus"><span>⛶</span>Focus</button>
       <button type="button" class="dock-btn" id="dockChat"><span>💬</span>Chat</button>
-      <button type="button" class="dock-btn" id="dockTools"><span>🎬</span>Media AI</button>
     </div>
   </section>
 
   <section class="hero">
     <h2>Assalamualaikum! 👑</h2>
-    <p>AI Photo Edit Studio, Auto Pic→Video + Auto Song + Beat FX + EQ Bars + Auto Lyrics + Voiceover, Pro Transitions/FX, 110 Matrix aur Smart Studio — sab ek jagah.</p>
+    <p>110-Feature Matrix, Smart Studio, Habits, Expenses, Vaults aur Voice Companion — sab ek jagah.</p>
   </section>
 
   <div class="preset-row" aria-label="Vibe presets">
@@ -402,8 +382,6 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
   </div>
 
   <div class="actions" id="quickActionsBar" role="group" aria-label="Quick actions">
-    <button type="button" class="quick" data-action="photojump"><span>🖼️</span>AI Photo Edit</button>
-    <button type="button" class="quick" data-action="videojump"><span>🎬</span>Pro Video & Lyrics</button>
     <button type="button" class="quick" data-action="websearch"><span>🌐</span>Web Search</button>
     <button type="button" class="quick" data-action="youtube"><span>▶️</span>YouTube</button>
     <button type="button" class="quick" data-action="instagram"><span>📸</span>Instagram</button>
@@ -437,7 +415,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
   <div id="cmdPaletteBox" class="cmd-palette">
     <div class="row-gap">
-      <input id="cmdPaletteInput" placeholder="⚡ Type command or filter action (jaise: auto video, lyrics, photo edit, pomodoro)..." style="flex:1;background:#0e1c30;border:1px solid #2b4e7a;border-radius:10px;color:var(--white);padding:8px 11px;font-size:12px">
+      <input id="cmdPaletteInput" placeholder="⚡ Type command or filter action (jaise: pomodoro, water, shayari, backup)..." style="flex:1;background:#0e1c30;border:1px solid #2b4e7a;border-radius:10px;color:var(--white);padding:8px 11px;font-size:12px">
       <button type="button" class="mini-btn" id="closeCmdPalette">✕</button>
     </div>
     <div id="cmdPaletteList" class="cmd-palette-list"></div>
@@ -581,173 +559,6 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <label><input id="autoUpdateToggle" type="checkbox" checked> Auto-update</label>
     <span id="updateMetaLabel" style="color:#7da4cf">Update: ready</span>
   </div>
-
-  <!-- AI PHOTO EDIT STUDIO -->
-  <section class="notes-panel" id="aiPhotoStudioPanel">
-    <h3>🖼️ AI Photo Edit Studio (Auto Enhance, AI Style, Flip, Crop Ratio, Watermark & Download)</h3>
-    <div class="memory-row">
-      <input type="file" id="photoUploadInput" accept="image/*" style="flex:1;color:#d6e9ff;font-size:12px">
-      <button type="button" class="mini-btn" id="autoAiEnhanceBtn">✨ Auto AI Enhance</button>
-      <button type="button" class="mini-btn" id="flipPhotoHBtn">↔ Flip H</button>
-      <button type="button" class="mini-btn" id="flipPhotoVBtn">↕ Flip V</button>
-      <button type="button" class="mini-btn" id="resetPhotoEditBtn">↺ Reset</button>
-      <button type="button" class="mini-btn" id="downloadPhotoBtn">⬇ Save PNG</button>
-    </div>
-
-    <div class="row-gap" style="margin-top:8px">
-      <select id="aiPhotoLookSelect">
-        <option value="none">Look: Normal</option>
-        <option value="ai_portrait">AI Studio Portrait (Glow + Sharp)</option>
-        <option value="cyber_king">AI King Neon Glow</option>
-        <option value="vintage_film">AI Vintage Film 35mm</option>
-        <option value="bw_dramatic">AI Dramatic B&W Noir</option>
-        <option value="warm_golden">AI Golden Hour Warmth</option>
-      </select>
-      <select id="photoFrameRatio">
-        <option value="free">Frame: Auto Fit</option>
-        <option value="1:1">Frame: 1:1 Square</option>
-        <option value="4:5">Frame: 4:5 Portrait</option>
-        <option value="16:9">Frame: 16:9 Wide</option>
-      </select>
-      <input id="photoBadgeText" placeholder="Watermark / Tag text (jaise: ALTAF AI 👑)" style="flex:1;background:#0e1c30;border:1px solid #294263;border-radius:12px;color:var(--white);padding:8px 11px;font-size:12px">
-      <button type="button" class="mini-btn" id="askAiPhotoPromptBtn">🤖 AI Prompt Idea</button>
-    </div>
-
-    <div class="slider-row">
-      <label class="slider-cell">Brightness: <span id="pBrightVal">105%</span>
-        <input type="range" id="pBright" min="50" max="160" value="105">
-      </label>
-      <label class="slider-cell">Contrast: <span id="pContrastVal">110%</span>
-        <input type="range" id="pContrast" min="50" max="180" value="110">
-      </label>
-      <label class="slider-cell">Saturation: <span id="pSatVal">115%</span>
-        <input type="range" id="pSat" min="0" max="220" value="115">
-      </label>
-      <label class="slider-cell">Blur / Softness: <span id="pBlurVal">0px</span>
-        <input type="range" id="pBlur" min="0" max="12" step="0.5" value="0">
-      </label>
-      <label class="slider-cell">Rotate: <span id="pRotateVal">0°</span>
-        <input type="range" id="pRotate" min="-180" max="180" step="15" value="0">
-      </label>
-      <label class="slider-cell">Vignette: <span id="pVigVal">25%</span>
-        <input type="range" id="pVig" min="0" max="90" value="25">
-      </label>
-    </div>
-
-    <div class="canvas-stage">
-      <canvas id="photoEditCanvas" width="640" height="420"></canvas>
-      <div id="photoStatusMsg" class="note" style="margin:0">Photo upload karein — turant AI look, frame ratio, flip, filters aur watermark apply honge.</div>
-    </div>
-  </section>
-
-  <!-- AUTOMATIC + PRO ADVANCE VIDEO EDITING & LYRICS STUDIO -->
-  <section class="notes-panel" id="proVideoStudioPanel">
-    <h3>🎬 Automatic & Pro Video Editing Studio (Pic → Auto Video + Auto Song + Beat FX + EQ Bars + Auto Lyrics + Voiceover)</h3>
-
-    <div class="memory-row">
-      <input type="file" id="videoPhotosInput" accept="image/*" multiple style="flex:1;color:#d6e9ff;font-size:12px">
-      <input type="file" id="videoSourceInput" accept="video/*" style="flex:1;color:#d6e9ff;font-size:12px">
-      <input type="file" id="videoAudioInput" accept="audio/*" style="flex:1;color:#d6e9ff;font-size:12px">
-    </div>
-
-    <div class="row-gap" style="margin-top:8px">
-      <select id="autoSongMoodSelect">
-        <option value="romantic">🎵 Auto Song: Romantic Beat</option>
-        <option value="king_hype">🔥 Auto Song: King Bass Pulse</option>
-        <option value="calm_lofi">🌙 Auto Song: Calm Lo-Fi Chord</option>
-        <option value="sad_deep">🌧️ Auto Song: Emotional Piano Pad</option>
-      </select>
-      <select id="videoTransitionMode">
-        <option value="crossfade">Transition: Smooth Crossfade</option>
-        <option value="slide_left">Transition: Slide Left</option>
-        <option value="zoom_punch">Transition: Zoom Punch</option>
-        <option value="cut">Transition: Crisp Cut</option>
-      </select>
-      <select id="videoEffectPreset">
-        <option value="kenburns_pro">FX: Ken Burns Zoom + Glow</option>
-        <option value="shake_beat">FX: Beat Shake + Flash</option>
-        <option value="cinematic_pan">FX: Cinema Pan + Letterbox</option>
-        <option value="glitch_king">FX: Neon Split + Scanline</option>
-        <option value="dream_soft">FX: Dream Glow + Slow Float</option>
-      </select>
-      <select id="videoAspectSelect">
-        <option value="9:16">Ratio: 9:16 Reel/Story</option>
-        <option value="16:9">Ratio: 16:9 YouTube</option>
-        <option value="1:1">Ratio: 1:1 Square</option>
-      </select>
-    </div>
-
-    <div class="row-gap" style="margin-top:8px">
-      <button type="button" class="mini-btn" id="oneClickPicToVideoBtn">⚡ Pic → Auto Video + Song + Lyrics</button>
-      <button type="button" class="mini-btn" id="autoGenerateLyricsBtn">🎤 Auto Lyrics Generate</button>
-      <button type="button" class="mini-btn" id="playVideoStudioBtn">▶ Play Timeline</button>
-      <button type="button" class="mini-btn" id="pauseVideoStudioBtn">⏸ Pause</button>
-      <button type="button" class="mini-btn" id="recordVideoExportBtn">🎥 Export Video (.webm)</button>
-      <button type="button" class="mini-btn" id="stopVideoExportBtn" disabled>⏹ Stop Export</button>
-      <label style="font-size:11px;color:#cbe2ff;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="beatSyncEffectToggle" checked> 💥 Beat FX</label>
-      <label style="font-size:11px;color:#cbe2ff;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="eqBarsToggle" checked> 📊 EQ Bars</label>
-      <label style="font-size:11px;color:#cbe2ff;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="lyricsVoiceoverToggle"> 🗣️ Lyrics Voiceover</label>
-    </div>
-
-    <div class="slider-row">
-      <label class="slider-cell">Playback Speed: <span id="vSpeedVal">1.0x</span>
-        <input type="range" id="vSpeed" min="0.5" max="2.0" step="0.1" value="1.0">
-      </label>
-      <label class="slider-cell">Clip Duration (s): <span id="vDurVal">12s</span>
-        <input type="range" id="vDur" min="4" max="30" step="1" value="12">
-      </label>
-      <label class="slider-cell">Color Grade: <span id="vGradeVal">110%</span>
-        <input type="range" id="vGrade" min="60" max="160" step="5" value="110">
-      </label>
-      <label class="slider-cell">Lyrics Size: <span id="vLyricSizeVal">24px</span>
-        <input type="range" id="vLyricSize" min="16" max="42" step="2" value="24">
-      </label>
-      <label class="slider-cell">Beat Sens: <span id="vBeatSensVal">115%</span>
-        <input type="range" id="vBeatSens" min="50" max="200" step="5" value="115">
-      </label>
-      <label class="slider-cell">EQ Style:
-        <select id="eqPositionSelect">
-          <option value="above_lyrics">EQ: Above Lyrics</option>
-          <option value="bottom_bar">EQ: Bottom Strip</option>
-          <option value="center_wave">EQ: Center Wave</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="row-gap" style="margin-top:8px">
-      <input id="videoTitleOverlay" placeholder="Top Title / Hook (jaise: ALTAF KING VIBE)" style="flex:1;background:#0e1c30;border:1px solid #294263;border-radius:12px;color:var(--white);padding:8px 11px;font-size:12px">
-      <select id="lyricsSyncMode">
-        <option value="auto_line">Lyrics: Auto Line-by-Line</option>
-        <option value="karaoke_pulse">Lyrics: Beat Pulse Highlight</option>
-        <option value="typewriter">Lyrics: Typewriter Sync</option>
-      </select>
-      <select id="lyricsPositionSelect">
-        <option value="bottom">Lyrics Pos: Bottom</option>
-        <option value="center">Lyrics Pos: Center</option>
-        <option value="top">Lyrics Pos: Top</option>
-      </select>
-      <select id="lyricsBoxStyleSelect">
-        <option value="card">Box: Dark Card</option>
-        <option value="pill">Box: Glow Pill</option>
-        <option value="clean">Box: Clean Shadow</option>
-      </select>
-    </div>
-
-    <textarea id="videoLyricsEditor" class="pro-box" style="margin-top:8px;min-height:84px" placeholder="Lyrics yahan likhein (har line automatic time ke hisaab se chalegi)...&#10;Khamoshi mein bhi teri baat hoti hai&#10;Har ek saans tere saath hoti hai&#10;Duniya bhale badal jaaye&#10;Apni pehchan hamesha khaas hoti hai"></textarea>
-
-    <div class="timeline-bar" style="margin-top:8px">
-      <span id="videoTimeLabel">0.0s / 12.0s</span>
-      <input type="range" id="videoScrubRange" min="0" max="100" value="0">
-      <span id="videoLayerBadge">Beat: 0% • Pic/Vid + EQ + FX + Audio + Lyrics</span>
-    </div>
-
-    <div class="canvas-stage">
-      <canvas id="proVideoCanvas" width="420" height="640"></canvas>
-      <video id="hiddenSourceVideo" playsinline muted loop style="display:none"></video>
-      <div id="videoExportDownloadWrap" style="width:100%"></div>
-      <div id="videoStudioStatus" class="note" style="margin:0">Photos ya video chunein — "⚡ Pic → Auto Video + Song + Lyrics" dabate hi automatic video + beat song + EQ bars + beat FX + synced lyrics chal padega.</div>
-    </div>
-  </section>
 
   <!-- 110-Feature Artificial King Matrix -->
   <section class="notes-panel" id="kingMatrixPanel">
@@ -995,7 +806,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
       <button type="button" id="callTool"><span>📞</span>Call</button>
       <button type="button" id="weatherTool"><span>🌦️</span>Weather</button>
       <button type="button" id="newsTool"><span>📰</span>News</button>
-      <button type="button" id="photoTool"><span>🎨</span>Photo edit</button>
+      <button type="button" id="matrixJumpTool"><span>👑</span>110 Matrix</button>
       <button type="button" id="gameTool"><span>🎮</span>Tic-Tac-Toe</button>
     </div>
     <div class="row-gap" style="margin-top:8px">
@@ -1090,10 +901,10 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
   <div class="privacy-card" role="note" aria-label="Privacy mode">
     <div class="privacy-title">🔒 Privacy Mode: ON</div>
-    Altaf AI sirf aapki chat, pinned replies, custom shortcuts, habits, expenses, hydration, parking lot, shift logs, journal, links, snippets, prompt vault, tasks, notes, memories, learned rules, snapshots, voice notes aur aapke khud start kiye hue mic input par kaam karta hai. Photo & Video editing aapke device ke andar local canvas/audio engines se hoti hai.
+    Altaf AI sirf aapki chat, pinned replies, custom shortcuts, habits, expenses, hydration, parking lot, shift logs, journal, links, snippets, prompt vault, tasks, notes, memories, learned rules, snapshots, voice notes aur aapke khud start kiye hue mic input par kaam karta hai.
   </div>
 
-  <div class="note">Glowing orb ya mic dabakar voice conversation shuru karein. AI Photo Edit, Auto Pic→Video + Auto Song + Beat FX + EQ Bars + Auto Lyrics + Voiceover aur 110-Feature Matrix yahin ready hain.</div>
+  <div class="note">Glowing orb ya mic dabakar voice conversation shuru karein. 110-Feature Matrix aur Smart Studio yahin ready hain.</div>
 </div>
 
 <script>
@@ -1162,12 +973,12 @@ const FEATURES_110 = [
   { n: 28, name: 'Regex Generator', cat: 'ai', prompt: 'Phone number aur URL validate karne ke liye safe regex patterns batao.' },
   { n: 29, name: 'Version Control Integration', cat: 'ai', prompt: 'Git commit aur safe rollback ke zaroori commands samjhao.' },
   { n: 30, name: 'Tech Stack Advisor', cat: 'ai', prompt: 'Low-RAM mobile device par chalne wale lightweight web stack ka sujhav do.' },
-  { n: 31, name: 'Photorealistic Image Gen', cat: 'ai', prompt: 'High-contrast moody night portrait ke liye ek detailed prompt likho.' },
-  { n: 32, name: 'Cinematic Video Creator', cat: 'active', prompt: '15-second cinematic night city scene ka shot-by-shot video prompt aur effect plan likho.' },
-  { n: 33, name: 'Studio-Quality Audio', cat: 'active', prompt: 'Calm focus aur lo-fi background audio mood ka concept likho.' },
+  { n: 31, name: 'Photorealistic Image Prompt', cat: 'ai', prompt: 'High-contrast moody night portrait ke liye ek detailed prompt likho.' },
+  { n: 32, name: 'Cinematic Scene Concept', cat: 'ai', prompt: '15-second cinematic night city scene ka shot-by-shot concept likho.' },
+  { n: 33, name: 'Studio-Quality Audio Concept', cat: 'ai', prompt: 'Calm focus aur lo-fi background audio mood ka concept likho.' },
   { n: 34, name: 'Story & Script Writing', cat: 'ai', prompt: '45-second ka ek impactful story/vlog script likho.' },
   { n: 35, name: 'Logo & Graphic Design', cat: 'ai', prompt: 'ALTAF AI / Artificial King ke liye minimalist crown emblem idea do.' },
-  { n: 36, name: 'Voice Cloning', cat: 'bridge', prompt: 'Natural aur clear voice delivery ke liye speech rate/pitch tips do.' },
+  { n: 36, name: 'Voice Delivery Tips', cat: 'active', prompt: 'Natural aur clear voice delivery ke liye speech rate/pitch tips do.' },
   { n: 37, name: 'Meme Maker', cat: 'ai', prompt: 'Late-night kaam aur chai/paani par ek relatable meme idea likho.' },
   { n: 38, name: 'Poetry & Shayari', cat: 'active', prompt: 'Dil ko chhoo lene wali 4 line ki shayari likho.' },
   { n: 39, name: 'Fashion Designer Mode', cat: 'ai', prompt: 'Smart casual monochrome outfit combination suggest karo.' },
@@ -1345,818 +1156,6 @@ let deferredInstallPrompt = null;
 let wakeLockSentinel = null;
 let lastShakeAt = 0;
 
-/* ---------------- AI PHOTO EDIT STUDIO STATE & ENGINE ---------------- */
-let photoImgObj = null;
-let photoFilterState = {
-  look: 'none',
-  frame: 'free',
-  flipX: 1,
-  flipY: 1,
-  bright: 105,
-  contrast: 110,
-  sat: 115,
-  blur: 0,
-  rotate: 0,
-  vig: 25,
-  tag: ''
-};
-
-function renderPhotoCanvas() {
-  const canvas = document.getElementById('photoEditCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#06101e';
-  ctx.fillRect(0, 0, w, h);
-
-  if (!photoImgObj) {
-    ctx.fillStyle = '#8fa9c9';
-    ctx.font = '600 15px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('🖼️ Photo chunein aur AI look / flip / frame apply karein', w / 2, h / 2 - 8);
-    ctx.font = '12px system-ui, sans-serif';
-    ctx.fillStyle = '#6283ab';
-    ctx.fillText('Auto Enhance • AI Style Presets • Flip H/V • Frame Ratio • PNG Export', w / 2, h / 2 + 16);
-    return;
-  }
-
-  let extraFilter = '';
-  if (photoFilterState.look === 'ai_portrait') extraFilter = ' drop-shadow(0 0 12px rgba(56,226,255,0.28))';
-  else if (photoFilterState.look === 'cyber_king') extraFilter = ' hue-rotate(18deg) saturate(145%) contrast(120%)';
-  else if (photoFilterState.look === 'vintage_film') extraFilter = ' sepia(36%) contrast(106%)';
-  else if (photoFilterState.look === 'bw_dramatic') extraFilter = ' grayscale(100%) contrast(135%)';
-  else if (photoFilterState.look === 'warm_golden') extraFilter = ' sepia(24%) saturate(130%) brightness(105%)';
-
-  let boxW = w;
-  let boxH = h;
-  if (photoFilterState.frame === '1:1') {
-    const s = Math.min(w, h) * 0.92;
-    boxW = s; boxH = s;
-  } else if (photoFilterState.frame === '4:5') {
-    boxH = h * 0.94;
-    boxW = Math.min(w * 0.92, boxH * 0.8);
-  } else if (photoFilterState.frame === '16:9') {
-    boxW = w * 0.96;
-    boxH = Math.min(h * 0.92, boxW * (9 / 16));
-  }
-
-  const clipX = (w - boxW) / 2;
-  const clipY = (h - boxH) / 2;
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(clipX, clipY, boxW, boxH);
-  ctx.clip();
-
-  ctx.translate(w / 2, h / 2);
-  ctx.rotate((photoFilterState.rotate * Math.PI) / 180);
-  ctx.scale(photoFilterState.flipX, photoFilterState.flipY);
-  ctx.filter = `brightness(${photoFilterState.bright}%) contrast(${photoFilterState.contrast}%) saturate(${photoFilterState.sat}%) blur(${photoFilterState.blur}px)${extraFilter}`;
-
-  const scale = Math.max(boxW / photoImgObj.width, boxH / photoImgObj.height);
-  const drawW = photoImgObj.width * scale;
-  const drawH = photoImgObj.height * scale;
-  ctx.drawImage(photoImgObj, -drawW / 2, -drawH / 2, drawW, drawH);
-  ctx.restore();
-
-  if (photoFilterState.vig > 0) {
-    const grad = ctx.createRadialGradient(w / 2, h / 2, Math.min(boxW, boxH) * 0.2, w / 2, h / 2, Math.max(boxW, boxH) * 0.72);
-    grad.addColorStop(0, 'rgba(0,0,0,0)');
-    grad.addColorStop(1, `rgba(0,0,0,${Math.min(0.92, photoFilterState.vig / 100)})`);
-    ctx.fillStyle = grad;
-    ctx.fillRect(clipX, clipY, boxW, boxH);
-  }
-
-  const tagTxt = String(photoFilterState.tag || document.getElementById('photoBadgeText')?.value || '').trim();
-  if (tagTxt) {
-    ctx.save();
-    ctx.font = '700 14px system-ui, sans-serif';
-    const pad = 10;
-    const tw = ctx.measureText(tagTxt).width;
-    ctx.fillStyle = 'rgba(4, 12, 24, 0.72)';
-    ctx.fillRect(clipX + boxW - tw - pad * 2, clipY + boxH - 34, tw + pad * 1.6, 24);
-    ctx.fillStyle = '#e7f6ff';
-    ctx.textAlign = 'right';
-    ctx.fillText(tagTxt, clipX + boxW - pad * 1.2, clipY + boxH - 17);
-    ctx.restore();
-  }
-
-  document.getElementById('pBrightVal').textContent = `${photoFilterState.bright}%`;
-  document.getElementById('pContrastVal').textContent = `${photoFilterState.contrast}%`;
-  document.getElementById('pSatVal').textContent = `${photoFilterState.sat}%`;
-  document.getElementById('pBlurVal').textContent = `${photoFilterState.blur}px`;
-  document.getElementById('pRotateVal').textContent = `${photoFilterState.rotate}°`;
-  document.getElementById('pVigVal').textContent = `${photoFilterState.vig}%`;
-}
-
-function syncPhotoInputsFromState() {
-  document.getElementById('aiPhotoLookSelect').value = photoFilterState.look;
-  document.getElementById('photoFrameRatio').value = photoFilterState.frame;
-  document.getElementById('pBright').value = photoFilterState.bright;
-  document.getElementById('pContrast').value = photoFilterState.contrast;
-  document.getElementById('pSat').value = photoFilterState.sat;
-  document.getElementById('pBlur').value = photoFilterState.blur;
-  document.getElementById('pRotate').value = photoFilterState.rotate;
-  document.getElementById('pVig').value = photoFilterState.vig;
-  renderPhotoCanvas();
-}
-
-document.getElementById('photoUploadInput')?.addEventListener('change', (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      photoImgObj = img;
-      document.getElementById('photoStatusMsg').textContent = `✅ Loaded: ${file.name} (${img.width}x${img.height})`;
-      renderPhotoCanvas();
-    };
-    img.src = String(reader.result || '');
-  };
-  reader.readAsDataURL(file);
-});
-
-document.getElementById('autoAiEnhanceBtn')?.addEventListener('click', () => {
-  triggerHaptic(18);
-  photoFilterState = {
-    ...photoFilterState,
-    look: 'ai_portrait',
-    bright: 112,
-    contrast: 122,
-    sat: 128,
-    blur: 0,
-    vig: 22
-  };
-  syncPhotoInputsFromState();
-  document.getElementById('photoStatusMsg').textContent = '✨ Auto AI Enhance applied (Light balance + Color pop + Portrait glow).';
-});
-
-document.getElementById('flipPhotoHBtn')?.addEventListener('click', () => {
-  photoFilterState.flipX *= -1;
-  renderPhotoCanvas();
-});
-document.getElementById('flipPhotoVBtn')?.addEventListener('click', () => {
-  photoFilterState.flipY *= -1;
-  renderPhotoCanvas();
-});
-
-document.getElementById('resetPhotoEditBtn')?.addEventListener('click', () => {
-  photoFilterState = { look: 'none', frame: 'free', flipX: 1, flipY: 1, bright: 105, contrast: 110, sat: 115, blur: 0, rotate: 0, vig: 25, tag: '' };
-  document.getElementById('photoBadgeText').value = '';
-  syncPhotoInputsFromState();
-});
-
-document.getElementById('downloadPhotoBtn')?.addEventListener('click', () => {
-  const canvas = document.getElementById('photoEditCanvas');
-  if (!canvas || !photoImgObj) {
-    document.getElementById('photoStatusMsg').textContent = 'Pehle koi photo upload karein.';
-    return;
-  }
-  const url = canvas.toDataURL('image/png');
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `altaf-ai-photo-${todayKey()}.png`;
-  a.click();
-  document.getElementById('photoStatusMsg').textContent = '⬇ Edited photo PNG download ho gayi.';
-});
-
-document.getElementById('askAiPhotoPromptBtn')?.addEventListener('click', () => {
-  const look = document.getElementById('aiPhotoLookSelect').value;
-  ask(`Meri edited photo ke liye ek dramatic AI image/editing prompt aur social media caption do (current look: ${look}).`);
-});
-
-['aiPhotoLookSelect', 'photoFrameRatio', 'pBright', 'pContrast', 'pSat', 'pBlur', 'pRotate', 'pVig', 'photoBadgeText'].forEach(id => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('input', () => {
-    photoFilterState.look = document.getElementById('aiPhotoLookSelect').value;
-    photoFilterState.frame = document.getElementById('photoFrameRatio').value;
-    photoFilterState.bright = Number(document.getElementById('pBright').value);
-    photoFilterState.contrast = Number(document.getElementById('pContrast').value);
-    photoFilterState.sat = Number(document.getElementById('pSat').value);
-    photoFilterState.blur = Number(document.getElementById('pBlur').value);
-    photoFilterState.rotate = Number(document.getElementById('pRotate').value);
-    photoFilterState.vig = Number(document.getElementById('pVig').value);
-    photoFilterState.tag = document.getElementById('photoBadgeText').value;
-    renderPhotoCanvas();
-  });
-});
-
-/* ---------------- AUTOMATIC + PRO ADVANCE VIDEO, BEAT FX, EQ BARS & LYRICS STUDIO ---------------- */
-let videoSlideImages = [];
-let uploadedAudioEl = null;
-let uploadedAudioSourceNode = null;
-let videoPlaying = false;
-let videoElapsedSec = 0;
-let videoLastFrameMs = 0;
-let videoRafId = null;
-let videoRecorderRef = null;
-let videoChunks = [];
-let beatSynthTimer = null;
-let beatAudioCtx = null;
-let beatAudioDest = null;
-let beatAnalyser = null;
-let beatFreqData = null;
-let currentBeatEnergy = 0;
-let beatFlashAlpha = 0;
-let lastBeatPeakAt = 0;
-let lastSpokenLyricIndex = -1;
-
-const defaultLyricsLines = [
-  'Khamoshi mein bhi teri baat hoti hai',
-  'Har ek saans tere saath hoti hai',
-  'Duniya bhale badal jaaye',
-  'Apni pehchan hamesha khaas hoti hai'
-];
-
-function getParsedLyrics() {
-  const raw = String(document.getElementById('videoLyricsEditor')?.value || '').trim();
-  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  return lines.length ? lines : defaultLyricsLines;
-}
-
-function getVideoDurationSec() {
-  return Math.max(4, Number(document.getElementById('vDur')?.value || 12));
-}
-
-function applyVideoAspectSize() {
-  const canvas = document.getElementById('proVideoCanvas');
-  if (!canvas) return;
-  const ratio = document.getElementById('videoAspectSelect')?.value || '9:16';
-  if (ratio === '16:9') {
-    canvas.width = 640;
-    canvas.height = 360;
-  } else if (ratio === '1:1') {
-    canvas.width = 480;
-    canvas.height = 480;
-  } else {
-    canvas.width = 420;
-    canvas.height = 640;
-  }
-  renderProVideoFrame(videoElapsedSec);
-}
-
-function ensureBeatAudioGraph() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!beatAudioCtx) {
-      beatAudioCtx = new AudioCtx();
-      beatAnalyser = beatAudioCtx.createAnalyser();
-      beatAnalyser.fftSize = 256;
-      beatFreqData = new Uint8Array(beatAnalyser.frequencyBinCount);
-      beatAudioDest = beatAudioCtx.createMediaStreamDestination();
-      beatAnalyser.connect(beatAudioDest);
-      if (document.getElementById('speak')?.checked) {
-        beatAnalyser.connect(beatAudioCtx.destination);
-      }
-    }
-    if (beatAudioCtx.state === 'suspended') {
-      beatAudioCtx.resume().catch(() => {});
-    }
-    return beatAudioCtx;
-  } catch (e) {
-    return null;
-  }
-}
-
-function startBeatSynthIfNeeded(mood) {
-  if (beatSynthTimer) {
-    clearInterval(beatSynthTimer);
-    beatSynthTimer = null;
-  }
-  const ctx = ensureBeatAudioGraph();
-  if (!ctx || !beatAnalyser) return;
-
-  const scaleMap = {
-    romantic: [261.63, 329.63, 392.0, 493.88],
-    king_hype: [110.0, 146.83, 164.81, 220.0],
-    calm_lofi: [220.0, 261.63, 329.63, 392.0],
-    sad_deep: [196.0, 233.08, 293.66, 349.23]
-  };
-  const notes = scaleMap[mood] || scaleMap.romantic;
-  const intervalMs = mood === 'king_hype' ? 420 : mood === 'romantic' ? 650 : 800;
-  let step = 0;
-
-  const triggerPulse = () => {
-    if (!beatAudioCtx || !videoPlaying) return;
-    const now = beatAudioCtx.currentTime;
-    const osc = beatAudioCtx.createOscillator();
-    const gain = beatAudioCtx.createGain();
-    osc.type = mood === 'king_hype' ? 'sawtooth' : mood === 'calm_lofi' ? 'triangle' : 'sine';
-    osc.frequency.setValueAtTime(notes[step % notes.length], now);
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.035);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + (intervalMs / 1000) * 0.88);
-    osc.connect(gain);
-    gain.connect(beatAnalyser);
-    osc.start(now);
-    osc.stop(now + (intervalMs / 1000));
-    step++;
-  };
-
-  triggerPulse();
-  beatSynthTimer = setInterval(triggerPulse, intervalMs);
-}
-
-function stopBeatSynth() {
-  if (beatSynthTimer) {
-    clearInterval(beatSynthTimer);
-    beatSynthTimer = null;
-  }
-  currentBeatEnergy = 0;
-  beatFlashAlpha = 0;
-}
-
-function updateBeatEnergy(nowMs, sec) {
-  const beatEnabled = Boolean(document.getElementById('beatSyncEffectToggle')?.checked);
-  const eqEnabled = Boolean(document.getElementById('eqBarsToggle')?.checked);
-  const sens = Number(document.getElementById('vBeatSens')?.value || 115) / 100;
-
-  if ((!beatEnabled && !eqEnabled) || !videoPlaying) {
-    currentBeatEnergy = 0;
-    beatFlashAlpha = Math.max(0, beatFlashAlpha - 0.08);
-    return;
-  }
-
-  let measured = 0;
-  if (beatAnalyser && beatFreqData && (beatSynthTimer || (uploadedAudioEl && !uploadedAudioEl.paused))) {
-    beatAnalyser.getByteFrequencyData(beatFreqData);
-    let bassSum = 0;
-    const bins = Math.min(14, beatFreqData.length);
-    for (let i = 0; i < bins; i++) bassSum += beatFreqData[i];
-    measured = (bassSum / (bins * 255)) * 1.45 * sens;
-  } else {
-    const mood = document.getElementById('autoSongMoodSelect')?.value || 'romantic';
-    const bpm = mood === 'king_hype' ? 140 : mood === 'romantic' ? 92 : 76;
-    const beatPhase = (sec * (bpm / 60)) % 1;
-    measured = Math.pow(Math.max(0, 1 - beatPhase * 2.4), 2) * 0.85 * sens;
-  }
-
-  currentBeatEnergy = Math.min(1.5, Math.max(0, measured));
-  if (beatEnabled && currentBeatEnergy > 0.42 && (nowMs - lastBeatPeakAt) > 170) {
-    lastBeatPeakAt = nowMs;
-    beatFlashAlpha = Math.min(0.36, 0.12 + currentBeatEnergy * 0.18);
-  } else {
-    beatFlashAlpha = Math.max(0, beatFlashAlpha - 0.045);
-  }
-}
-
-function drawSpectrumEqualizer(ctx, w, h, sec, lyricY) {
-  if (!document.getElementById('eqBarsToggle')?.checked) return;
-  const sens = Number(document.getElementById('vBeatSens')?.value || 115) / 100;
-  const eqPos = document.getElementById('eqPositionSelect')?.value || 'above_lyrics';
-  const barCount = 24;
-  const totalWidth = Math.min(w - 48, 340);
-  const gap = 4;
-  const barW = Math.max(3, Math.floor((totalWidth - gap * (barCount - 1)) / barCount));
-  const startX = (w - (barCount * (barW + gap) - gap)) / 2;
-  const maxBarH = Math.max(22, Math.round(h * 0.095));
-
-  let baseY = h * 0.65;
-  if (eqPos === 'bottom_bar') baseY = h - 22;
-  else if (eqPos === 'center_wave') baseY = h * 0.54;
-  else baseY = Math.max(70, lyricY - 34);
-
-  const hasLiveAudio = Boolean(beatAnalyser && beatFreqData && (beatSynthTimer || (uploadedAudioEl && !uploadedAudioEl.paused)));
-
-  ctx.save();
-  ctx.fillStyle = getAccentHex();
-  for (let i = 0; i < barCount; i++) {
-    let norm = 0.14;
-    if (hasLiveAudio) {
-      const binIdx = Math.min(beatFreqData.length - 1, Math.floor((i / barCount) * Math.min(64, beatFreqData.length)));
-      norm = (beatFreqData[binIdx] / 255) * 1.25 * sens;
-    } else if (videoPlaying) {
-      const wave = 0.28 + 0.42 * Math.abs(Math.sin(sec * 6.5 + i * 0.48)) + currentBeatEnergy * 0.35;
-      norm = wave * sens;
-    }
-    const bh = Math.max(4, Math.min(maxBarH, Math.round(Math.min(1.2, norm) * maxBarH)));
-    const bx = startX + i * (barW + gap);
-    const by = baseY - bh;
-    ctx.globalAlpha = 0.45 + Math.min(0.55, norm * 0.5);
-    ctx.beginPath();
-    ctx.roundRect(bx, by, barW, bh, 3);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-function renderProVideoFrame(sec = 0) {
-  const canvas = document.getElementById('proVideoCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-  const dur = getVideoDurationSec();
-  const progress = Math.min(1, Math.max(0, sec / dur));
-  const fx = document.getElementById('videoEffectPreset')?.value || 'kenburns_pro';
-  const transMode = document.getElementById('videoTransitionMode')?.value || 'crossfade';
-  const grade = Number(document.getElementById('vGrade')?.value || 110);
-  const titleTxt = String(document.getElementById('videoTitleOverlay')?.value || `${companionName} AUTO VIDEO`).trim();
-  const lyricMode = document.getElementById('lyricsSyncMode')?.value || 'auto_line';
-  const lyricPos = document.getElementById('lyricsPositionSelect')?.value || 'bottom';
-  const lyricBoxStyle = document.getElementById('lyricsBoxStyleSelect')?.value || 'card';
-  const lyricFontSize = Number(document.getElementById('vLyricSize')?.value || 24);
-  const beatEnabled = Boolean(document.getElementById('beatSyncEffectToggle')?.checked);
-  const eqEnabled = Boolean(document.getElementById('eqBarsToggle')?.checked);
-  const lyrics = getParsedLyrics();
-
-  ctx.clearRect(0, 0, w, h);
-  const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-  bgGrad.addColorStop(0, '#071b33');
-  bgGrad.addColorStop(0.55, '#050d1b');
-  bgGrad.addColorStop(1, '#03060d');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  const srcVid = document.getElementById('hiddenSourceVideo');
-  const hasVid = srcVid && srcVid.dataset.loaded === '1' && srcVid.readyState >= 2;
-
-  const beatZoom = beatEnabled ? 1 + Math.min(0.09, currentBeatEnergy * 0.065) : 1;
-  const beatShakeAmt = beatEnabled && currentBeatEnergy > 0.35 ? (currentBeatEnergy - 0.35) * 10 : 0;
-
-  ctx.save();
-  let fxFilter = `brightness(${grade + (beatEnabled ? Math.round(currentBeatEnergy * 12) : 0)}%) contrast(108%) saturate(118%)`;
-  if (fx === 'dream_soft') fxFilter = `brightness(${grade + 5}%) blur(0.6px) saturate(125%)`;
-  else if (fx === 'glitch_king') fxFilter = `brightness(${grade}%) contrast(125%) hue-rotate(${Math.round(Math.sin(sec * 5) * 18)}deg)`;
-  ctx.filter = fxFilter;
-
-  let shakeX = (Math.random() - 0.5) * beatShakeAmt;
-  let shakeY = (Math.random() - 0.5) * beatShakeAmt;
-  if (fx === 'shake_beat') {
-    const pulse = Math.abs(Math.sin(sec * 7));
-    shakeX += (Math.random() - 0.5) * 10 * pulse;
-    shakeY += (Math.random() - 0.5) * 10 * pulse;
-  }
-
-  const drawMediaLayer = (mediaEl, mw, mh, alpha = 1, offsetX = 0, extraZoom = 1) => {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-    const zoom = (fx === 'kenburns_pro' ? 1.04 + progress * 0.14 : 1.05) * extraZoom * beatZoom;
-    const panX = (fx === 'cinematic_pan' ? (progress - 0.5) * 44 : 0) + offsetX + shakeX;
-    const scale = Math.max(w / mw, h / mh) * zoom;
-    const dw = mw * scale;
-    const dh = mh * scale;
-    const dx = (w - dw) / 2 + panX;
-    const dy = (h - dh) / 2 + shakeY;
-    ctx.drawImage(mediaEl, dx, dy, dw, dh);
-    ctx.restore();
-  };
-
-  if (hasVid) {
-    drawMediaLayer(srcVid, srcVid.videoWidth || w, srcVid.videoHeight || h, 1, 0, 1);
-  } else if (videoSlideImages.length > 0) {
-    const segLen = dur / videoSlideImages.length;
-    const idx = Math.min(videoSlideImages.length - 1, Math.floor(sec / segLen));
-    const segPos = (sec - idx * segLen) / Math.max(0.2, segLen);
-    const nextIdx = (idx + 1) % videoSlideImages.length;
-    const blendWindow = 0.22;
-
-    if (videoSlideImages.length > 1 && segPos > (1 - blendWindow)) {
-      const tBlend = (segPos - (1 - blendWindow)) / blendWindow;
-      if (transMode === 'slide_left') {
-        drawMediaLayer(videoSlideImages[idx], videoSlideImages[idx].width || w, videoSlideImages[idx].height || h, 1, -tBlend * w * 0.35, 1);
-        drawMediaLayer(videoSlideImages[nextIdx], videoSlideImages[nextIdx].width || w, videoSlideImages[nextIdx].height || h, 1, (1 - tBlend) * w * 0.35, 1);
-      } else if (transMode === 'zoom_punch') {
-        drawMediaLayer(videoSlideImages[idx], videoSlideImages[idx].width || w, videoSlideImages[idx].height || h, 1 - tBlend, 0, 1 + tBlend * 0.18);
-        drawMediaLayer(videoSlideImages[nextIdx], videoSlideImages[nextIdx].width || w, videoSlideImages[nextIdx].height || h, tBlend, 0, 1.08 - tBlend * 0.08);
-      } else if (transMode === 'cut') {
-        drawMediaLayer(videoSlideImages[idx], videoSlideImages[idx].width || w, videoSlideImages[idx].height || h, 1, 0, 1);
-      } else {
-        drawMediaLayer(videoSlideImages[idx], videoSlideImages[idx].width || w, videoSlideImages[idx].height || h, 1 - tBlend, 0, 1);
-        drawMediaLayer(videoSlideImages[nextIdx], videoSlideImages[nextIdx].width || w, videoSlideImages[nextIdx].height || h, tBlend, 0, 1);
-      }
-    } else {
-      drawMediaLayer(videoSlideImages[idx], videoSlideImages[idx].width || w, videoSlideImages[idx].height || h, 1, 0, 1);
-    }
-  } else if (photoImgObj) {
-    drawMediaLayer(photoImgObj, photoImgObj.width || w, photoImgObj.height || h, 1, 0, 1);
-  } else {
-    const orbGrad = ctx.createRadialGradient(w / 2, h * 0.42, 12, w / 2, h * 0.42, Math.min(w, h) * (0.45 + currentBeatEnergy * 0.12));
-    orbGrad.addColorStop(0, getAccentHex());
-    orbGrad.addColorStop(0.55, 'rgba(28, 140, 255, 0.25)');
-    orbGrad.addColorStop(1, 'rgba(4, 9, 19, 0)');
-    ctx.fillStyle = orbGrad;
-    ctx.fillRect(0, 0, w, h);
-  }
-  ctx.restore();
-
-  if (beatEnabled && beatFlashAlpha > 0.01) {
-    ctx.save();
-    ctx.globalAlpha = beatFlashAlpha;
-    ctx.fillStyle = getAccentHex();
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
-  }
-
-  if (fx === 'cinematic_pan') {
-    const barH = Math.round(h * 0.09);
-    ctx.fillStyle = 'rgba(0,0,0,0.82)';
-    ctx.fillRect(0, 0, w, barH);
-    ctx.fillRect(0, h - barH, w, barH);
-  }
-
-  ctx.fillStyle = 'rgba(4, 11, 22, 0.36)';
-  ctx.fillRect(0, 0, w, h);
-
-  if (titleTxt) {
-    ctx.save();
-    ctx.font = '800 14px system-ui, sans-serif';
-    ctx.fillStyle = '#e7f6ff';
-    ctx.textAlign = 'center';
-    ctx.fillText(titleTxt, w / 2, 34);
-    ctx.restore();
-  }
-
-  const yPos = lyricPos === 'top' ? h * 0.22 : lyricPos === 'center' ? h * 0.52 : h * 0.78;
-  drawSpectrumEqualizer(ctx, w, h, sec, yPos);
-
-  const lineIdx = Math.min(lyrics.length - 1, Math.floor(progress * lyrics.length));
-  const activeLine = lyrics[lineIdx] || '';
-  if (videoPlaying && document.getElementById('lyricsVoiceoverToggle')?.checked && activeLine && lineIdx !== lastSpokenLyricIndex) {
-    lastSpokenLyricIndex = lineIdx;
-    speak(activeLine, null, true);
-  }
-
-  if (activeLine) {
-    const lineStart = (lineIdx / lyrics.length) * dur;
-    const lineSpan = Math.max(0.4, dur / lyrics.length);
-    const lineProg = Math.min(1, Math.max(0, (sec - lineStart) / lineSpan));
-    let shownLine = activeLine;
-    if (lyricMode === 'typewriter') {
-      const charCount = Math.max(1, Math.round(activeLine.length * lineProg));
-      shownLine = activeLine.slice(0, charCount);
-    }
-
-    ctx.save();
-    const beatLyricScale = beatEnabled ? 1 + Math.min(0.11, currentBeatEnergy * 0.08) : 1;
-    const scalePulse = (lyricMode === 'karaoke_pulse' ? 1 + 0.06 * Math.abs(Math.sin(sec * 8)) : 1) * beatLyricScale;
-    const fz = Math.round(lyricFontSize * scalePulse);
-    ctx.font = `800 ${fz}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    const textW = Math.min(w - 36, ctx.measureText(shownLine).width + 26);
-
-    if (lyricBoxStyle === 'card') {
-      ctx.fillStyle = 'rgba(3, 9, 19, 0.76)';
-      ctx.fillRect((w - textW) / 2, yPos - fz * 0.85, textW, fz * 1.7);
-    } else if (lyricBoxStyle === 'pill') {
-      ctx.fillStyle = 'rgba(11, 29, 53, 0.86)';
-      ctx.strokeStyle = getAccentHex();
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect((w - textW) / 2, yPos - fz * 0.85, textW, fz * 1.7, 16);
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = 'rgba(2, 8, 18, 0.92)';
-    ctx.strokeText(shownLine, w / 2, yPos);
-
-    ctx.fillStyle = (lyricMode === 'karaoke_pulse' || (beatEnabled && currentBeatEnergy > 0.45)) ? getAccentHex() : '#ffffff';
-    ctx.fillText(shownLine, w / 2, yPos);
-    ctx.restore();
-  }
-
-  document.getElementById('videoTimeLabel').textContent = `${sec.toFixed(1)}s / ${dur.toFixed(1)}s`;
-  document.getElementById('videoScrubRange').value = String(Math.round(progress * 100));
-  const beatPct = Math.min(100, Math.round(currentBeatEnergy * 100));
-  document.getElementById('videoLayerBadge').textContent = `Beat: ${beatPct}% ${beatEnabled ? '⚡' : ''} • ${eqEnabled ? 'EQ📊' : ''} • FX + Audio + Lyrics`;
-}
-
-function videoLoopTick(nowMs) {
-  if (!videoPlaying) return;
-  if (!videoLastFrameMs) videoLastFrameMs = nowMs;
-  const dt = ((nowMs - videoLastFrameMs) / 1000) * Number(document.getElementById('vSpeed')?.value || 1);
-  videoLastFrameMs = nowMs;
-  videoElapsedSec += dt;
-
-  const dur = getVideoDurationSec();
-  if (videoElapsedSec >= dur) {
-    videoElapsedSec = 0;
-    lastSpokenLyricIndex = -1;
-  }
-
-  const srcVid = document.getElementById('hiddenSourceVideo');
-  if (srcVid && srcVid.dataset.loaded === '1' && srcVid.paused) {
-    srcVid.play().catch(() => {});
-  }
-
-  updateBeatEnergy(nowMs, videoElapsedSec);
-  renderProVideoFrame(videoElapsedSec);
-  videoRafId = requestAnimationFrame(videoLoopTick);
-}
-
-function playVideoStudio() {
-  triggerHaptic(16);
-  videoPlaying = true;
-  videoLastFrameMs = 0;
-  lastSpokenLyricIndex = -1;
-  const mood = document.getElementById('autoSongMoodSelect')?.value || 'romantic';
-  if (uploadedAudioEl && uploadedAudioEl.src) {
-    const ctx = ensureBeatAudioGraph();
-    if (ctx && beatAnalyser && !uploadedAudioSourceNode) {
-      try {
-        uploadedAudioSourceNode = ctx.createMediaElementSource(uploadedAudioEl);
-        uploadedAudioSourceNode.connect(beatAnalyser);
-      } catch (e) {}
-    }
-    uploadedAudioEl.playbackRate = Number(document.getElementById('vSpeed')?.value || 1);
-    uploadedAudioEl.play().catch(() => {});
-  } else {
-    startBeatSynthIfNeeded(mood);
-  }
-  const srcVid = document.getElementById('hiddenSourceVideo');
-  if (srcVid && srcVid.dataset.loaded === '1') {
-    srcVid.playbackRate = Number(document.getElementById('vSpeed')?.value || 1);
-    srcVid.play().catch(() => {});
-  }
-  if (videoRafId) cancelAnimationFrame(videoRafId);
-  videoRafId = requestAnimationFrame(videoLoopTick);
-  document.getElementById('videoStudioStatus').textContent = `▶ Playing (${mood} song + EQ bars + Beat FX + synced lyrics)`;
-}
-
-function pauseVideoStudio() {
-  videoPlaying = false;
-  if (videoRafId) { cancelAnimationFrame(videoRafId); videoRafId = null; }
-  stopBeatSynth();
-  if (uploadedAudioEl) { try { uploadedAudioEl.pause(); } catch (e) {} }
-  const srcVid = document.getElementById('hiddenSourceVideo');
-  if (srcVid && srcVid.dataset.loaded === '1') { try { srcVid.pause(); } catch (e) {} }
-  renderProVideoFrame(videoElapsedSec);
-  document.getElementById('videoStudioStatus').textContent = '⏸ Timeline paused.';
-}
-
-document.getElementById('playVideoStudioBtn')?.addEventListener('click', playVideoStudio);
-document.getElementById('pauseVideoStudioBtn')?.addEventListener('click', pauseVideoStudio);
-
-document.getElementById('oneClickPicToVideoBtn')?.addEventListener('click', () => {
-  triggerHaptic(22);
-  if (!videoSlideImages.length && photoImgObj) {
-    videoSlideImages = [photoImgObj];
-  }
-  if (!document.getElementById('videoLyricsEditor')?.value.trim()) {
-    const mood = document.getElementById('autoSongMoodSelect')?.value || 'romantic';
-    const bank = {
-      romantic: ['Har pal teri yaad saath chalti hai', 'Khamoshi mein bhi teri baat hoti hai', 'Tu saath ho toh har subah nayi lagti hai', 'Dil ki duniya bas tujhse sajti hai'],
-      king_hype: ['👑 Shor kam aur kaam bada rakhte hain', '⚡ Apni pehchan khud ke dum par khada rakhte hain', '🔥 Rukna nahi, aage badhte jaana hai', '👑 King mindset kabhi kamzor nahi padta'],
-      calm_lofi: ['🌙 Dheemi saans aur shaant mann', '✨ Har waqt kuch naya seekhne ka fan', '🌊 Lehron jaisa thehraav aur yakeen', '🎧 Apni duniya, apni zameen'],
-      sad_deep: ['🌧️ Kuch baatein lafzon mein kehna mushkil hota hai', '💔 Waqt har zakham ka ilaaj khud hota hai', '🌙 Raat gehri ho toh khayal bhi sachche hote hain', '✨ Har andhere ke baad ek naya savera hota hai']
-    };
-    document.getElementById('videoLyricsEditor').value = (bank[mood] || bank.romantic).join('\n');
-  }
-  videoElapsedSec = 0;
-  playVideoStudio();
-  document.getElementById('videoStudioStatus').textContent = '⚡ Auto Video + Auto Song + EQ Bars + Beat FX + Auto Lyrics chal gaya hai!';
-});
-
-document.getElementById('autoGenerateLyricsBtn')?.addEventListener('click', () => {
-  const mood = document.getElementById('autoSongMoodSelect')?.value || 'romantic';
-  const lines = {
-    romantic: ['Teri muskurahat meri subah ban jaaye', 'Har lamha tere naam ho jaaye', 'Dooriyan bhi kya karengi jab dil kareeb ho', 'Tera saath hi mera sabse haseen naseeb ho'],
-    king_hype: ['👑 Apni raah khud banate hain', '⚡ Har mushkil ko aasaan kar jaate hain', '🔥 Naam hi kaafi hai pehchan ke liye', '👑 King kabhi peeche nahi hat-te'],
-    calm_lofi: ['🎧 Shaant shaam aur gehri soch', '🌿 Chhote kadam, badi parwaaz', '☁️ Hawaon mein ek narmi si hai', '✨ Zindagi khubsurat lagti hai'],
-    sad_deep: ['🌧️ Khamoshi bhi kabhi bahut kuch kehti hai', '🥀 Har khushi ke peeche ek kahani rehti hai', '🌙 Khud ko sambhalna bhi ek hunar hai', '💫 Har raat ke baad ek nayi bhor hai']
-  };
-  document.getElementById('videoLyricsEditor').value = (lines[mood] || lines.romantic).join('\n');
-  renderProVideoFrame(videoElapsedSec);
-  document.getElementById('videoStudioStatus').textContent = '🎤 Auto lyrics generate ho gaye hain.';
-});
-
-document.getElementById('videoPhotosInput')?.addEventListener('change', async (e) => {
-  const files = Array.from(e.target.files || []);
-  if (!files.length) return;
-  const loaded = [];
-  for (const f of files.slice(0, 12)) {
-    const dataUrl = await new Promise((res) => {
-      const r = new FileReader();
-      r.onload = () => res(String(r.result || ''));
-      r.readAsDataURL(f);
-    });
-    const img = await new Promise((res) => {
-      const im = new Image();
-      im.onload = () => res(im);
-      im.src = dataUrl;
-    });
-    loaded.push(img);
-  }
-  videoSlideImages = loaded;
-  if (!photoImgObj && loaded[0]) {
-    photoImgObj = loaded[0];
-    renderPhotoCanvas();
-  }
-  renderProVideoFrame(videoElapsedSec);
-  document.getElementById('videoStudioStatus').textContent = `✅ ${loaded.length} photo(s) video timeline mein load ho gayi hain.`;
-});
-
-document.getElementById('videoSourceInput')?.addEventListener('change', (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const vid = document.getElementById('hiddenSourceVideo');
-  const url = URL.createObjectURL(file);
-  vid.src = url;
-  vid.dataset.loaded = '1';
-  vid.onloadeddata = () => {
-    if (Number.isFinite(vid.duration) && vid.duration > 1) {
-      const d = Math.min(30, Math.max(4, Math.round(vid.duration)));
-      document.getElementById('vDur').value = String(d);
-      document.getElementById('vDurVal').textContent = `${d}s`;
-    }
-    renderProVideoFrame(videoElapsedSec);
-    document.getElementById('videoStudioStatus').textContent = `✅ Video clip loaded: ${file.name}`;
-  };
-});
-
-document.getElementById('videoAudioInput')?.addEventListener('change', (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  if (!uploadedAudioEl) uploadedAudioEl = new Audio();
-  uploadedAudioEl.src = URL.createObjectURL(file);
-  uploadedAudioEl.loop = true;
-  uploadedAudioSourceNode = null;
-  document.getElementById('videoStudioStatus').textContent = `🎵 Custom song/audio attached: ${file.name}`;
-});
-
-['vSpeed', 'vDur', 'vGrade', 'vLyricSize', 'vBeatSens'].forEach(id => {
-  document.getElementById(id)?.addEventListener('input', () => {
-    document.getElementById('vSpeedVal').textContent = `${Number(document.getElementById('vSpeed').value).toFixed(1)}x`;
-    document.getElementById('vDurVal').textContent = `${document.getElementById('vDur').value}s`;
-    document.getElementById('vGradeVal').textContent = `${document.getElementById('vGrade').value}%`;
-    document.getElementById('vLyricSizeVal').textContent = `${document.getElementById('vLyricSize').value}px`;
-    document.getElementById('vBeatSensVal').textContent = `${document.getElementById('vBeatSens').value}%`;
-    renderProVideoFrame(videoElapsedSec);
-  });
-});
-
-['videoAspectSelect', 'videoTransitionMode', 'videoEffectPreset', 'lyricsSyncMode', 'lyricsPositionSelect', 'lyricsBoxStyleSelect', 'beatSyncEffectToggle', 'eqBarsToggle', 'eqPositionSelect'].forEach(id => {
-  document.getElementById(id)?.addEventListener('change', () => {
-    if (id === 'videoAspectSelect') applyVideoAspectSize();
-    else renderProVideoFrame(videoElapsedSec);
-  });
-});
-document.getElementById('videoTitleOverlay')?.addEventListener('input', () => renderProVideoFrame(videoElapsedSec));
-document.getElementById('videoLyricsEditor')?.addEventListener('input', () => {
-  lastSpokenLyricIndex = -1;
-  renderProVideoFrame(videoElapsedSec);
-});
-
-document.getElementById('videoScrubRange')?.addEventListener('input', (e) => {
-  const pct = Number(e.target.value) / 100;
-  videoElapsedSec = pct * getVideoDurationSec();
-  renderProVideoFrame(videoElapsedSec);
-});
-
-document.getElementById('recordVideoExportBtn')?.addEventListener('click', () => {
-  const canvas = document.getElementById('proVideoCanvas');
-  if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-    document.getElementById('videoStudioStatus').textContent = 'Is browser/view mein canvas video export supported nahi hai.';
-    return;
-  }
-  stopAnyMicConflict();
-  if (!videoPlaying) playVideoStudio();
-
-  const stream = canvas.captureStream(24);
-  if (beatAudioDest && beatAudioDest.stream) {
-    beatAudioDest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
-  }
-
-  videoChunks = [];
-  const mimeCandidates = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
-  const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
-  const mr = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
-
-  mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) videoChunks.push(ev.data); };
-  mr.onstop = () => {
-    const blob = new Blob(videoChunks, { type: mr.mimeType || 'video/webm' });
-    const url = URL.createObjectURL(blob);
-    const wrap = document.getElementById('videoExportDownloadWrap');
-    wrap.innerHTML = `<div class="list-item"><span>🎥 Exported Video Ready</span><a class="mini-btn" href="${url}" download="altaf-ai-video-${todayKey()}.webm" style="text-decoration:none">⬇ Download .webm</a></div>`;
-    document.getElementById('recordVideoExportBtn').disabled = false;
-    document.getElementById('stopVideoExportBtn').disabled = true;
-    document.getElementById('videoStudioStatus').textContent = '✅ Video export tayaar hai — Download .webm par tap karein.';
-  };
-
-  videoRecorderRef = mr;
-  mr.start();
-  document.getElementById('recordVideoExportBtn').disabled = true;
-  document.getElementById('stopVideoExportBtn').disabled = false;
-  document.getElementById('videoStudioStatus').textContent = '🔴 Video recording chal rahi hai... Stop Export dabayein.';
-});
-
-document.getElementById('stopVideoExportBtn')?.addEventListener('click', () => {
-  if (videoRecorderRef && videoRecorderRef.state !== 'inactive') {
-    videoRecorderRef.stop();
-  }
-});
-
-/* ---------------- EXISTING APP FUNCTIONS ---------------- */
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function triggerHaptic(pattern = 18) {
@@ -2276,7 +1275,7 @@ document.getElementById('permDoctorBtn')?.addEventListener('click', () => {
   triggerHaptic(16);
   document.getElementById('deviceTelemetryBox').textContent = '🛡️ APK Permission & Capability Doctor:\n' + [
     `🎙️ SpeechRecognition: ${SpeechRecognition ? 'Available' : 'N/A'}`,
-    `🔴 MediaRecorder (Voice & Video Export): ${typeof MediaRecorder !== 'undefined' ? 'Available' : 'N/A'}`,
+    `🔴 MediaRecorder (Voice Notes): ${typeof MediaRecorder !== 'undefined' ? 'Available' : 'N/A'}`,
     `📍 Geolocation: ${navigator.geolocation ? 'Available' : 'N/A'}`,
     `📳 Haptic Vibration: ${navigator.vibrate ? 'Available' : 'N/A'}`,
     `☀️ Screen WakeLock: ${'wakeLock' in navigator ? 'Available' : 'N/A'}`,
@@ -2474,9 +1473,6 @@ document.getElementById('wakeLockBtn')?.addEventListener('click', async () => {
 });
 
 const paletteActions = [
-  { label: '⚡ Pic → Auto Video', fn: () => { document.getElementById('proVideoStudioPanel').scrollIntoView({ behavior: 'smooth' }); document.getElementById('oneClickPicToVideoBtn').click(); } },
-  { label: '✨ AI Photo Enhance', fn: () => { document.getElementById('aiPhotoStudioPanel').scrollIntoView({ behavior: 'smooth' }); document.getElementById('autoAiEnhanceBtn').click(); } },
-  { label: '🎤 Auto Lyrics', fn: () => document.getElementById('autoGenerateLyricsBtn').click() },
   { label: '🍅 Pomodoro 25m', fn: () => startCountdownTimer(25, 'Pomodoro Focus Session', 'pomodoro') },
   { label: '💧 +500ml Water', fn: () => document.getElementById('addWater500').click() },
   { label: '🧍 Posture +1', fn: () => document.getElementById('postureCheckBtn').click() },
@@ -2557,7 +1553,6 @@ function applyCustomColor(hex) {
   const root = document.documentElement.style;
   root.setProperty('--cyan', customColor); root.setProperty('--orb-core2', customColor); root.setProperty('--orb-glow', customColor + '77');
   const picker = document.getElementById('customAccentColor'); if (picker) picker.value = customColor;
-  renderProVideoFrame(videoElapsedSec);
 }
 
 function drawOrbVisualizer() {
@@ -2565,14 +1560,14 @@ function drawOrbVisualizer() {
   const ctx = canvas.getContext('2d'); const w = canvas.width; const h = canvas.height; const cx = w / 2; const cy = h / 2;
   const renderFrame = (timeMs) => {
     requestAnimationFrame(renderFrame);
-    if (ecoModeOn && !isListening && !assistantBusy && currentBeatEnergy <= 0.05) { ctx.clearRect(0, 0, w, h); return; }
+    if (ecoModeOn && !isListening && !assistantBusy) { ctx.clearRect(0, 0, w, h); return; }
     ctx.clearRect(0, 0, w, h);
-    const active = isListening || assistantBusy || (videoPlaying && currentBeatEnergy > 0.15);
+    const active = isListening || assistantBusy;
     let energy = isListening
       ? 0.25 + 0.25 * Math.abs(Math.sin(timeMs / 190))
       : assistantBusy
         ? 0.45 + 0.35 * Math.sin(timeMs / 130)
-        : (videoPlaying ? Math.min(0.95, currentBeatEnergy) : 0);
+        : 0;
     const pulseR = 84 + energy * 18;
     ctx.save(); ctx.beginPath();
     const points = ecoModeOn ? 32 : 64;
@@ -3362,9 +2357,12 @@ async function ask(text, isRegen = false) {
         if (meta) {
           const traceBtn = document.createElement('button'); traceBtn.type = 'button'; traceBtn.className = 'feedback-btn'; traceBtn.textContent = '🧠 Why / Steps';
           traceBtn.onclick = () => { if (tb) { tb.textContent = buildTraceSummary(q, reply); tb.style.display = tb.style.display === 'block' ? 'none' : 'block'; } };
-          const pinBtn = document.createElement('button'); pinBtn.type = 'button'; pinBtn.className = 'feedback-btn'; pinBtn.textContent = '★ Pin'; pinBtn.onclick = () => { pinReplyText(reply); pinBtn.textContent = '★ Pinned'; };
-          const goodBtn = document.createElement('button'); goodBtn.type = 'button'; goodBtn.className = 'feedback-btn'; goodBtn.textContent = '👍'; goodBtn.onclick = () => { addLearnedRule(`Pasand aaya: "${reply.slice(0, 75)}"`); goodBtn.textContent = '👍 Saved'; };
-          const fixBtn = document.createElement('button'); fixBtn.type = 'button'; fixBtn.className = 'feedback-btn'; fixBtn.textContent = '👎 Sudharo'; fixBtn.onclick = () => { const hint = prompt('Is jawab mein kya sudhar chahiye?'); if (hint && hint.trim()) addLearnedRule(`Sudhar rule: ${hint.trim()}`); ask(q + (hint && hint.trim() ? ` (Sudhar: ${hint.trim()})` : ' (Aur behtar jawab do)'), true); };
+          const pinBtn = document.createElement('button'); pinBtn.type = 'button'; pinBtn.className = 'feedback-btn'; pinBtn.textContent = '★ Pin';
+          pinBtn.onclick = () => { pinReplyText(reply); pinBtn.textContent = '★ Pinned'; };
+          const goodBtn = document.createElement('button'); goodBtn.type = 'button'; goodBtn.className = 'feedback-btn'; goodBtn.textContent = '👍';
+          goodBtn.onclick = () => { addLearnedRule(`Pasand aaya: "${reply.slice(0, 75)}"`); goodBtn.textContent = '👍 Saved'; };
+          const fixBtn = document.createElement('button'); fixBtn.type = 'button'; fixBtn.className = 'feedback-btn'; fixBtn.textContent = '👎 Sudharo';
+          fixBtn.onclick = () => { const hint = prompt('Is jawab mein kya sudhar chahiye?'); if (hint && hint.trim()) addLearnedRule(`Sudhar rule: ${hint.trim()}`); ask(q + (hint && hint.trim() ? ` (Sudhar: ${hint.trim()})` : ' (Aur behtar jawab do)'), true); };
           meta.appendChild(traceBtn); meta.appendChild(pinBtn); meta.appendChild(goodBtn); meta.appendChild(fixBtn);
         }
       }
@@ -3545,7 +2543,7 @@ document.getElementById('alarmTool').onclick = runAlarmTimer;
 document.getElementById('callTool').onclick = runCallTool;
 document.getElementById('weatherTool').onclick = runWeatherTool;
 document.getElementById('newsTool').onclick = runNewsTool;
-document.getElementById('photoTool').onclick = () => document.getElementById('aiPhotoStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+document.getElementById('matrixJumpTool').onclick = () => document.getElementById('kingMatrixPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
 document.getElementById('gameTool').onclick = openTicTacToe;
 document.getElementById('qTimer5').onclick = () => startCountdownTimer(5, 'Quick 5m Timer');
 document.getElementById('qTimer15').onclick = () => startCountdownTimer(15, 'Quick 15m Timer');
@@ -3636,7 +2634,7 @@ function loadSavedVaults() {
   if (!promptVault.length) promptVault = [{ id: 1, title: 'Daily Reset Plan', prompt: 'Mere aaj ke tasks aur energy ke hisaab se 3 step ka practical plan banao.' }, { id: 2, title: 'Dil Ki Shayari', prompt: 'Ek gehri aur dil chhoo lene wali shayari likho.' }];
 
   if (renderedMessages.length) { chat.innerHTML = ''; for (const m of renderedMessages) renderBubbleNode(m.text, m.who, m.time, false, m.linkUrl, m.sourcePrompt); }
-  else renderBubbleNode('Assalamualaikum! Main ALTAF AI (Artificial King) hoon. AI Photo Edit, Auto Pic→Video + Auto Song + Beat FX + EQ Bars + Auto Lyrics + Voiceover, 110 Matrix aur Smart Studio yahin ready hain.');
+  else renderBubbleNode('Assalamualaikum! Main ALTAF AI (Artificial King) hoon. 110-Feature Matrix aur Smart Studio yahin ready hain.');
 
   const sbEditor = document.getElementById('sandboxEditor'); if (sbEditor) { sbEditor.value = sandboxCode; runSandbox(); }
   renderNotes(); renderMemories(); renderRules(); renderTasks(); renderPinned(); renderCustomShortcuts(); renderMoodAndHabits(); renderVault(); renderHydrationFocusPosture(); renderExpenses(); renderJournalLinksSnippets(); renderShiftLog(); renderParkedThoughts(); renderSnapshots(); renderVoiceNotes(); updateStatsStrip();
@@ -3653,7 +2651,6 @@ document.getElementById('dockMic').onclick = () => { if (isListening || recognit
 document.getElementById('dockSpeaker').onclick = () => { const sp = document.getElementById('speak'); sp.checked = !sp.checked; if (!sp.checked) stopSpeaking(); syncVoiceControlsUI(); saveSettings(); };
 document.getElementById('dockFocus').onclick = () => { const on = document.body.classList.toggle('focus-mode'); document.getElementById('dockFocus').classList.toggle('active-pill', on); };
 document.getElementById('dockChat').onclick = () => chat.scrollIntoView({ behavior: 'smooth', block: 'start' });
-document.getElementById('dockTools').onclick = () => document.getElementById('proVideoStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 orbTrigger.addEventListener('click', () => { if (isListening || recognitionStarting) stopRecognition(); else if (assistantBusy) stopSpeaking(); else startRecognition(); });
 mic.addEventListener('click', () => { if (isListening || recognitionStarting) stopRecognition(); else startRecognition(); });
@@ -3684,9 +2681,7 @@ document.getElementById('clearChat').onclick = () => { stopSpeaking(); history =
 document.getElementById('quickActionsBar').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-action]'); if (!btn) return;
   const action = btn.dataset.action;
-  if (action === 'photojump') document.getElementById('aiPhotoStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  else if (action === 'videojump') document.getElementById('proVideoStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  else if (action === 'websearch') { const q = prompt('Google par kya search karna hai?'); if (q && q.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(q.trim())); }
+  if (action === 'websearch') { const q = prompt('Google par kya search karna hai?'); if (q && q.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(q.trim())); }
   else if (action === 'youtube') openExternal('https://www.youtube.com/');
   else if (action === 'instagram') openExternal('https://www.instagram.com/');
   else if (action === 'time') { const nowStr = 'Abhi time hai ' + new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' }); renderBubbleNode(nowStr); speak(nowStr, null, true); }
@@ -3745,8 +2740,6 @@ loadSavedVaults();
 renderMatrix110();
 checkIncomingShareParams();
 drawOrbVisualizer();
-renderPhotoCanvas();
-applyVideoAspectSize();
 setStatus('Ready');
 if (document.getElementById('autoUpdateToggle')?.checked) setTimeout(() => runAutoUpdateCheck(false), 1200);
 </script>
