@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040b16">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob:; connect-src 'self' https://altaf-ai-backend.khanaltaf47884.workers.dev; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: data:; connect-src 'self' https://altaf-ai-backend.khanaltaf47884.workers.dev https://nominatim.openstreetmap.org; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; upgrade-insecure-requests">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   color-scheme:dark;
   --bg:#040913;
   --bg2:#071526;
-  --panel:#0b1729d9;
+  --panel:#0b1729e6;
   --line:#1f3859;
   --cyan:#38e2ff;
   --blue:#1c8cff;
@@ -24,8 +24,8 @@
   --orb-core2:#2fd8ff;
   --orb-core3:#1069c7;
   --orb-glow:#28d7ff77;
-  --muted:#8fa9c9;
-  --white:#eef6ff;
+  --muted:#95b0d0;
+  --white:#f1f8ff;
   --ok:#6ef7c2;
   --warn:#ffd166;
   --msg-fs:15px;
@@ -42,10 +42,11 @@ body.stealth-blur .secret-item{filter:blur(6px);user-select:none;}
 body.apk-eco-mode .orb-core::before,body.apk-eco-mode .ring-outer{animation:none !important;}
 
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:radial-gradient(circle at 50% 24%, #0b2946 0%, #050d1a 52%, #030710 100%);
-  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  background:radial-gradient(circle at 50% 18%, #0d2e4e 0%, #050d1a 54%, #030710 100%);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   color:var(--white);
   min-height:100vh;
   overflow-x:hidden;
@@ -54,7 +55,7 @@ body{
   max-width:940px;
   min-height:100vh;
   margin:auto;
-  padding:0 14px calc(30px + env(safe-area-inset-bottom));
+  padding:0 14px calc(32px + env(safe-area-inset-bottom));
   display:flex;
   flex-direction:column;
 }
@@ -63,54 +64,57 @@ body.focus-mode .hero,body.focus-mode .actions,body.focus-mode .preset-row,body.
 body.focus-mode .prompt-chips,body.focus-mode .chat-search-bar,body.focus-mode .stats-strip,body.focus-mode #chat,
 body.focus-mode .settings,body.focus-mode .panel,body.focus-mode .smart-tools,body.focus-mode .notes-panel,
 body.focus-mode .privacy-card,body.focus-mode > .wrap > .note{display:none !important;}
-body.focus-mode .orb-stage{min-height:76vh;justify-content:center;}
+body.focus-mode .orb-stage{min-height:74vh;justify-content:center;}
 
 header{
-  position:sticky;top:0;z-index:8;
+  position:sticky;top:0;z-index:12;
   display:flex;align-items:center;gap:10px;
   margin:0 -14px;padding:11px 14px;
-  background:#040b16e6;backdrop-filter:blur(16px);
-  border-bottom:1px solid #162b47;
+  background:#040c18e8;backdrop-filter:blur(16px);
+  border-bottom:1px solid #1b3454;
 }
 .logo{
-  width:38px;height:38px;border-radius:13px;
-  background:radial-gradient(circle at 35% 30%, var(--orb-core1), var(--orb-core3) 70%, #0c2342);
+  width:40px;height:40px;border-radius:14px;flex-shrink:0;
+  background:radial-gradient(circle at 35% 30%, var(--orb-core1), var(--orb-core3) 72%, #0c2342);
   display:grid;place-items:center;
   border:1px solid #6aeaff88;font-size:19px;color:#031221;font-weight:900;
   box-shadow:0 0 22px var(--orb-glow);
 }
 h1{font-size:17px;margin:0;letter-spacing:.6px}
-header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
+header p{margin:2px 0 0;color:var(--muted);font-size:10.5px;letter-spacing:.25px}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:7px}
 .status{
   color:var(--ok);font-size:11px;font-weight:700;
-  white-space:nowrap;padding:5px 9px;border-radius:999px;
-  background:#0c2233;border:1px solid #1e4b5c;
+  white-space:nowrap;padding:5px 10px;border-radius:999px;
+  background:#0b2336;border:1px solid #205264;
 }
 .hdr-pill-btn{
-  border:1px solid #2b4f7a;background:#0d2038;color:#dff2ff;
-  border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
+  border:1px solid #2b4f7a;background:#0d2038;color:#e4f4ff;
+  border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:transform .12s ease, border-color .15s ease;
 }
+.hdr-pill-btn:active{transform:scale(.97)}
 
 .orb-stage{
   margin:14px 0 10px;
-  padding:16px 12px 18px;
+  padding:18px 14px 20px;
   border-radius:26px;
-  background:linear-gradient(180deg, #07192d99 0%, #050f1d99 100%);
-  border:1px solid #1b3656;
-  box-shadow:inset 0 0 40px #0d3b6633, 0 14px 36px #00000088;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
+  background:linear-gradient(180deg, #081c33b8 0%, #051020c4 100%);
+  border:1px solid #213f63;
+  box-shadow:inset 0 0 42px #0f42732e, 0 16px 38px #0000008c;
+  display:flex;flex-direction:column;align-items:center;gap:11px;
 }
 .top-pill{
-  width:100%;max-width:540px;
+  width:100%;max-width:580px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:8px 14px;border-radius:999px;
-  background:#091729;border:1px solid #244369;
-  font-size:12px;color:#d6e9ff;flex-wrap:wrap;
+  background:#0a192e;border:1px solid #274970;
+  font-size:12px;color:#dceeff;flex-wrap:wrap;
 }
-.top-pill .live-transcript{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:120px}
+.top-pill .live-transcript{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:140px}
 .theme-dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.theme-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #ffffff88;cursor:pointer;padding:0}
+.theme-dot{width:17px;height:17px;border-radius:50%;border:1.5px solid #ffffff99;cursor:pointer;padding:0;transition:transform .14s ease}
+.theme-dot:hover{transform:scale(1.12)}
 .color-pick-mini{width:22px;height:18px;border:0;background:transparent;cursor:pointer;padding:0}
 
 .orb-arena{position:relative;width:244px;height:244px;display:grid;place-items:center;margin:4px 0}
@@ -138,15 +142,18 @@ header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
   opacity:.55;animation:spinReverse 7s linear infinite;filter:blur(6px);
 }
 .orb-inner-btn{
-  position:relative;z-index:3;width:62px;height:62px;border-radius:50%;
-  background:#07192dcc;border:1.5px solid #86efff99;color:#e9fbff;font-size:22px;
-  display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px #00000066;
+  position:relative;z-index:3;width:64px;height:64px;border-radius:50%;
+  background:#07192dd9;border:1.5px solid #86efffad;color:#effcff;font-size:22px;
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 22px #00000073;
+  transition:transform .12s ease;
 }
+.orb-inner-btn:active{transform:scale(.94)}
 .orb-stage.is-active .ring-outer{opacity:1;animation:spinSlow 8s linear infinite}
 
-.companion-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-.companion-title{font-size:22px;font-weight:800;letter-spacing:2.5px;color:#e7f6ff;text-transform:uppercase}
-.edit-name-btn{background:#0d213a;border:1px solid #284b75;color:#9cc8f5;border-radius:8px;padding:3px 7px;font-size:11px;cursor:pointer}
+.companion-title-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
+.companion-title{font-size:22px;font-weight:800;letter-spacing:2.4px;color:#ecf8ff;text-transform:uppercase}
+.edit-name-btn{background:#0e233e;border:1px solid #2b507c;color:#b4d8fc;border-radius:9px;padding:4px 8px;font-size:11px;cursor:pointer;transition:background .15s ease}
+.edit-name-btn:hover{background:#153359}
 .companion-sub{font-size:12px;color:var(--cyan);display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
 .wave-bars{display:inline-flex;align-items:center;gap:3px;height:16px}
 .wave-bars i{display:block;width:3px;height:6px;border-radius:99px;background:var(--cyan);transition:height .2s ease}
@@ -156,41 +163,30 @@ header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
 .orb-stage.is-active .wave-bars i:nth-child(4){animation-delay:.45s}
 .orb-stage.is-active .wave-bars i:nth-child(5){animation-delay:.6s}
 
-.dock-row{width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:4px}
+.dock-row{width:100%;max-width:500px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
 .dock-btn{
-  border:1px solid #254368;border-radius:16px;background:#0a182b;color:#dceeff;
-  padding:9px 4px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
+  border:1px solid #274870;border-radius:16px;background:#0b1b30;color:#e3f1ff;
+  padding:10px 6px;font-size:11.5px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
+  transition:all .15s ease;
 }
 .dock-btn span{font-size:16px}
-.dock-btn.active-pill{border-color:var(--cyan);background:#0f2842;color:#ffffff;box-shadow:0 0 14px #2cd9ff2b}
+.dock-btn.active-pill{border-color:var(--cyan);background:#102c49;color:#ffffff;box-shadow:0 0 16px #2cd9ff2e}
 
 .protocol-banner{
-  width:100%;max-width:680px;padding:9px 13px;border-radius:14px;
-  background:#0a1c33;border:1px solid #2d5988;font-size:11px;color:#dff2ff;line-height:1.45;
+  width:100%;max-width:700px;padding:10px 14px;border-radius:15px;
+  background:#0a1e37;border:1px solid #2d5c8e;font-size:11.5px;color:#e3f3ff;line-height:1.45;
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 .protocol-banner strong{color:var(--warn)}
 
-.connector-card{
-  width:100%;max-width:680px;padding:11px 13px;border-radius:16px;
-  background:#091c2e;border:1px solid #236888;font-size:12px;color:#dcf4ff;line-height:1.5;
+.connector-card,.jaanu-card,.jaan-card{
+  width:100%;max-width:700px;padding:12px 14px;border-radius:16px;font-size:12px;line-height:1.5;
   display:flex;flex-direction:column;gap:8px;
 }
-.connector-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-
-.jaanu-card{
-  width:100%;max-width:680px;padding:11px 13px;border-radius:16px;
-  background:#1c0d1f;border:1px solid #7d2d57;font-size:12px;color:#ffe6f0;line-height:1.5;
-  display:flex;flex-direction:column;gap:8px;
-}
-.jaanu-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-
-.jaan-card{
-  width:100%;max-width:680px;padding:11px 13px;border-radius:16px;
-  background:#260a16;border:1px solid #a81c4c;font-size:12px;color:#ffd9e6;line-height:1.5;
-  display:flex;flex-direction:column;gap:8px;
-}
-.jaan-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.connector-card{background:#091e32;border:1px solid #246c8e;color:#e1f5ff}
+.jaanu-card{background:#1c0d1f;border:1px solid #83305c;color:#ffe8f1}
+.jaan-card{background:#260a16;border:1px solid #ad1f50;color:#ffdce8}
+.connector-card-top,.jaanu-card-top,.jaan-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 @keyframes spinReverse{to{transform:rotate(-360deg)}}
@@ -202,32 +198,33 @@ header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
 
 .preset-row{order:1;display:flex;gap:7px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
 .preset-row::-webkit-scrollbar{display:none}
-.preset-chip{border:1px solid #29466b;background:#091729;color:#cfe7ff;border-radius:999px;padding:6px 12px;font-size:11px;white-space:nowrap;cursor:pointer}
-.preset-chip.active-preset{border-color:var(--cyan);background:#102944;color:#ffffff;font-weight:700}
+.preset-chip{border:1px solid #2a4970;background:#0a192d;color:#d6eaff;border-radius:999px;padding:7px 13px;font-size:11.5px;white-space:nowrap;cursor:pointer}
+.preset-chip.active-preset{border-color:var(--cyan);background:#112c49;color:#ffffff;font-weight:700}
 
 .actions{order:2;display:flex;overflow-x:auto;gap:8px;margin:2px 0 8px;padding:2px 0 4px;scrollbar-width:none}
 .actions::-webkit-scrollbar{display:none}
-.quick{border:1px solid var(--line);border-radius:999px;background:#0e1c30;color:#dceaff;padding:8px 13px;font-size:12px;min-height:38px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.quick{border:1px solid var(--line);border-radius:999px;background:#0f1e34;color:#e1eeff;padding:8px 13px;font-size:12px;min-height:38px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
 .quick span{font-size:14px}
 
 .assistant-tools{order:2;display:flex;gap:7px;flex-wrap:wrap;margin:0 0 8px}
-.assistant-tools button,.prompt-chips button,.mini-btn{border:1px solid #263e5e;background:#0d1a2d;color:#cbd9ee;border-radius:12px;padding:7px 11px;font-size:12px;cursor:pointer}
+.assistant-tools button,.prompt-chips button,.mini-btn{border:1px solid #284263;background:#0e1c31;color:#d4e3f7;border-radius:12px;padding:7px 11px;font-size:12px;cursor:pointer;transition:background .15s ease, border-color .15s ease}
+.assistant-tools button:hover,.prompt-chips button:hover,.mini-btn:hover{border-color:#4470a3;background:#142845}
 .prompt-chips{order:2;display:flex;gap:7px;overflow-x:auto;white-space:nowrap;padding:0 0 8px;scrollbar-width:none}
 .prompt-chips::-webkit-scrollbar{display:none}
-.prompt-chips button{border-radius:999px;background:#0a1626}
+.prompt-chips button{border-radius:999px;background:#0a1728}
 
 .chat-search-bar{order:2;display:flex;gap:8px;margin:0 0 8px}
-.chat-search-bar input{flex:1;min-width:0;background:#0a1525;border:1px solid #203552;border-radius:12px;color:var(--white);padding:8px 12px;font-size:12px;outline:none}
+.chat-search-bar input{flex:1;min-width:0;background:#0a1627;border:1px solid #213857;border-radius:12px;color:var(--white);padding:9px 12px;font-size:12.5px;outline:none}
 .chat-search-bar input:focus{border-color:var(--cyan)}
 
 .stats-strip{
-  order:2;display:flex;gap:8px;flex-wrap:wrap;
-  padding:7px 11px;margin:0 0 8px;border-radius:12px;background:#081424;border:1px solid #1a3250;
-  font-size:11px;color:#9fc1e6;
+  order:2;display:flex;gap:8px 12px;flex-wrap:wrap;
+  padding:8px 12px;margin:0 0 8px;border-radius:13px;background:#091628;border:1px solid #1d3759;
+  font-size:11px;color:#a8c8ec;
 }
 .stats-strip span strong{color:var(--cyan)}
 
-.cmd-palette{order:2;display:none;margin:0 0 8px;padding:10px 12px;border-radius:14px;background:#09172b;border:1px solid var(--cyan)}
+.cmd-palette{order:2;display:none;margin:0 0 8px;padding:11px 12px;border-radius:15px;background:#09182d;border:1px solid var(--cyan)}
 .cmd-palette-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 
 .undo-banner{order:2;display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;margin:0 0 8px;border-radius:12px;background:#152236;border:1px solid #355882;font-size:12px;color:#e6f2ff}
@@ -235,36 +232,45 @@ header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
 .share-catch-box{order:2;display:none;margin:0 0 8px;padding:10px 12px;border-radius:14px;background:#0b1c30;border:1px solid #2a557c;font-size:12px;color:#d9eeff}
 .share-catch-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 
-#chat{order:3;flex:1;min-height:34vh;overflow-y:auto;padding:8px 2px 16px;display:flex;flex-direction:column;gap:14px}
+#chat{
+  order:3;flex:1;min-height:34vh;max-height:58vh;overflow-y:auto;
+  padding:10px 6px 16px;display:flex;flex-direction:column;gap:14px;
+  border-radius:18px;background:#06112080;border:1px solid #152944;
+}
 .msg-wrap{display:flex;flex-direction:column;gap:5px;max-width:92%}
 .msg-wrap.hidden-match{display:none}
 .msg-wrap.bot{align-self:flex-start}
 .msg-wrap.user{align-self:flex-end}
 .msg{padding:13px 15px;border-radius:19px;font-size:var(--msg-fs);line-height:1.58;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg-wrap.bot .msg{background:#0e1b2e;border:1px solid #243b59;border-bottom-left-radius:7px}
-.msg-wrap.user .msg{background:#123c61;border:1px solid #245d8c;border-bottom-right-radius:7px}
+.msg-wrap.bot .msg{background:#0f1d32;border:1px solid #264061;border-bottom-left-radius:7px}
+.msg-wrap.user .msg{background:#123e65;border:1px solid #276396;border-bottom-right-radius:7px}
 .msg a{color:var(--cyan);font-weight:600}
-.msg-meta{font-size:10px;color:#7e95b5;padding:0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg-meta{font-size:10.5px;color:#89a1c2;padding:0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .msg-wrap.user .msg-meta{justify-content:flex-end}
-.feedback-btn{background:transparent;border:0;color:#8fa7c7;font-size:11px;cursor:pointer;padding:1px 4px;border-radius:6px}
+.feedback-btn{background:transparent;border:0;color:#95afd1;font-size:11px;cursor:pointer;padding:2px 5px;border-radius:6px}
 .feedback-btn:hover{color:var(--white);background:#172942}
-.trace-box{display:none;padding:8px 11px;border-radius:11px;background:#081322;border:1px dashed #25456d;font-size:11px;color:#a8c6ea;line-height:1.5}
+.trace-box{display:none;padding:8px 11px;border-radius:11px;background:#081322;border:1px dashed #25456d;font-size:11px;color:#b2cef0;line-height:1.5;white-space:pre-line}
 .followup-row{display:flex;gap:6px;flex-wrap:wrap;padding:0 4px}
-.followup-chip{background:#0a182b;border:1px solid #254166;color:#9ed2ff;border-radius:999px;padding:4px 10px;font-size:11px;cursor:pointer}
+.followup-chip{background:#0a192d;border:1px solid #26446b;color:#a8d8ff;border-radius:999px;padding:4px 10px;font-size:11px;cursor:pointer}
 
-.composer{order:4;position:sticky;bottom:0;z-index:5;display:flex;gap:8px;margin:8px -2px 0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#04091300,#040913 24%)}
-.composer input,.searchrow input,.note-row input,.memory-row input,textarea.pro-box{min-width:0;flex:1;background:#0e1b2d;border:1px solid #294263;border-radius:26px;color:var(--white);padding:14px 16px;font-size:15px;outline:none}
+.composer{
+  order:4;position:sticky;bottom:0;z-index:10;display:flex;gap:8px;
+  margin:8px -2px 0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#04091300,#040913 28%);
+}
+.composer input,.searchrow input,.note-row input,.memory-row input,textarea.pro-box{min-width:0;flex:1;background:#0e1d31;border:1px solid #2b4669;border-radius:26px;color:var(--white);padding:14px 16px;font-size:15px;outline:none}
 textarea.pro-box{border-radius:14px;width:100%;min-height:74px;font-family:inherit;font-size:13px;padding:10px 12px;resize:vertical}
 .composer input:focus,.searchrow input:focus,.note-row input:focus,.memory-row input:focus,textarea.pro-box:focus,select:focus{border-color:var(--cyan)}
-.btn{border:0;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#02101e;font-weight:700;min-width:50px;width:50px;height:50px;padding:0;font-size:17px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.btn{border:0;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#02101e;font-weight:700;min-width:50px;width:50px;height:50px;padding:0;font-size:17px;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:transform .12s ease}
+.btn:active{transform:scale(.95)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.secondary{background:#12233b;color:#d9f5ff;border:1px solid #2f4d73}
-.btn.listening-btn{background:#5c1624;color:#ffd6de;border-color:#ff6b88}
+.btn.secondary{background:#12253e;color:#e1f7ff;border:1px solid #32527a}
+.btn.listening-btn{background:#661626;color:#ffe0e6;border-color:#ff6b88;box-shadow:0 0 16px #ff4d7955}
 
-.settings{order:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 2px 12px;padding:11px 13px;border:1px solid #1c314d;border-radius:15px;background:var(--panel)}
+.settings{order:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 2px 12px;padding:12px 14px;border:1px solid #1e3554;border-radius:16px;background:var(--panel)}
 .settings label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .settings input[type="range"]{width:84px;accent-color:var(--cyan)}
-select{background:#10233c;color:var(--white);border:1px solid var(--line);padding:6px 9px;border-radius:9px;font-size:12px}
+select{background:#102540;color:var(--white);border:1px solid var(--line);padding:6px 10px;border-radius:9px;font-size:12px}
 
 .panel,.smart-tools,.notes-panel{order:6;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
 .panel h3,.smart-tools h3,.notes-panel h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -275,49 +281,49 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 .media-buttons button{flex:1;min-width:120px;border-radius:13px;height:auto;padding:10px 12px;font-size:13px}
 #playerWrap{display:none;margin-top:12px;aspect-ratio:16/9;background:#02060b;border-radius:12px;overflow:hidden}
 #player{width:100%;height:100%;border:0}
-#locText{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere}
+#locText{font-size:12px;color:#cfe0f5;margin-top:9px;overflow-wrap:anywhere}
 #locText a{color:var(--cyan)}
 
 .smart-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.smart-grid button{border:1px solid #263e5e;background:#0e1c30;color:#dceaff;border-radius:13px;padding:11px 5px;font-size:11px;min-height:62px;cursor:pointer}
+.smart-grid button{border:1px solid #284263;background:#0f1e34;color:#e2eeff;border-radius:13px;padding:11px 5px;font-size:11.5px;min-height:62px;cursor:pointer}
 .smart-grid span{display:block;font-size:19px;margin-bottom:4px}
-.smart-result{font-size:12px;color:#c7d9ee;margin-top:9px;overflow-wrap:anywhere;white-space:pre-line}
+.smart-result{font-size:12px;color:#cfe0f5;margin-top:9px;overflow-wrap:anywhere;white-space:pre-line}
 .timer-bar{margin-top:8px;padding:8px 10px;border-radius:11px;background:#0e1b2e;border:1px solid #254063;display:none;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--warn)}
 
 .mood-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
-.mood-btn{border:1px solid #29466b;background:#0b192d;color:#d6e9ff;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
-.mood-btn.selected{border-color:var(--cyan);background:#122e4c;color:#ffffff;font-weight:700}
+.mood-btn{border:1px solid #2a4970;background:#0b1a2f;color:#dceeff;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}
+.mood-btn.selected{border-color:var(--cyan);background:#123050;color:#ffffff;font-weight:700}
 .habit-bar{height:8px;border-radius:999px;background:#0b1829;border:1px solid #20395a;overflow:hidden;margin:8px 0}
 .habit-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .25s ease}
 
 .list-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#0e1c30;border:1px solid #223857;font-size:13px}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#0f1e34;border:1px solid #233c5e;font-size:13px}
 .list-item span{overflow-wrap:anywhere;flex:1;white-space:pre-line}
 .list-item.done-item span{text-decoration:line-through;opacity:.6}
 .item-actions{display:flex;gap:6px;flex-shrink:0}
 .item-actions button{padding:5px 8px;font-size:11px;border-radius:8px}
 
 .matrix-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-.matrix-card{padding:9px 11px;border-radius:12px;background:#091526;border:1px solid #20395a;font-size:12px;line-height:1.4}
-.badge-pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;margin-left:6px}
+.matrix-card{padding:10px 12px;border-radius:12px;background:#091628;border:1px solid #213c5e;font-size:12px;line-height:1.45}
+.badge-pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;margin-left:6px;white-space:nowrap}
 .badge-active{background:#0c2d24;color:var(--ok);border:1px solid #1d6650}
 .badge-ai{background:#0e2442;color:var(--cyan);border:1px solid #25558c}
 .badge-bridge{background:#29200b;color:var(--warn);border:1px solid #6e5318}
 
-.mini-game-box{margin-top:10px;padding:12px;border-radius:14px;background:#091424;border:1px solid #213a5c;display:none;flex-direction:column;align-items:center;gap:10px}
+.mini-game-box{margin-top:10px;padding:12px;border-radius:14px;background:#091526;border:1px solid #223d61;display:none;flex-direction:column;align-items:center;gap:10px}
 .ttt-grid{display:grid;grid-template-columns:repeat(3,64px);gap:6px}
-.ttt-cell{width:64px;height:64px;border-radius:12px;background:#0e1e36;border:1px solid #2a4a73;color:var(--cyan);font-size:24px;font-weight:800;cursor:pointer}
+.ttt-cell{width:64px;height:64px;border-radius:12px;background:#0e1f38;border:1px solid #2c4e7a;color:var(--cyan);font-size:24px;font-weight:800;cursor:pointer}
 .reflex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:300px}
-.reflex-pad{height:52px;border-radius:12px;background:#0e1e36;border:1px solid #2a4a73;color:var(--white);font-weight:800;font-size:15px;cursor:pointer}
+.reflex-pad{height:52px;border-radius:12px;background:#0e1f38;border:1px solid #2c4e7a;color:var(--white);font-weight:800;font-size:15px;cursor:pointer}
 .reflex-pad.lit{background:var(--cyan);color:#04101d;border-color:var(--cyan)}
 
-.cmd-guide{margin-top:10px;padding:10px 12px;border-radius:12px;background:#091526;border:1px solid #20395a;font-size:12px;color:#c8ddf7;line-height:1.6;display:none}
-.out-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:#091526;border:1px solid #213d61;font-size:12px;color:#dceeff;line-height:1.55;white-space:pre-line}
+.cmd-guide{margin-top:10px;padding:10px 12px;border-radius:12px;background:#091628;border:1px solid #213c5e;font-size:12px;color:#cee2fa;line-height:1.6;display:none}
+.out-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:#091628;border:1px solid #223f64;font-size:12px;color:#e2f1ff;line-height:1.55;white-space:pre-line}
 
-.privacy-card{order:8;margin:14px 0 4px;padding:10px 12px;border:1px solid #1b304c;border-radius:14px;background:#0a1525;color:#b8c9e2;font-size:11px;line-height:1.5}
+.privacy-card{order:8;margin:14px 0 4px;padding:11px 13px;border:1px solid #1e3554;border-radius:14px;background:#0a1627;color:#c2d2ea;font-size:11.5px;line-height:1.55}
 .privacy-card strong{color:#65e1ff}
 .privacy-card .privacy-title{font-size:12px;font-weight:800;margin-bottom:3px;color:var(--white)}
-.note{font-size:11px;color:#8195b5;text-align:center;margin-top:12px;line-height:1.5}
+.note{font-size:11px;color:#899fc0;text-align:center;margin-top:12px;line-height:1.5}
 
 @media(max-width:600px){.matrix-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.smart-grid{grid-template-columns:repeat(2,1fr)}.orb-arena{width:222px;height:222px}.orb-core{width:146px;height:146px}}
@@ -375,7 +381,8 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
     <div class="companion-sub">
       <span id="orbSubText">Bol kar har connected kaam karwayein</span>
-      <span id="micMeterBadge" style="padding:2px 7px;border-radius:999px;background:#0a1e33;border:1px solid #264c73;font-size:10px;color:#9ed8ff">Mic: Ready</span>
+      <span id="micMeterBadge" style="padding:2px 8px;border-radius:999px;background:#0a1e33;border:1px solid #264c73;font-size:10px;color:#9ed8ff">Mic: Ready</span>
+      <span id="autoVoiceBadge" style="padding:2px 8px;border-radius:999px;background:#0a1e33;border:1px solid #264c73;font-size:10px;color:#b8d7f5">Auto Loop: OFF</span>
       <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </div>
 
@@ -987,36 +994,36 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 <script>
 const BACKEND_URL = 'https://altaf-ai-backend.khanaltaf47884.workers.dev';
 const STORAGE_KEYS = {
-  history: 'altaf_ai_history_v14',
-  messages: 'altaf_ai_messages_v14',
-  settings: 'altaf_ai_settings_v14',
-  notes: 'altaf_ai_notes_v14',
-  memories: 'altaf_ai_memories_v14',
-  rules: 'altaf_ai_rules_v14',
-  tasks: 'altaf_ai_tasks_v14',
-  pinned: 'altaf_ai_pinned_v14',
-  shortcuts: 'altaf_ai_shortcuts_v14',
-  habits: 'altaf_ai_habits_v14',
-  mood: 'altaf_ai_mood_v14',
-  vault: 'altaf_ai_vault_v14',
-  water: 'altaf_ai_water_v14',
-  topFocus: 'altaf_ai_topfocus_v14',
-  posture: 'altaf_ai_posture_v14',
-  expenses: 'altaf_ai_expenses_v14',
-  budget: 'altaf_ai_budget_v14',
-  journal: 'altaf_ai_journal_v14',
-  links: 'altaf_ai_links_v14',
-  snippets: 'altaf_ai_snippets_v14',
-  streak: 'altaf_ai_streak_v14',
-  lastDay: 'altaf_ai_lastday_v14',
-  calcMem: 'altaf_ai_calcmem_v14',
-  shiftLogs: 'altaf_ai_shiftlogs_v14',
-  parked: 'altaf_ai_parked_v14',
-  snapshots: 'altaf_ai_snapshots_v14',
-  sandbox: 'altaf_ai_sandbox_v14',
-  pinCode: 'altaf_ai_pin_v14',
-  pomodoros: 'altaf_ai_pomodoros_v14',
-  voiceNotes: 'altaf_ai_voicenotes_v14'
+  history: 'altaf_ai_history_v15',
+  messages: 'altaf_ai_messages_v15',
+  settings: 'altaf_ai_settings_v15',
+  notes: 'altaf_ai_notes_v15',
+  memories: 'altaf_ai_memories_v15',
+  rules: 'altaf_ai_rules_v15',
+  tasks: 'altaf_ai_tasks_v15',
+  pinned: 'altaf_ai_pinned_v15',
+  shortcuts: 'altaf_ai_shortcuts_v15',
+  habits: 'altaf_ai_habits_v15',
+  mood: 'altaf_ai_mood_v15',
+  vault: 'altaf_ai_vault_v15',
+  water: 'altaf_ai_water_v15',
+  topFocus: 'altaf_ai_topfocus_v15',
+  posture: 'altaf_ai_posture_v15',
+  expenses: 'altaf_ai_expenses_v15',
+  budget: 'altaf_ai_budget_v15',
+  journal: 'altaf_ai_journal_v15',
+  links: 'altaf_ai_links_v15',
+  snippets: 'altaf_ai_snippets_v15',
+  streak: 'altaf_ai_streak_v15',
+  lastDay: 'altaf_ai_lastday_v15',
+  calcMem: 'altaf_ai_calcmem_v15',
+  shiftLogs: 'altaf_ai_shiftlogs_v15',
+  parked: 'altaf_ai_parked_v15',
+  snapshots: 'altaf_ai_snapshots_v15',
+  sandbox: 'altaf_ai_sandbox_v15',
+  pinCode: 'altaf_ai_pin_v15',
+  pomodoros: 'altaf_ai_pomodoros_v15',
+  voiceNotes: 'altaf_ai_voicenotes_v15'
 };
 
 const FEATURES_110 = [
@@ -1215,6 +1222,7 @@ let manualStop = true;
 let assistantBusy = false;
 let speechCancelled = false;
 let audioUnlocked = false;
+let autoListenTimer = null;
 let lastCoords = null;
 let lastUserLanguage = 'hi';
 let lastUserPrompt = '';
@@ -1283,7 +1291,7 @@ const jaanMoodBank = [
 
 const jaanUltiBank = [
   '😈 "Jaisi karni waisi bharni, jaan! Ulti-seedhi baat karega toh main bhi full ulti-seedhi aur bindass mode mein aa jaungi—kya ukhad lega?"',
-  '🔥 "Chal be/yaar, full masti aur ulti-seedhi baaton ka license on hai—jaisa tu bolega, waise hi kaanch tod jawab milega!"'
+  '🔥 "Chal yaar, full masti aur ulti-seedhi baaton ka license on hai—jaisa tu bolega, waise hi kaanch tod jawab milega!"'
 ];
 
 const jaanRomanticBank = [
@@ -1330,29 +1338,47 @@ function syncCompanionModesUI() {
 function setJaanuMode(enable, announce = false) {
   jaanuModeOn = Boolean(enable);
   if (jaanuModeOn) {
-    jaanModeOn = false; activePreset = 'jaanu';
+    jaanModeOn = false;
+    activePreset = 'jaanu';
     document.getElementById('emotionMode').value = 'jealous_playful';
     document.getElementById('voice').value = 'female';
     document.getElementById('voicePitch').value = '1.16';
-  } else if (activePreset === 'jaanu') activePreset = 'companion';
-  syncCompanionModesUI(); applyBranding(); updateHeaderSubtitle(); saveSettings();
+  } else if (activePreset === 'jaanu') {
+    activePreset = 'companion';
+  }
+  syncCompanionModesUI();
+  applyBranding();
+  updateHeaderSubtitle();
+  saveSettings();
   if (announce) {
-    const line = jaanuModeOn ? '💗 Hmph! Jaanu Girl Mode ON ho gaya hai! Ab thode nakhre aur pyara gussa bhi chalega... boliye jaanu, kaise ho?' : 'Jaanu Girl Mode OFF kar diya gaya hai.';
-    renderBubbleNode(line); speak(line, null, true);
+    const line = jaanuModeOn
+      ? '💗 Hmph! Jaanu Girl Mode ON ho gaya hai! Ab thode nakhre aur pyara gussa bhi chalega... boliye jaanu, kaise ho?'
+      : 'Jaanu Girl Mode OFF kar diya gaya hai.';
+    renderBubbleNode(line);
+    speak(line, null, true);
   }
 }
 
 function setJaanMode(enable, announce = false) {
   jaanModeOn = Boolean(enable);
   if (jaanModeOn) {
-    jaanuModeOn = false; activePreset = 'jaan';
+    jaanuModeOn = false;
+    activePreset = 'jaan';
     document.getElementById('emotionMode').value = 'lively_friend';
     document.getElementById('voicePitch').value = '1.10';
-  } else if (activePreset === 'jaan') activePreset = 'companion';
-  syncCompanionModesUI(); applyBranding(); updateHeaderSubtitle(); saveSettings();
+  } else if (activePreset === 'jaan') {
+    activePreset = 'companion';
+  }
+  syncCompanionModesUI();
+  applyBranding();
+  updateHeaderSubtitle();
+  saveSettings();
   if (announce) {
-    const line = jaanModeOn ? '🔥 JAAN MODE ON! Ab sexy baatein, mood-wali vibe, ladai, mast romance aur jaisi ulti-seedhi ya gaali/slang baat karega waise hi jawab milega—bol jaan, kya scene hai?' : 'Jaan Mode OFF kar diya gaya hai.';
-    renderBubbleNode(line); speak(line, null, true);
+    const line = jaanModeOn
+      ? '🔥 JAAN MODE ON! Ab sexy baatein, mood-wali vibe, ladai, mast romance aur jaisi ulti-seedhi ya gaali/slang baat karega waise hi jawab milega—bol jaan, kya scene hai?'
+      : 'Jaan Mode OFF kar diya gaya hai.';
+    renderBubbleNode(line);
+    speak(line, null, true);
   }
 }
 
@@ -1380,7 +1406,10 @@ function updateNetworkBadge() {
   el.style.color = label === 'Offline' ? 'var(--warn)' : 'var(--ok)';
 }
 
-window.addEventListener('online', updateNetworkBadge);
+window.addEventListener('online', () => {
+  updateNetworkBadge();
+  if (document.getElementById('autoListen')?.checked && !manualStop) scheduleAutoListen(800);
+});
 window.addEventListener('offline', updateNetworkBadge);
 if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener('change', updateNetworkBadge);
 
@@ -1619,12 +1648,18 @@ document.getElementById('recordVoiceNoteBtn')?.addEventListener('click', async (
       const durSec = Math.max(1, Math.round((Date.now() - recStart) / 1000));
       const reader = new FileReader();
       reader.onload = () => {
-        voiceNotes.unshift({ id: Date.now(), time: nowTimeLabel(), durationSec: durSec, dataUrl: String(reader.result || '') });
-        voiceNotes = voiceNotes.slice(0, 12); try { localStorage.setItem(STORAGE_KEYS.voiceNotes, JSON.stringify(voiceNotes)); } catch (e) {} renderVoiceNotes();
+        const nextList = [{ id: Date.now(), time: nowTimeLabel(), durationSec: durSec, dataUrl: String(reader.result || '') }, ...voiceNotes].slice(0, 6);
+        try {
+          localStorage.setItem(STORAGE_KEYS.voiceNotes, JSON.stringify(nextList));
+          voiceNotes = nextList;
+          renderVoiceNotes();
+          document.getElementById('deviceTelemetryBox').textContent = `✅ Voice note save ho gaya (${durSec}s).`;
+        } catch (e) {
+          document.getElementById('deviceTelemetryBox').textContent = `⚠️ Recording (${durSec}s) bani, par browser storage full hone se save nahi ho saki.`;
+        }
       };
       reader.readAsDataURL(blob);
       document.getElementById('recordVoiceNoteBtn').disabled = false; document.getElementById('stopVoiceNoteBtn').disabled = true;
-      document.getElementById('deviceTelemetryBox').textContent = `✅ Voice note save ho gaya (${durSec}s).`;
     };
     mediaRecorderRef = mr; mr.start(); triggerHaptic(22);
     document.getElementById('recordVoiceNoteBtn').disabled = true; document.getElementById('stopVoiceNoteBtn').disabled = false;
@@ -1690,7 +1725,10 @@ function toggleCommandPalette(forceShow = null) {
 document.getElementById('cmdPaletteToggle')?.addEventListener('click', () => toggleCommandPalette());
 document.getElementById('closeCmdPalette')?.addEventListener('click', () => toggleCommandPalette(false));
 document.getElementById('cmdPaletteInput')?.addEventListener('input', (e) => renderPaletteItems(e.target.value));
-document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleCommandPalette(); } });
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleCommandPalette(); }
+  else if (e.key === 'Escape') { toggleCommandPalette(false); }
+});
 
 document.getElementById('runGlobalSearchBtn')?.addEventListener('click', () => {
   const q = String(document.getElementById('globalVaultQuery')?.value || '').trim().toLowerCase(); const out = document.getElementById('globalSearchResults');
@@ -1713,6 +1751,11 @@ function syncVoiceControlsUI() {
   document.getElementById('dockMic')?.classList.toggle('active-pill', isListening || loopChecked);
   document.getElementById('dockSpeaker')?.classList.toggle('active-pill', spChecked);
   if (mic) { mic.classList.toggle('listening-btn', isListening); mic.textContent = isListening ? '⏹' : '🎙️'; }
+  const loopBadge = document.getElementById('autoVoiceBadge');
+  if (loopBadge) {
+    loopBadge.textContent = loopChecked ? (manualStop ? 'Auto Loop: Armed' : 'Auto Loop: ON 🔁') : 'Auto Loop: OFF';
+    loopBadge.style.color = loopChecked ? 'var(--ok)' : '#b8d7f5';
+  }
 }
 
 function unlockSpeechOnGesture() {
@@ -1799,7 +1842,12 @@ function setStatus(s) {
   const active = isListening || assistantBusy || upper === 'SPEAKING' || upper === 'LISTENING';
   orbStage.classList.toggle('is-active', active);
   orbTrigger.textContent = isListening ? '⏹' : assistantBusy ? '🔊' : '▶';
-  orbSubText.textContent = isListening ? 'Sun raha hoon — jo bologe wahi karunga...' : assistantBusy ? (upper === 'THINKING' ? 'Thinking deeply...' : 'Speaking...') : 'Bol kar har connected kaam karwayein';
+  const loopOn = Boolean(document.getElementById('autoListen')?.checked);
+  orbSubText.textContent = isListening
+    ? 'Sun raha hoon — jo bologe wahi karunga...'
+    : assistantBusy
+      ? (upper === 'THINKING' ? 'Thinking deeply...' : 'Speaking...')
+      : (loopOn && !manualStop ? 'Auto voice loop chal raha hai — boliye...' : 'Bol kar har connected kaam karwayein');
   syncVoiceControlsUI();
 }
 
@@ -1835,7 +1883,7 @@ document.getElementById('shareAskAi')?.addEventListener('click', () => { if (cau
 document.getElementById('shareSaveNote')?.addEventListener('click', () => { if (caughtShareText) { addNoteItem('Shared: ' + caughtShareText); document.getElementById('shareCatchBox').style.display = 'none'; } });
 document.getElementById('shareDismiss')?.addEventListener('click', () => { caughtShareText = ''; document.getElementById('shareCatchBox').style.display = 'none'; });
 
-document.getElementById('speakAndDoBtn')?.addEventListener('click', () => startRecognition());
+document.getElementById('speakAndDoBtn')?.addEventListener('click', () => { manualStop = false; startRecognition(); });
 document.getElementById('connectorHelpBtn')?.addEventListener('click', () => {
   const txt = '🎤 Bol kar yeh sab karwayein:\n• "10 minute ka timer lagao aur paani 500ml add karo"\n• "Task add karo walk" / "Note likho ..." / "Memory mein save karo ..."\n• "WhatsApp par 9876543210 ko message bhejo hi" / "WhatsApp kholo"\n• "Google Maps par Bhopal search karo" / "Google par kya hai search karo"\n• "Jaan mode on" / "Jaanu mode on" / "Focus mode on"';
   setConnectorStatus(txt); renderBubbleNode(txt);
@@ -2020,7 +2068,7 @@ document.getElementById('lockNowBtn').onclick = () => {
 
 function runSandbox() {
   const ed = document.getElementById('sandboxEditor'); const fr = document.getElementById('sandboxFrame'); if (!ed || !fr) return;
-  sandboxCode = ed.value; localStorage.setItem(STORAGE_KEYS.sandbox, sandboxCode); fr.srcdoc = sandboxCode;
+  sandboxCode = ed.value; try { localStorage.setItem(STORAGE_KEYS.sandbox, sandboxCode); } catch (e) {} fr.srcdoc = sandboxCode;
 }
 document.getElementById('loadCalcSandbox').onclick = () => { document.getElementById('sandboxEditor').value = `<!doctype html><html><body style="font-family:sans-serif;background:#071120;color:#eef6ff;padding:12px"><h4>🧮 Quick Calc</h4><input id="a" type="number" placeholder="A" style="width:75px;padding:6px"> <input id="b" type="number" placeholder="B" style="width:75px;padding:6px"> <button onclick="r.innerText='Sum: '+(Number(a.value)+Number(b.value))" style="padding:6px">Calc</button><p id="r"></p></body></html>`; runSandbox(); };
 document.getElementById('loadBreathSandbox').onclick = () => { document.getElementById('sandboxEditor').value = `<!doctype html><html><body style="font-family:sans-serif;background:#071120;color:#eef6ff;padding:12px;text-align:center"><h4>🌬️ 4-4-4 Breath</h4><p id="p">Ready</p><button onclick="go()" style="padding:8px 14px">Start</button><script>function go(){p.innerText='Inhale 4s';setTimeout(()=>p.innerText='Hold 4s',4000);setTimeout(()=>p.innerText='Exhale 4s',8000)}<\/script></body></html>`; runSandbox(); };
@@ -2037,7 +2085,7 @@ function renderSnapshots() {
     const span = document.createElement('span'); span.textContent = `📸 Snapshot [${sn.time}] — ${sn.tasksCount} tasks, ${sn.msgsCount} msgs`;
     const actions = document.createElement('div'); actions.className = 'item-actions';
     const resBtn = document.createElement('button'); resBtn.type = 'button'; resBtn.className = 'mini-btn'; resBtn.textContent = 'Restore'; resBtn.onclick = () => { if (sn.payload) restoreBackupFromObject(sn.payload); };
-    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕'; delBtn.onclick = () => { snapshots = snapshots.filter(x => x.id !== sn.id); localStorage.setItem(STORAGE_KEYS.snapshots, JSON.stringify(snapshots)); renderSnapshots(); };
+    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'mini-btn'; delBtn.textContent = '✕'; delBtn.onclick = () => { snapshots = snapshots.filter(x => x.id !== sn.id); try { localStorage.setItem(STORAGE_KEYS.snapshots, JSON.stringify(snapshots)); } catch (e) {} renderSnapshots(); };
     actions.appendChild(resBtn); actions.appendChild(delBtn); row.appendChild(span); row.appendChild(actions); list.appendChild(row);
   });
 }
@@ -2045,10 +2093,10 @@ function renderSnapshots() {
 function quickSnapshot() {
   const payload = {
     settings: { companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn, jaanuModeOn, jaanModeOn, altafFirstOn, kingCrownOn, thinkMode: document.getElementById('thinkMode').value, emotionMode: document.getElementById('emotionMode').value, aiStyle: document.getElementById('aiStyle').value, voiceRate: document.getElementById('voiceRate').value, voicePitch: document.getElementById('voicePitch').value, voiceLang: document.getElementById('voiceLang').value },
-    history, messages: renderedMessages, tasks, rules: learnedRules, memories, notes, pinned: pinnedReplies, shortcuts: customShortcuts, habits, vault: promptVault, waterMl, topFocusText, postureCount, pomodoroCount, expenses, dailyBudget, journalLogs, savedLinks, snippets, shiftLogs, streakDays
+    history, messages: renderedMessages.slice(-30), tasks, rules: learnedRules, memories, notes, pinned: pinnedReplies, shortcuts: customShortcuts, habits, vault: promptVault, waterMl, topFocusText, postureCount, pomodoroCount, expenses, dailyBudget, journalLogs, savedLinks, snippets, shiftLogs, streakDays
   };
   snapshots.unshift({ id: Date.now(), time: nowTimeLabel(), tasksCount: tasks.length, msgsCount: renderedMessages.length, payload });
-  snapshots = snapshots.slice(0, 8); try { localStorage.setItem(STORAGE_KEYS.snapshots, JSON.stringify(snapshots)); } catch (e) {}
+  snapshots = snapshots.slice(0, 5); try { localStorage.setItem(STORAGE_KEYS.snapshots, JSON.stringify(snapshots)); } catch (e) {}
   renderSnapshots(); renderBubbleNode('📸 Snapshot save ho gaya hai.');
 }
 document.getElementById('saveSnapshotBtn').onclick = quickSnapshot;
@@ -2413,81 +2461,224 @@ function splitForSpeech(text) {
   return result;
 }
 
+function clearScheduledAutoListen() {
+  if (autoListenTimer) { clearTimeout(autoListenTimer); autoListenTimer = null; }
+}
+
 function stopSpeaking() {
   speechCancelled = true;
   if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) {} }
-  assistantBusy = false; setStatus('Ready');
+  assistantBusy = false;
+  if (!isListening) setStatus('Ready');
 }
 
 function speak(text, onDone, forceSpeak = false) {
+  clearScheduledAutoListen();
   const canSpeak = forceSpeak || Boolean(document.getElementById('speak')?.checked);
-  if (!canSpeak || !('speechSynthesis' in window)) { if (onDone) onDone(); return; }
-  const chunks = splitForSpeech(text); if (!chunks.length) { if (onDone) onDone(); return; }
-  unlockSpeechOnGesture(); speechCancelled = false;
+  if (!canSpeak || !('speechSynthesis' in window)) {
+    assistantBusy = false;
+    if (!isListening) setStatus('Ready');
+    if (onDone) onDone();
+    return;
+  }
+  const chunks = splitForSpeech(text);
+  if (!chunks.length) {
+    assistantBusy = false;
+    if (!isListening) setStatus('Ready');
+    if (onDone) onDone();
+    return;
+  }
+  unlockSpeechOnGesture();
+  speechCancelled = false;
+  assistantBusy = true;
+  setStatus('Speaking');
   try { speechSynthesis.cancel(); } catch (e) {}
+
   const ultra = document.getElementById('ultronMode')?.checked;
   const userRate = Number(document.getElementById('voiceRate')?.value || 0.96);
   const userPitch = Number(document.getElementById('voicePitch')?.value || (jaanuModeOn ? 1.16 : 1.08));
-  const locale = speechLocale(); const voice = pickVoice();
+  const locale = speechLocale();
+  const voice = pickVoice();
   let index = 0, finished = false;
-  const doneOnce = () => { if (!finished) { finished = true; if (onDone) onDone(); } };
-  const playNext = () => {
-    if (speechCancelled || index >= chunks.length) { doneOnce(); return; }
-    const u = new SpeechSynthesisUtterance(chunks[index++]); u.lang = locale; if (voice) u.voice = voice;
-    u.rate = ultra ? 0.88 : userRate; u.pitch = ultra ? 0.72 : userPitch;
-    u.onend = () => speechCancelled ? doneOnce() : playNext();
-    u.onerror = () => speechCancelled ? doneOnce() : playNext();
-    try { speechSynthesis.speak(u); } catch (e) { doneOnce(); }
+
+  const doneOnce = () => {
+    if (finished) return;
+    finished = true;
+    assistantBusy = false;
+    if (!isListening) setStatus('Ready');
+    if (onDone) onDone();
   };
-  setTimeout(playNext, 80);
+
+  const safetyMaxMs = Math.min(25000, Math.max(3500, chunks.join(' ').length * 85));
+  const safetyTimer = setTimeout(doneOnce, safetyMaxMs);
+
+  const playNext = () => {
+    if (speechCancelled || index >= chunks.length) {
+      clearTimeout(safetyTimer);
+      doneOnce();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(chunks[index++]);
+    u.lang = locale;
+    if (voice) u.voice = voice;
+    u.rate = ultra ? 0.88 : userRate;
+    u.pitch = ultra ? 0.72 : userPitch;
+    u.onend = () => { if (speechCancelled) { clearTimeout(safetyTimer); doneOnce(); } else playNext(); };
+    u.onerror = () => { if (speechCancelled) { clearTimeout(safetyTimer); doneOnce(); } else playNext(); };
+    try {
+      speechSynthesis.speak(u);
+    } catch (e) {
+      clearTimeout(safetyTimer);
+      doneOnce();
+    }
+  };
+  setTimeout(playNext, 70);
 }
 
-function scheduleAutoListen(delay = 1100) {
-  if (!document.getElementById('autoListen')?.checked || manualStop || assistantBusy) return;
-  setTimeout(() => { if (!isListening && !recognitionStarting && !assistantBusy && document.getElementById('autoListen')?.checked && !manualStop) startRecognition(); }, delay);
+function scheduleAutoListen(delay = 850) {
+  clearScheduledAutoListen();
+  const loopEnabled = Boolean(document.getElementById('autoListen')?.checked);
+  if (!loopEnabled || manualStop || assistantBusy || isListening || recognitionStarting) {
+    syncVoiceControlsUI();
+    return;
+  }
+  autoListenTimer = setTimeout(() => {
+    autoListenTimer = null;
+    if (document.getElementById('autoListen')?.checked && !manualStop && !assistantBusy && !isListening && !recognitionStarting) {
+      startRecognition();
+    }
+  }, delay);
 }
 
-function resetVoiceFlags() { isListening = false; recognitionStarting = false; const badge = document.getElementById('micMeterBadge'); if (badge) badge.textContent = 'Mic: Ready'; syncVoiceControlsUI(); }
-function handleVoiceFallback(reason) { resetVoiceFlags(); if (!assistantBusy) setStatus('Ready'); if (input) { input.focus(); try { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} } renderBubbleNode(reason + ' Input box par tap karke phone keyboard ka Mic (🎤) button bhi use kar sakte hain.', 'bot'); }
+function resetVoiceFlags() {
+  isListening = false;
+  recognitionStarting = false;
+  const badge = document.getElementById('micMeterBadge');
+  if (badge) badge.textContent = 'Mic: Ready';
+  syncVoiceControlsUI();
+}
+
+function handleVoiceFallback(reason) {
+  clearScheduledAutoListen();
+  resetVoiceFlags();
+  if (!assistantBusy) setStatus('Ready');
+  if (input) { input.focus(); try { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+  renderBubbleNode(reason + ' Input box par tap karke phone keyboard ka Mic (🎤) button bhi use kar sakte hain.', 'bot');
+}
+
+function createRecognitionInstance() {
+  if (!SpeechRecognition) return null;
+  const rec = new SpeechRecognition();
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  rec.continuous = false;
+
+  rec.onstart = () => {
+    recognitionStarting = false;
+    isListening = true;
+    setStatus('Listening');
+    const badge = document.getElementById('micMeterBadge');
+    if (badge) badge.textContent = 'Mic: Live 🎙️';
+    liveTranscript.textContent = 'Sun raha hoon... boliye kya karna hai!';
+  };
+
+  rec.onresult = (e) => {
+    let interim = '', finalText = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) finalText += t;
+      else interim += t;
+    }
+    const shown = (finalText || interim).trim();
+    if (shown) { input.value = shown; liveTranscript.textContent = shown; }
+    if (finalText.trim()) {
+      const cleanFinal = finalText.trim();
+      input.value = '';
+      try { rec.stop(); } catch (err) {}
+      resetVoiceFlags();
+      if (!tryVoiceHotkey(cleanFinal)) {
+        ask(cleanFinal);
+      } else {
+        scheduleAutoListen(1000);
+      }
+    }
+  };
+
+  rec.onerror = (err) => {
+    const code = String(err?.error || '');
+    resetVoiceFlags();
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      manualStop = true;
+      const autoEl = document.getElementById('autoListen');
+      if (autoEl && autoEl.checked) { autoEl.checked = false; saveSettings(); }
+      handleVoiceFallback('Mic permission blocked hai.');
+    } else if (code === 'audio-capture') {
+      manualStop = true;
+      handleVoiceFallback('Device ka microphone nahi mil raha.');
+    } else {
+      if (!assistantBusy) setStatus('Ready');
+      scheduleAutoListen(1200);
+    }
+  };
+
+  rec.onend = () => {
+    resetVoiceFlags();
+    if (!manualStop && !assistantBusy && document.getElementById('autoListen')?.checked) {
+      scheduleAutoListen(750);
+    } else if (!assistantBusy) {
+      setStatus('Ready');
+    }
+  };
+
+  return rec;
+}
 
 function startRecognition() {
-  unlockSpeechOnGesture(); stopAnyMicConflict(); triggerHaptic(18);
-  if (!SpeechRecognition) { const autoEl = document.getElementById('autoListen'); if (autoEl && autoEl.checked) autoEl.checked = false; handleVoiceFallback('Is browser ya WebView mein direct mic recognition nahi mil raha.'); return; }
-  if (isListening || recognitionStarting) return;
-  stopSpeaking(); manualStop = false; recognitionStarting = true;
-  if (!recognition) {
-    recognition = new SpeechRecognition(); recognition.interimResults = true; recognition.maxAlternatives = 1;
-    recognition.onstart = () => {
-      recognitionStarting = false; isListening = true; setStatus('Listening');
-      const badge = document.getElementById('micMeterBadge'); if (badge) badge.textContent = 'Mic: Live 🎙️';
-      liveTranscript.textContent = 'Sun raha hoon... boliye kya karna hai!';
-    };
-    recognition.onresult = (e) => {
-      let interim = '', finalText = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.result[i][0].transcript; if (e.results[i].isFinal) finalText += t; else interim += t; }
-      const shown = (finalText || interim).trim();
-      if (shown) { input.value = shown; liveTranscript.textContent = shown; }
-      if (finalText.trim()) {
-        const cleanFinal = finalText.trim(); input.value = ''; manualStop = true;
-        try { recognition.stop(); } catch (err) {}
-        resetVoiceFlags();
-        if (!tryVoiceHotkey(cleanFinal)) ask(cleanFinal);
-      }
-    };
-    recognition.onerror = (err) => {
-      const code = String(err?.error || ''); resetVoiceFlags();
-      if (code === 'not-allowed' || code === 'service-not-allowed') { manualStop = true; handleVoiceFallback('Mic permission blocked hai.'); }
-      else if (code === 'audio-capture') { manualStop = true; handleVoiceFallback('Device ka microphone nahi mil raha.'); }
-      else { if (!assistantBusy) setStatus('Ready'); scheduleAutoListen(1500); }
-    };
-    recognition.onend = () => { resetVoiceFlags(); if (!manualStop && !assistantBusy && document.getElementById('autoListen')?.checked) scheduleAutoListen(900); else if (!assistantBusy) setStatus('Ready'); };
+  clearScheduledAutoListen();
+  unlockSpeechOnGesture();
+  stopAnyMicConflict();
+  triggerHaptic(18);
+
+  if (!SpeechRecognition) {
+    const autoEl = document.getElementById('autoListen');
+    if (autoEl && autoEl.checked) { autoEl.checked = false; saveSettings(); }
+    handleVoiceFallback('Is browser ya WebView mein direct mic recognition nahi mil raha.');
+    return;
   }
+  if (isListening || recognitionStarting) return;
+
+  stopSpeaking();
+  manualStop = false;
+  recognitionStarting = true;
+  syncVoiceControlsUI();
+
+  if (!recognition) recognition = createRecognitionInstance();
   const selLang = document.getElementById('voiceLang')?.value || 'auto';
   recognition.lang = selLang !== 'auto' ? selLang : (lastUserLanguage === 'en' ? 'en-IN' : lastUserLanguage === 'ur' ? 'ur-PK' : 'hi-IN');
-  try { recognition.start(); } catch (e) { recognitionStarting = false; handleVoiceFallback('Voice input abhi start nahi ho saka.'); }
+
+  try {
+    recognition.start();
+  } catch (e) {
+    recognition = createRecognitionInstance();
+    recognition.lang = selLang !== 'auto' ? selLang : (lastUserLanguage === 'en' ? 'en-IN' : lastUserLanguage === 'ur' ? 'ur-PK' : 'hi-IN');
+    try {
+      recognition.start();
+    } catch (err2) {
+      recognitionStarting = false;
+      handleVoiceFallback('Voice input abhi start nahi ho saka.');
+    }
+  }
 }
 
-function stopRecognition() { manualStop = true; if (recognition && (isListening || recognitionStarting)) { try { recognition.stop(); } catch (e) {} } resetVoiceFlags(); if (!assistantBusy) setStatus('Ready'); }
+function stopRecognition() {
+  manualStop = true;
+  clearScheduledAutoListen();
+  if (recognition && (isListening || recognitionStarting)) {
+    try { recognition.stop(); } catch (e) {}
+  }
+  resetVoiceFlags();
+  if (!assistantBusy) setStatus('Ready');
+}
 
 function clearTimerUI() {
   if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
@@ -2646,10 +2837,17 @@ function tryLocalAction(rawText) {
     const reply = '⚡ Connected Action Done: Maine ' + results.join(' aur ') + '.';
     setConnectorStatus(reply);
     renderBubbleNode(reply, 'bot', nowTimeLabel(), true, openedLink);
+    speak(reply, () => scheduleAutoListen(850));
     return { handled: true, spoken: reply };
   }
 
-  if (/^(?:timer\s*band|cancel\s*timer|alarm\s*band)/i.test(low)) { clearTimerUI(); const reply = 'Timer band kar diya hai.'; renderBubbleNode(reply); return { handled: true, spoken: reply }; }
+  if (/^(?:timer\s*band|cancel\s*timer|alarm\s*band)/i.test(low)) {
+    clearTimerUI();
+    const reply = 'Timer band kar diya hai.';
+    renderBubbleNode(reply);
+    speak(reply, () => scheduleAutoListen(850));
+    return { handled: true, spoken: reply };
+  }
   return null;
 }
 
@@ -2676,7 +2874,7 @@ function searchMedia(overrideQuery, mode = 'video', autoOpen = false) {
 
 function fetchLocation(shouldSpeak = false) {
   const locText = document.getElementById('locText');
-  if (!navigator.geolocation) { const msg = 'Is device mein location support nahi hai.'; locText.textContent = msg; renderBubbleNode(msg); if (shouldSpeak) speak(msg); return; }
+  if (!navigator.geolocation) { const msg = 'Is device mein location support nahi hai.'; locText.textContent = msg; renderBubbleNode(msg); if (shouldSpeak) speak(msg, () => scheduleAutoListen(850)); return; }
   locText.textContent = 'Location le raha hoon...';
   navigator.geolocation.getCurrentPosition(
     async (pos) => {
@@ -2687,9 +2885,11 @@ function fetchLocation(shouldSpeak = false) {
       locText.innerHTML = ''; locText.appendChild(document.createTextNode((place ? place + ' — ' : '') + `Lat ${lat}, Lon ${lon} `));
       const a = document.createElement('a'); a.href = mapsUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Google Maps par dekhein'; locText.appendChild(a);
       const reply = place ? `Aapki location: ${place}.` : `Aapke coordinates hain ${lat}, ${lon}.`;
-      renderBubbleNode(reply, 'bot', nowTimeLabel(), true, mapsUrl); if (shouldSpeak) speak(reply);
+      renderBubbleNode(reply, 'bot', nowTimeLabel(), true, mapsUrl);
+      if (shouldSpeak) speak(reply, () => scheduleAutoListen(850));
+      else scheduleAutoListen(950);
     },
-    () => { const msg = 'Location permission nahi mili ya location off hai.'; locText.textContent = msg; renderBubbleNode(msg); if (shouldSpeak) speak(msg); },
+    () => { const msg = 'Location permission nahi mili ya location off hai.'; locText.textContent = msg; renderBubbleNode(msg); if (shouldSpeak) speak(msg, () => scheduleAutoListen(850)); else scheduleAutoListen(950); },
     { enableHighAccuracy: true, timeout: 10000 }
   );
 }
@@ -2703,10 +2903,17 @@ function formatBotReply(rawText, userText) {
 
 async function ask(text, isRegen = false) {
   const q = String(text || '').trim(); if (!q || assistantBusy) return;
-  stopRecognition(); stopSpeaking(); input.value = ''; lastUserPrompt = q;
+  clearScheduledAutoListen();
+  if (isListening || recognitionStarting) {
+    try { recognition?.stop(); } catch (e) {}
+    resetVoiceFlags();
+  }
+  stopSpeaking();
+  input.value = '';
+  lastUserPrompt = q;
   autoExtractMemoryFromText(q);
   if (!isRegen) renderBubbleNode(q, 'user');
-  if (tryLocalAction(q)) { scheduleAutoListen(1200); return; }
+  if (tryLocalAction(q)) return;
 
   const thinkingBubble = renderBubbleNode('Soch raha hoon…', 'bot', nowTimeLabel(), false);
   assistantBusy = true; setStatus('Thinking'); send.disabled = true;
@@ -2739,356 +2946,499 @@ async function ask(text, isRegen = false) {
           meta.appendChild(traceBtn); meta.appendChild(pinBtn); meta.appendChild(goodBtn); meta.appendChild(fixBtn);
         }
       }
-      if (!parentWrap.querySelector('.followup-row')) {
-        const fr = document.createElement('div'); fr.className = 'followup-row';
-        [{ label: 'Aur gehrai se samjhao', prompt: `Is baat ko aur gehrai se samjhao:\n${reply.slice(0, 240)}` }, { label: '3 practical steps do', prompt: `Is par 3 practical steps do:\n${reply.slice(0, 240)}` }, { label: 'Short mein batao', prompt: `Iska short summary do:\n${reply.slice(0, 240)}` }].forEach(s => { const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'followup-chip'; chip.textContent = '↳ ' + s.label; chip.onclick = () => ask(s.prompt); fr.appendChild(chip); });
-        parentWrap.appendChild(fr);
-      }
     }
     lastAssistantReply = reply; liveTranscript.textContent = reply.replace(/\s+/g, ' ').slice(0, 72);
     renderedMessages.push({ text: reply, who: 'bot', time: nowTimeLabel(), linkUrl: '', sourcePrompt: q });
     pushHistory(q, reply);
-    assistantBusy = false; send.disabled = false; setStatus('Speaking');
-    speak(reply, () => { assistantBusy = false; setStatus('Ready'); scheduleAutoListen(1100); });
+    send.disabled = false;
+    assistantBusy = false;
+    setStatus('Ready');
+    if (document.getElementById('speak')?.checked) {
+      speak(reply, () => scheduleAutoListen(850));
+    } else {
+      scheduleAutoListen(900);
+    }
   } catch (err) {
     clearTimeout(timeoutId);
-    const offlineMsg = !navigator.onLine ? 'Internet band hai — aapka prompt Offline Queue mein save kar diya gaya hai. Net aane par "Retry Now" dabayein.' : 'Abhi connection mein dikkat aayi hai — aapka prompt Queue mein rakha hai.';
-    thinkingBubble.textContent = offlineMsg; showQueueBanner(q);
-    assistantBusy = false; send.disabled = false; setStatus('Ready'); scheduleAutoListen(1500);
+    const isOfflineErr = !navigator.onLine || err.name === 'AbortError';
+    const msg = isOfflineErr ? 'Network abhi slow ya offline hai — prompt queue mein save kar liya gaya hai.' : ('Error: ' + err.message);
+    thinkingBubble.textContent = msg;
+    if (isOfflineErr) showQueueBanner(q);
+    send.disabled = false;
+    assistantBusy = false;
+    setStatus('Ready');
+    scheduleAutoListen(1200);
   }
 }
 
-function buildFullDossierText() {
-  const spent = expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-  return [`${companionName} — COMPLETE PERSONAL DOSSIER (${new Date().toLocaleString('hi-IN')})`, `Streak: ${streakDays}d | Readiness: ${computeReadinessScore()}% | Mood: ${currentMood} | Jaan: ${jaanModeOn ? 'ON' : 'OFF'} | Jaanu: ${jaanuModeOn ? 'ON' : 'OFF'} | Shift: ${shiftState}`, `Water: ${waterMl}/${waterGoalMl}ml | Expenses: ₹${spent}${dailyBudget ? ' / ₹' + dailyBudget : ''}`, `Top-1 Focus: ${topFocusText || 'None'}`, '', 'TASKS:', ...(tasks.length ? tasks.map(t => `- [${t.done ? 'x' : ' '}] ${t.text}`) : ['- None']), '', 'MEMORIES:', ...(memories.length ? memories.map(m => `- ${m.text}`) : ['- None']), '', 'NOTES:', ...(notes.length ? notes.map(n => `- ${n.text}`) : ['- None']), '', 'RECENT CHAT:', ...renderedMessages.slice(-20).map(m => `${m.who === 'user' ? 'Aap' : companionName} (${m.time}): ${m.text}`)].join('\n');
-}
+document.getElementById('askWithContextBtn').onclick = () => {
+  const base = input.value.trim() || lastUserPrompt || 'Meri current mood, hydration aur tasks ke hisaab se agla best step batao.';
+  ask(`${base}\n\n[Context: Mood=${currentMood}, Readiness=${computeReadinessScore()}%, Shift=${shiftState}, Water=${waterMl}/${waterGoalMl}ml, TopFocus=${topFocusText || 'None'}, Memories=${memories.length}, OpenTasks=${tasks.filter(t => !t.done).length}]`);
+};
 
-function exportBackupJson() {
-  const payload = {
-    app: 'ALTAF_AI_ARTIFICIAL_KING_V14', exportedAt: new Date().toISOString(),
-    settings: { companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn, jaanuModeOn, jaanModeOn, altafFirstOn, kingCrownOn, thinkMode: document.getElementById('thinkMode').value, emotionMode: document.getElementById('emotionMode').value, aiStyle: document.getElementById('aiStyle').value, voiceRate: document.getElementById('voiceRate').value, voicePitch: document.getElementById('voicePitch').value, voiceLang: document.getElementById('voiceLang').value },
-    history, messages: renderedMessages, tasks, rules: learnedRules, memories, notes, pinned: pinnedReplies, shortcuts: customShortcuts, habits, vault: promptVault, waterMl, topFocusText, postureCount, pomodoroCount, expenses, dailyBudget, journalLogs, savedLinks, snippets, shiftLogs, streakDays, parked: parkedThoughts, snapshots, sandboxCode
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `altaf-ai-backup-${todayKey()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+function saveSettings() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
+      companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn, jaanuModeOn, jaanModeOn, altafFirstOn, kingCrownOn,
+      thinkMode: document.getElementById('thinkMode').value, emotionMode: document.getElementById('emotionMode').value, aiStyle: document.getElementById('aiStyle').value,
+      autoMemoryExtract: document.getElementById('autoMemoryExtract').checked, autoWebAssist: document.getElementById('autoWebAssist').checked,
+      speak: document.getElementById('speak').checked, voice: document.getElementById('voice').value,
+      voiceRate: document.getElementById('voiceRate').value, voicePitch: document.getElementById('voicePitch').value,
+      ultronMode: document.getElementById('ultronMode').checked, voiceLang: document.getElementById('voiceLang').value,
+      autoListen: document.getElementById('autoListen').checked, autoUpdate: document.getElementById('autoUpdateToggle').checked
+    }));
+  } catch (e) {}
+  syncVoiceControlsUI();
+  updateStatsStrip();
 }
 
 function restoreBackupFromObject(data) {
   if (!data || typeof data !== 'object') return;
   if (Array.isArray(data.history)) history = data.history.slice(-18);
-  if (Array.isArray(data.messages)) { renderedMessages = data.messages.slice(-60); chat.innerHTML = ''; renderedMessages.forEach(m => renderBubbleNode(m.text, m.who, m.time, false, m.linkUrl || '', m.sourcePrompt || '')); }
-  if (Array.isArray(data.tasks)) tasks = data.tasks;
-  if (Array.isArray(data.rules)) learnedRules = data.rules;
-  if (Array.isArray(data.memories)) memories = data.memories;
-  if (Array.isArray(data.notes)) notes = data.notes;
-  if (Array.isArray(data.pinned)) pinnedReplies = data.pinned;
-  if (Array.isArray(data.shortcuts)) customShortcuts = data.shortcuts;
-  if (Array.isArray(data.habits)) habits = data.habits;
-  if (Array.isArray(data.vault)) promptVault = data.vault;
-  if (Array.isArray(data.expenses)) expenses = data.expenses;
-  if (Array.isArray(data.journalLogs)) journalLogs = data.journalLogs;
-  if (Array.isArray(data.savedLinks)) savedLinks = data.savedLinks;
-  if (Array.isArray(data.snippets)) snippets = data.snippets;
-  if (Array.isArray(data.shiftLogs)) shiftLogs = data.shiftLogs;
-  if (Array.isArray(data.parked)) parkedThoughts = data.parked;
-  if (Array.isArray(data.snapshots)) snapshots = data.snapshots;
-  if (typeof data.sandboxCode === 'string') { sandboxCode = data.sandboxCode; document.getElementById('sandboxEditor').value = sandboxCode; runSandbox(); }
+  if (Array.isArray(data.messages)) renderedMessages = data.messages.slice(-60);
+  if (Array.isArray(data.tasks)) tasks = data.tasks.slice(0, 40);
+  if (Array.isArray(data.rules)) learnedRules = data.rules.slice(0, 20);
+  if (Array.isArray(data.memories)) memories = data.memories.slice(0, 25);
+  if (Array.isArray(data.notes)) notes = data.notes.slice(0, 30);
+  if (Array.isArray(data.pinned)) pinnedReplies = data.pinned.slice(0, 20);
+  if (Array.isArray(data.shortcuts)) customShortcuts = data.shortcuts.slice(0, 15);
+  if (Array.isArray(data.habits)) habits = data.habits.slice(0, 20);
+  if (Array.isArray(data.vault)) promptVault = data.vault.slice(0, 25);
+  if (Array.isArray(data.expenses)) expenses = data.expenses.slice(0, 50);
+  if (Array.isArray(data.journalLogs)) journalLogs = data.journalLogs.slice(0, 30);
+  if (Array.isArray(data.savedLinks)) savedLinks = data.savedLinks.slice(0, 30);
+  if (Array.isArray(data.snippets)) snippets = data.snippets.slice(0, 30);
+  if (Array.isArray(data.shiftLogs)) shiftLogs = data.shiftLogs.slice(0, 30);
   if (typeof data.waterMl === 'number') waterMl = data.waterMl;
   if (typeof data.topFocusText === 'string') topFocusText = data.topFocusText;
   if (typeof data.postureCount === 'number') postureCount = data.postureCount;
   if (typeof data.pomodoroCount === 'number') pomodoroCount = data.pomodoroCount;
   if (typeof data.dailyBudget === 'number') dailyBudget = data.dailyBudget;
-  if (data.settings) {
-    if (data.settings.companionName) companionName = String(data.settings.companionName).slice(0, 24);
-    if (typeof data.settings.orbTheme === 'string') orbTheme = data.settings.orbTheme;
-    if (typeof data.settings.customColor === 'string') customColor = data.settings.customColor;
-    if (typeof data.settings.activePreset === 'string') activePreset = data.settings.activePreset;
-    if (typeof data.settings.currentMood === 'string') currentMood = data.settings.currentMood;
-    if (typeof data.settings.largeTextOn === 'boolean') largeTextOn = data.settings.largeTextOn;
-    if (typeof data.settings.shiftState === 'string') shiftState = data.settings.shiftState;
-    if (typeof data.settings.hapticOn === 'boolean') hapticOn = data.settings.hapticOn;
-    if (typeof data.settings.shakePowerOn === 'boolean') shakePowerOn = data.settings.shakePowerOn;
-    if (typeof data.settings.ecoModeOn === 'boolean') ecoModeOn = data.settings.ecoModeOn;
-    if (typeof data.settings.jaanuModeOn === 'boolean') jaanuModeOn = data.settings.jaanuModeOn;
-    if (typeof data.settings.jaanModeOn === 'boolean') jaanModeOn = data.settings.jaanModeOn;
-    if (typeof data.settings.altafFirstOn === 'boolean') altafFirstOn = data.settings.altafFirstOn;
-    if (typeof data.settings.kingCrownOn === 'boolean') kingCrownOn = data.settings.kingCrownOn;
-    if (data.settings.thinkMode) document.getElementById('thinkMode').value = data.settings.thinkMode;
-    if (data.settings.emotionMode) document.getElementById('emotionMode').value = data.settings.emotionMode;
-    if (data.settings.aiStyle) document.getElementById('aiStyle').value = data.settings.aiStyle;
-    if (data.settings.voiceRate) document.getElementById('voiceRate').value = data.settings.voiceRate;
-    if (data.settings.voicePitch) document.getElementById('voicePitch').value = data.settings.voicePitch;
-    if (data.settings.voiceLang) document.getElementById('voiceLang').value = data.settings.voiceLang;
-  }
-  saveState(); saveSettings(); applyBranding(); updateHeaderSubtitle(); renderAllLists();
-}
+  if (typeof data.streakDays === 'number') streakDays = data.streakDays;
 
-function renderAllLists() {
-  renderNotes(); renderMemories(); renderRules(); renderTasks(); renderPinned(); renderCustomShortcuts();
-  renderMoodAndHabits(); renderVault(); renderHydrationFocusPosture(); renderExpenses(); renderJournalLinksSnippets();
-  renderShiftLog(); renderParkedThoughts(); renderSnapshots(); renderVoiceNotes(); renderMatrix110();
-}
-
-function handleQuickAction(action) {
-  stopRecognition(); triggerHaptic(16);
-  if (action === 'websearch') { const q = input.value.trim() || lastUserPrompt || prompt('Google par kya search karna hai?'); if (q && q.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(q.trim())); }
-  else if (action === 'youtube') { const q = input.value.trim() || document.getElementById('mediaQuery').value.trim(); openExternal(q ? 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) : 'https://www.youtube.com/'); }
-  else if (action === 'instagram') openExternal('https://www.instagram.com/');
-  else if (action === 'time') { const msg = `Abhi ${new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' })} baje hain (${new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}).`; renderBubbleNode(msg); speak(msg); }
-  else if (action === 'location') fetchLocation(true);
-  else if (action === 'breathe') { startCountdownTimer(1, '1-Min Relax', 'breath'); renderBubbleNode('🧘 1-minute calm timer shuru kar diya hai.'); }
-  else if (action === 'pomodoro') { startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro'); renderBubbleNode('🍅 25-minute Pomodoro timer shuru kar diya hai.'); }
-  else if (action === 'quiet') {
-    if (!savedQuietSnapshot) {
-      savedQuietSnapshot = { speakChecked: document.getElementById('speak').checked, autoListenChecked: document.getElementById('autoListen').checked, rateVal: document.getElementById('voiceRate').value };
-      stopSpeaking(); document.getElementById('speak').checked = false; document.getElementById('autoListen').checked = false; document.getElementById('voiceRate').value = '0.90';
-      saveSettings(); syncVoiceControlsUI(); renderBubbleNode('🔇 Quiet Mode ON.');
-    } else {
-      document.getElementById('speak').checked = savedQuietSnapshot.speakChecked; document.getElementById('autoListen').checked = savedQuietSnapshot.autoListenChecked; document.getElementById('voiceRate').value = savedQuietSnapshot.rateVal;
-      savedQuietSnapshot = null; saveSettings(); syncVoiceControlsUI(); renderBubbleNode('🔊 Quiet Mode OFF.');
-    }
-  } else if (action === 'font') { largeTextOn = !largeTextOn; applyBranding(); saveSettings(); renderBubbleNode(`🔤 Text size: ${largeTextOn ? 'Large' : 'Normal'}.`); }
-  else if (action === 'dossier') {
-    const txt = buildFullDossierText(); const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `altaf-ai-report-${todayKey()}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } else if (action === 'backup') exportBackupJson();
-  else if (action === 'restore') document.getElementById('restoreFileInput')?.click();
-  else if (action === 'update') runAutoUpdateCheck(true);
-}
-
-document.getElementById('restoreFileInput')?.addEventListener('change', (ev) => {
-  const file = ev.target.files?.[0]; if (!file) return;
-  const reader = new FileReader(); reader.onload = () => { try { restoreBackupFromObject(JSON.parse(String(reader.result || '{}'))); renderBubbleNode('✅ Backup restore ho gaya hai!'); } catch (e) { renderBubbleNode('⚠️ Invalid backup file.'); } };
-  reader.readAsText(file); ev.target.value = '';
-});
-
-function saveSettings() {
-  try {
-    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
-      speak: document.getElementById('speak').checked, voice: document.getElementById('voice').value, voiceRate: document.getElementById('voiceRate').value, voicePitch: document.getElementById('voicePitch').value, ultronMode: document.getElementById('ultronMode').checked, voiceLang: document.getElementById('voiceLang').value, autoListen: document.getElementById('autoListen').checked, thinkMode: document.getElementById('thinkMode').value, emotionMode: document.getElementById('emotionMode').value, aiStyle: document.getElementById('aiStyle').value, companionName, orbTheme, customColor, activePreset, largeTextOn, hapticOn, shakePowerOn, ecoModeOn, jaanuModeOn, jaanModeOn, altafFirstOn, kingCrownOn, autoMemoryExtract: document.getElementById('autoMemoryExtract').checked, autoWebAssist: document.getElementById('autoWebAssist').checked, autoUpdate: document.getElementById('autoUpdateToggle').checked
-    }));
-  } catch (e) {}
-}
-
-function loadSettings() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.settings); if (!raw) return; const s = JSON.parse(raw);
-    if (typeof s.speak === 'boolean') document.getElementById('speak').checked = s.speak;
-    if (s.voice) document.getElementById('voice').value = s.voice;
-    if (s.voiceRate) document.getElementById('voiceRate').value = s.voiceRate;
-    if (s.voicePitch) document.getElementById('voicePitch').value = s.voicePitch;
-    if (typeof s.ultronMode === 'boolean') document.getElementById('ultronMode').checked = s.ultronMode;
-    if (s.voiceLang) document.getElementById('voiceLang').value = s.voiceLang;
-    if (typeof s.autoListen === 'boolean') document.getElementById('autoListen').checked = s.autoListen;
+  if (data.settings && typeof data.settings === 'object') {
+    const s = data.settings;
+    if (s.companionName) companionName = String(s.companionName).trim().slice(0, 24) || 'ALTAF AI';
+    orbTheme = s.orbTheme || ''; customColor = s.customColor || '#38e2ff'; activePreset = s.activePreset || 'companion';
+    currentMood = s.currentMood || 'Calm'; largeTextOn = Boolean(s.largeTextOn); shiftState = s.shiftState || 'Idle';
+    hapticOn = s.hapticOn !== false; shakePowerOn = Boolean(s.shakePowerOn); ecoModeOn = Boolean(s.ecoModeOn);
+    jaanuModeOn = Boolean(s.jaanuModeOn); jaanModeOn = Boolean(s.jaanModeOn);
+    altafFirstOn = s.altafFirstOn !== false; kingCrownOn = s.kingCrownOn !== false;
+    document.getElementById('hapticToggle').checked = hapticOn; document.getElementById('shakePowerToggle').checked = shakePowerOn;
+    document.getElementById('ecoModeToggle').checked = ecoModeOn; document.getElementById('jaanuModeToggle').checked = jaanuModeOn;
+    document.getElementById('jaanModeToggle').checked = jaanModeOn; document.getElementById('altafFirstToggle').checked = altafFirstOn;
+    document.getElementById('kingCrownToggle').checked = kingCrownOn;
     if (s.thinkMode) document.getElementById('thinkMode').value = s.thinkMode;
     if (s.emotionMode) document.getElementById('emotionMode').value = s.emotionMode;
     if (s.aiStyle) document.getElementById('aiStyle').value = s.aiStyle;
-    if (s.companionName) companionName = String(s.companionName).slice(0, 24);
-    if (typeof s.orbTheme === 'string') orbTheme = s.orbTheme;
-    if (typeof s.customColor === 'string') customColor = s.customColor;
-    if (typeof s.activePreset === 'string') activePreset = s.activePreset;
-    if (typeof s.largeTextOn === 'boolean') largeTextOn = s.largeTextOn;
-    if (typeof s.hapticOn === 'boolean') { hapticOn = s.hapticOn; document.getElementById('hapticToggle').checked = hapticOn; }
-    if (typeof s.shakePowerOn === 'boolean') { shakePowerOn = s.shakePowerOn; document.getElementById('shakePowerToggle').checked = shakePowerOn; }
-    if (typeof s.ecoModeOn === 'boolean') { ecoModeOn = s.ecoModeOn; document.getElementById('ecoModeToggle').checked = ecoModeOn; }
-    if (typeof s.jaanuModeOn === 'boolean') jaanuModeOn = s.jaanuModeOn;
-    if (typeof s.jaanModeOn === 'boolean') jaanModeOn = s.jaanModeOn;
-    if (typeof s.altafFirstOn === 'boolean') { altafFirstOn = s.altafFirstOn; document.getElementById('altafFirstToggle').checked = altafFirstOn; }
-    if (typeof s.kingCrownOn === 'boolean') { kingCrownOn = s.kingCrownOn; document.getElementById('kingCrownToggle').checked = kingCrownOn; }
-    if (typeof s.autoMemoryExtract === 'boolean') document.getElementById('autoMemoryExtract').checked = s.autoMemoryExtract;
-    if (typeof s.autoWebAssist === 'boolean') document.getElementById('autoWebAssist').checked = s.autoWebAssist;
-    if (typeof s.autoUpdate === 'boolean') document.getElementById('autoUpdateToggle').checked = s.autoUpdate;
-  } catch (e) {}
+    if (s.voiceRate) document.getElementById('voiceRate').value = s.voiceRate;
+    if (s.voicePitch) document.getElementById('voicePitch').value = s.voicePitch;
+    if (s.voiceLang) document.getElementById('voiceLang').value = s.voiceLang;
+  }
+
+  localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history));
+  localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(renderedMessages));
+  localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
+  localStorage.setItem(STORAGE_KEYS.rules, JSON.stringify(learnedRules));
+  localStorage.setItem(STORAGE_KEYS.memories, JSON.stringify(memories));
+  localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes));
+  localStorage.setItem(STORAGE_KEYS.pinned, JSON.stringify(pinnedReplies));
+  localStorage.setItem(STORAGE_KEYS.shortcuts, JSON.stringify(customShortcuts));
+  localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits));
+  localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(promptVault));
+  localStorage.setItem(STORAGE_KEYS.water, String(waterMl));
+  localStorage.setItem(STORAGE_KEYS.topFocus, topFocusText);
+  localStorage.setItem(STORAGE_KEYS.posture, String(postureCount));
+  localStorage.setItem(STORAGE_KEYS.pomodoros, String(pomodoroCount));
+  localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
+  localStorage.setItem(STORAGE_KEYS.budget, String(dailyBudget));
+  localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(journalLogs));
+  localStorage.setItem(STORAGE_KEYS.links, JSON.stringify(savedLinks));
+  localStorage.setItem(STORAGE_KEYS.snippets, JSON.stringify(snippets));
+  localStorage.setItem(STORAGE_KEYS.shiftLogs, JSON.stringify(shiftLogs));
+  localStorage.setItem(STORAGE_KEYS.streak, String(streakDays));
+  saveSettings(); applyBranding(); updateHeaderSubtitle();
+
+  chat.innerHTML = '';
+  if (renderedMessages.length) renderedMessages.forEach(m => renderBubbleNode(m.text, m.who, m.time, false, m.linkUrl, m.sourcePrompt));
+  else renderBubbleNode('Assalamualaikum! Backup restore ho gaya hai.', 'bot', nowTimeLabel(), false);
+  renderNotes(); renderMemories(); renderRules(); renderTasks(); renderPinned(); renderCustomShortcuts();
+  renderMoodAndHabits(); renderVault(); renderHydrationFocusPosture(); renderExpenses(); renderJournalLinksSnippets(); renderShiftLog();
 }
 
-function loadSavedState() {
+function exportBackupJson() {
+  const backupObj = {
+    app: 'ALTAF AI', exportedAt: new Date().toISOString(),
+    settings: { companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn, jaanuModeOn, jaanModeOn, altafFirstOn, kingCrownOn, thinkMode: document.getElementById('thinkMode').value, emotionMode: document.getElementById('emotionMode').value, aiStyle: document.getElementById('aiStyle').value, voiceRate: document.getElementById('voiceRate').value, voicePitch: document.getElementById('voicePitch').value, voiceLang: document.getElementById('voiceLang').value },
+    history, messages: renderedMessages, tasks, rules: learnedRules, memories, notes, pinned: pinnedReplies, shortcuts: customShortcuts, habits, vault: promptVault, waterMl, topFocusText, postureCount, pomodoroCount, expenses, dailyBudget, journalLogs, savedLinks, snippets, shiftLogs, streakDays
+  };
+  const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `altaf-ai-backup-${todayKey()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function loadSavedData() {
   updateStreakCounter();
   try {
-    const h = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
-    const m = JSON.parse(localStorage.getItem(STORAGE_KEYS.messages) || '[]');
-    const n = JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '[]');
-    const mem = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]');
-    const rl = JSON.parse(localStorage.getItem(STORAGE_KEYS.rules) || '[]');
-    const tk = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || '[]');
-    const pn = JSON.parse(localStorage.getItem(STORAGE_KEYS.pinned) || '[]');
-    const sc = JSON.parse(localStorage.getItem(STORAGE_KEYS.shortcuts) || '[]');
-    const hb = JSON.parse(localStorage.getItem(STORAGE_KEYS.habits) || '[]');
-    const vl = JSON.parse(localStorage.getItem(STORAGE_KEYS.vault) || '[]');
-    const ex = JSON.parse(localStorage.getItem(STORAGE_KEYS.expenses) || '[]');
-    const jn = JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '[]');
-    const lk = JSON.parse(localStorage.getItem(STORAGE_KEYS.links) || '[]');
-    const sn = JSON.parse(localStorage.getItem(STORAGE_KEYS.snippets) || '[]');
-    const sl = JSON.parse(localStorage.getItem(STORAGE_KEYS.shiftLogs) || '[]');
-    const pk = JSON.parse(localStorage.getItem(STORAGE_KEYS.parked) || '[]');
-    const sp = JSON.parse(localStorage.getItem(STORAGE_KEYS.snapshots) || '[]');
-    const vn = JSON.parse(localStorage.getItem(STORAGE_KEYS.voiceNotes) || '[]');
-    if (Array.isArray(h)) history = h;
-    if (Array.isArray(n)) notes = n;
-    if (Array.isArray(mem)) memories = mem;
-    if (Array.isArray(rl)) learnedRules = rl;
-    if (Array.isArray(tk)) tasks = tk;
-    if (Array.isArray(pn)) pinnedReplies = pn;
-    if (Array.isArray(sc)) customShortcuts = sc;
-    if (Array.isArray(hb)) habits = hb;
-    if (Array.isArray(vl)) promptVault = vl;
-    if (Array.isArray(ex)) expenses = ex;
-    if (Array.isArray(jn)) journalLogs = jn;
-    if (Array.isArray(lk)) savedLinks = lk;
-    if (Array.isArray(sn)) snippets = sn;
-    if (Array.isArray(sl)) shiftLogs = sl;
-    if (Array.isArray(pk)) parkedThoughts = pk;
-    if (Array.isArray(sp)) snapshots = sp;
-    if (Array.isArray(vn)) voiceNotes = vn;
-    currentMood = localStorage.getItem(STORAGE_KEYS.mood) || 'Calm';
+    const rawSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || '{}');
+    if (rawSettings && typeof rawSettings === 'object') {
+      if (rawSettings.companionName) companionName = String(rawSettings.companionName).trim().slice(0, 24) || 'ALTAF AI';
+      orbTheme = rawSettings.orbTheme || ''; customColor = rawSettings.customColor || '#38e2ff'; activePreset = rawSettings.activePreset || 'companion';
+      currentMood = rawSettings.currentMood || 'Calm'; largeTextOn = Boolean(rawSettings.largeTextOn); shiftState = rawSettings.shiftState || 'Idle';
+      hapticOn = rawSettings.hapticOn !== false; shakePowerOn = Boolean(rawSettings.shakePowerOn); ecoModeOn = Boolean(rawSettings.ecoModeOn);
+      jaanuModeOn = Boolean(rawSettings.jaanuModeOn); jaanModeOn = Boolean(rawSettings.jaanModeOn);
+      altafFirstOn = rawSettings.altafFirstOn !== false; kingCrownOn = rawSettings.kingCrownOn !== false;
+      document.getElementById('hapticToggle').checked = hapticOn; document.getElementById('shakePowerToggle').checked = shakePowerOn;
+      document.getElementById('ecoModeToggle').checked = ecoModeOn; document.getElementById('jaanuModeToggle').checked = jaanuModeOn;
+      document.getElementById('jaanModeToggle').checked = jaanModeOn; document.getElementById('altafFirstToggle').checked = altafFirstOn;
+      document.getElementById('kingCrownToggle').checked = kingCrownOn;
+      if (rawSettings.thinkMode) document.getElementById('thinkMode').value = rawSettings.thinkMode;
+      if (rawSettings.emotionMode) document.getElementById('emotionMode').value = rawSettings.emotionMode;
+      if (rawSettings.aiStyle) document.getElementById('aiStyle').value = rawSettings.aiStyle;
+      if (typeof rawSettings.autoMemoryExtract === 'boolean') document.getElementById('autoMemoryExtract').checked = rawSettings.autoMemoryExtract;
+      if (typeof rawSettings.autoWebAssist === 'boolean') document.getElementById('autoWebAssist').checked = rawSettings.autoWebAssist;
+      if (typeof rawSettings.speak === 'boolean') document.getElementById('speak').checked = rawSettings.speak;
+      if (rawSettings.voice) document.getElementById('voice').value = rawSettings.voice;
+      if (rawSettings.voiceRate) document.getElementById('voiceRate').value = rawSettings.voiceRate;
+      if (rawSettings.voicePitch) document.getElementById('voicePitch').value = rawSettings.voicePitch;
+      if (typeof rawSettings.ultronMode === 'boolean') document.getElementById('ultronMode').checked = rawSettings.ultronMode;
+      if (rawSettings.voiceLang) document.getElementById('voiceLang').value = rawSettings.voiceLang;
+      if (typeof rawSettings.autoListen === 'boolean') document.getElementById('autoListen').checked = rawSettings.autoListen;
+      if (typeof rawSettings.autoUpdate === 'boolean') document.getElementById('autoUpdateToggle').checked = rawSettings.autoUpdate;
+    }
+  } catch (e) {}
+
+  try {
+    history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+    renderedMessages = JSON.parse(localStorage.getItem(STORAGE_KEYS.messages) || '[]');
+    notes = JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '[]');
+    memories = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]');
+    learnedRules = JSON.parse(localStorage.getItem(STORAGE_KEYS.rules) || '[]');
+    tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || '[]');
+    pinnedReplies = JSON.parse(localStorage.getItem(STORAGE_KEYS.pinned) || '[]');
+    customShortcuts = JSON.parse(localStorage.getItem(STORAGE_KEYS.shortcuts) || '[]');
+    habits = JSON.parse(localStorage.getItem(STORAGE_KEYS.habits) || '[]');
+    const savedMood = localStorage.getItem(STORAGE_KEYS.mood); if (savedMood) currentMood = savedMood;
+    promptVault = JSON.parse(localStorage.getItem(STORAGE_KEYS.vault) || '[]');
     waterMl = Number(localStorage.getItem(STORAGE_KEYS.water) || '0') || 0;
     topFocusText = localStorage.getItem(STORAGE_KEYS.topFocus) || '';
     postureCount = Number(localStorage.getItem(STORAGE_KEYS.posture) || '0') || 0;
     pomodoroCount = Number(localStorage.getItem(STORAGE_KEYS.pomodoros) || '0') || 0;
+    expenses = JSON.parse(localStorage.getItem(STORAGE_KEYS.expenses) || '[]');
     dailyBudget = Number(localStorage.getItem(STORAGE_KEYS.budget) || '0') || 0;
-    calcMemoryVal = Number(localStorage.getItem(STORAGE_KEYS.calcMem) || '0') || 0;
+    journalLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '[]');
+    savedLinks = JSON.parse(localStorage.getItem(STORAGE_KEYS.links) || '[]');
+    snippets = JSON.parse(localStorage.getItem(STORAGE_KEYS.snippets) || '[]');
+    shiftLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.shiftLogs) || '[]');
+    parkedThoughts = JSON.parse(localStorage.getItem(STORAGE_KEYS.parked) || '[]');
+    snapshots = JSON.parse(localStorage.getItem(STORAGE_KEYS.snapshots) || '[]');
+    voiceNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.voiceNotes) || '[]');
+    sandboxCode = localStorage.getItem(STORAGE_KEYS.sandbox) || sandboxCode;
     vaultPin = localStorage.getItem(STORAGE_KEYS.pinCode) || '';
-    const savedSb = localStorage.getItem(STORAGE_KEYS.sandbox); if (savedSb) sandboxCode = savedSb;
-    if (Array.isArray(m) && m.length) { renderedMessages = m; for (const item of m) renderBubbleNode(item.text, item.who, item.time, false, item.linkUrl || '', item.sourcePrompt || ''); }
-    else renderBubbleNode('Assalamualaikum! 👑 Universal Voice Connector, 110-Feature Matrix, Jaanu Girl Mode aur Jaan Mode ready hain. Bol kar ya likh kar jo kaam bologe, main karunga!');
-  } catch (e) { renderBubbleNode('Assalamualaikum! 👑 Main tayaar hoon.'); }
-  document.getElementById('sandboxEditor').value = sandboxCode;
-  runSandbox(); renderAllLists();
+    calcMemoryVal = Number(localStorage.getItem(STORAGE_KEYS.calcMem) || '0') || 0;
+  } catch (e) {}
+
+  if (!habits.length) habits = [
+    { id: 1, text: '4 liter paani peena', done: false },
+    { id: 2, text: '30 min walking / exercise', done: false },
+    { id: 3, text: 'Voice & clarity practice', done: false }
+  ];
+
+  applyBranding();
+  updateHeaderSubtitle();
+  syncVoiceControlsUI();
+  renderNotes(); renderMemories(); renderRules(); renderTasks(); renderPinned(); renderCustomShortcuts();
+  renderMoodAndHabits(); renderVault(); renderHydrationFocusPosture(); renderParkedThoughts(); renderExpenses(); renderJournalLinksSnippets(); renderShiftLog(); renderSnapshots(); renderVoiceNotes(); renderMatrix110();
+  document.getElementById('sandboxEditor').value = sandboxCode; runSandbox();
+
+  if (renderedMessages.length) {
+    renderedMessages.forEach(m => renderBubbleNode(m.text, m.who, m.time, false, m.linkUrl, m.sourcePrompt));
+  } else {
+    renderBubbleNode('Assalamualaikum! 👑 ALTAF AI ready hai — Universal Voice Connector, 110-Feature Matrix, Jaanu Girl Mode aur Jaan Mode yahin kaam kar rahe hain.', 'bot', nowTimeLabel(), false);
+  }
+  updateStatsStrip();
 }
 
-send.onclick = () => ask(input.value);
-input.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(input.value); });
+function evalSimpleMath(expr) {
+  const cleaned = String(expr || '').replace(/\s+/g, '');
+  if (!cleaned || !/^[0-9+\-*/().%]+$/.test(cleaned)) return null;
+  let pos = 0;
+  const parseExpr = () => {
+    let val = parseTerm();
+    while (pos < cleaned.length && (cleaned[pos] === '+' || cleaned[pos] === '-')) {
+      const op = cleaned[pos++];
+      const rhs = parseTerm();
+      val = op === '+' ? val + rhs : val - rhs;
+    }
+    return val;
+  };
+  const parseTerm = () => {
+    let val = parseFactor();
+    while (pos < cleaned.length && (cleaned[pos] === '*' || cleaned[pos] === '/' || cleaned[pos] === '%')) {
+      const op = cleaned[pos++];
+      const rhs = parseFactor();
+      if (op === '*') val *= rhs;
+      else if (op === '/') { if (rhs === 0) throw new Error('div0'); val /= rhs; }
+      else { if (rhs === 0) throw new Error('mod0'); val %= rhs; }
+    }
+    return val;
+  };
+  const parseFactor = () => {
+    if (cleaned[pos] === '+') { pos++; return parseFactor(); }
+    if (cleaned[pos] === '-') { pos++; return -parseFactor(); }
+    if (cleaned[pos] === '(') {
+      pos++;
+      const inner = parseExpr();
+      if (cleaned[pos] !== ')') throw new Error('paren');
+      pos++;
+      return inner;
+    }
+    const start = pos;
+    while (pos < cleaned.length && /[0-9.]/.test(cleaned[pos])) pos++;
+    if (start === pos) throw new Error('num');
+    const num = Number(cleaned.slice(start, pos));
+    if (!Number.isFinite(num)) throw new Error('nan');
+    return num;
+  };
+  try {
+    const out = parseExpr();
+    if (pos !== cleaned.length || !Number.isFinite(out)) return null;
+    return out;
+  } catch (e) {
+    return null;
+  }
+}
+
+document.querySelectorAll('.preset-chip').forEach(ch => ch.addEventListener('click', () => { triggerHaptic(16); applyPreset(ch.dataset.preset); renderBubbleNode(`Vibe preset "${ch.textContent.trim()}" apply ho gaya hai.`); }));
+document.getElementById('editCompanionName').onclick = () => {
+  const next = prompt('Assistant ka naya naam likhein:', companionName);
+  if (next && next.trim()) { companionName = next.trim().slice(0, 24); applyBranding(); saveSettings(); renderBubbleNode(`Naam ab "${companionName}" set ho gaya hai.`); }
+};
+document.querySelectorAll('.theme-dot').forEach(dot => dot.addEventListener('click', () => {
+  triggerHaptic(14); orbTheme = dot.dataset.theme || '';
+  const colorMap = { '': '#38e2ff', 'theme-emerald': '#34d399', 'theme-purple': '#c084fc', 'theme-crimson': '#fb7185', 'theme-gold': '#fbbf24', 'theme-mono': '#e2e8f0' };
+  customColor = colorMap[orbTheme] || '#38e2ff'; applyBranding(); saveSettings();
+}));
+document.getElementById('customAccentColor')?.addEventListener('input', (e) => { orbTheme = ''; applyCustomColor(e.target.value); saveSettings(); });
+
+orbTrigger.onclick = () => {
+  manualStop = false;
+  if (isListening || recognitionStarting) stopRecognition();
+  else startRecognition();
+};
+document.getElementById('dockMic').onclick = () => {
+  manualStop = false;
+  if (isListening || recognitionStarting) stopRecognition();
+  else startRecognition();
+};
+document.getElementById('dockSpeaker').onclick = () => {
+  const sp = document.getElementById('speak'); sp.checked = !sp.checked;
+  if (!sp.checked) stopSpeaking();
+  saveSettings();
+};
+document.getElementById('dockFocus').onclick = () => {
+  const on = document.body.classList.toggle('focus-mode');
+  document.getElementById('dockFocus').classList.toggle('active-pill', on);
+  renderBubbleNode(on ? 'Focus Mode ON — Orb aur zaroori controls saamne hain.' : 'Focus Mode OFF.');
+};
+document.getElementById('dockChat').onclick = () => {
+  document.body.classList.remove('focus-mode');
+  document.getElementById('dockFocus').classList.remove('active-pill');
+  chat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  input.focus();
+};
+
+document.querySelectorAll('.quick[data-action]').forEach(btn => btn.addEventListener('click', () => {
+  const act = btn.dataset.action;
+  if (act === 'websearch') { const q = (prompt('Google par kya search karna hai?') || '').trim(); if (q) openExternal('https://www.google.com/search?q=' + encodeURIComponent(q)); }
+  else if (act === 'youtube') { const q = (prompt('YouTube par kya search karna hai?') || '').trim(); if (q) searchMedia(q, 'video', true); else openExternal('https://www.youtube.com/'); }
+  else if (act === 'instagram') { const u = (prompt('Instagram username ya search likhein:') || '').trim().replace(/^@+/, ''); openExternal(u ? `https://www.instagram.com/${encodeURIComponent(u)}/` : 'https://www.instagram.com/'); }
+  else if (act === 'time') { const msg = `Abhi ka samay hai ${new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })} (${new Date().toLocaleDateString('hi-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })}).`; renderBubbleNode(msg); speak(msg, () => scheduleAutoListen(850), true); }
+  else if (act === 'location') fetchLocation(true);
+  else if (act === 'breathe') { startCountdownTimer(1, '1-Minute Calm Relax', 'breath'); renderBubbleNode('🧘 1-Minute Calm Relax timer start ho gaya hai.'); }
+  else if (act === 'pomodoro') { startCountdownTimer(25, 'Pomodoro Focus Session', 'pomodoro'); renderBubbleNode('🍅 25-Minute Pomodoro focus timer start ho gaya hai.'); }
+  else if (act === 'quiet') {
+    if (!savedQuietSnapshot) { savedQuietSnapshot = { speak: document.getElementById('speak').checked, autoListen: document.getElementById('autoListen').checked, ultron: document.getElementById('ultronMode').checked }; document.getElementById('speak').checked = false; document.getElementById('autoListen').checked = false; document.getElementById('ultronMode').checked = false; stopSpeaking(); stopRecognition(); btn.innerHTML = '<span>🔊</span>Sound ON'; renderBubbleNode('🔇 Quiet Mode ON.'); }
+    else { document.getElementById('speak').checked = savedQuietSnapshot.speak; document.getElementById('autoListen').checked = savedQuietSnapshot.autoListen; document.getElementById('ultronMode').checked = savedQuietSnapshot.ultron; savedQuietSnapshot = null; btn.innerHTML = '<span>🔇</span>Quiet Mode'; renderBubbleNode('🔊 Sound settings restore ho gayin.'); }
+    saveSettings();
+  } else if (act === 'font') { largeTextOn = !largeTextOn; applyBranding(); saveSettings(); renderBubbleNode(largeTextOn ? '🔤 Text size bada kar diya gaya hai.' : '🔤 Text size normal kar diya gaya hai.'); }
+  else if (act === 'dossier') { renderBubbleNode(`📄 Full Report (${companionName}):\n• Mood: ${currentMood} | Readiness: ${computeReadinessScore()}% | Streak: ${streakDays}d\n• Jaanu Girl Mode: ${jaanuModeOn ? 'ON' : 'OFF'} | Jaan Mode: ${jaanModeOn ? 'ON' : 'OFF'}\n• Water: ${waterMl}/${waterGoalMl}ml | Posture: ${postureCount} | Pomodoros: ${pomodoroCount}\n• Tasks: ${tasks.filter(t => !t.done).length} open / ${tasks.length} total\n• Memories: ${memories.length} | Rules: ${learnedRules.length} | Notes: ${notes.length}`); }
+  else if (act === 'backup') exportBackupJson();
+  else if (act === 'restore') document.getElementById('restoreFileInput').click();
+  else if (act === 'update') runAutoUpdateCheck(true);
+}));
+
+document.getElementById('restoreFileInput').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0]; if (!file) return;
+  try { restoreBackupFromObject(JSON.parse(await file.text())); renderBubbleNode('✅ Backup JSON restore ho gaya hai!'); } catch (err) { renderBubbleNode('Backup file valid nahi hai.'); }
+  e.target.value = '';
+});
+
+document.querySelectorAll('.prompt-chips button[data-prompt]').forEach(btn => btn.addEventListener('click', () => ask(btn.dataset.prompt)));
 chatSearch.addEventListener('input', applyChatSearchFilter);
 document.getElementById('clearChatSearch').onclick = () => { chatSearch.value = ''; applyChatSearchFilter(); };
-mic.onclick = () => { if (isListening || recognitionStarting) stopRecognition(); else startRecognition(); };
-orbTrigger.onclick = () => { if (assistantBusy && !isListening) stopSpeaking(); else if (isListening || recognitionStarting) stopRecognition(); else startRecognition(); };
-document.getElementById('dockMic').onclick = () => { if (isListening || recognitionStarting) stopRecognition(); else startRecognition(); };
-document.getElementById('dockSpeaker').onclick = () => { const sp = document.getElementById('speak'); sp.checked = !sp.checked; if (!sp.checked) stopSpeaking(); saveSettings(); syncVoiceControlsUI(); };
-document.getElementById('dockFocus').onclick = () => { const on = document.body.classList.toggle('focus-mode'); document.getElementById('dockFocus').classList.toggle('active-pill', on); };
-document.getElementById('dockChat').onclick = () => { document.body.classList.remove('focus-mode'); document.getElementById('dockFocus').classList.remove('active-pill'); chat.scrollIntoView({ behavior: 'smooth', block: 'start' }); input.focus(); };
-document.getElementById('editCompanionName').onclick = () => { const next = prompt('Assistant ka naya naam likhein:', companionName); if (next && next.trim()) { companionName = next.trim().slice(0, 24); applyBranding(); saveSettings(); } };
-document.querySelectorAll('.theme-dot').forEach(dot => dot.addEventListener('click', () => { orbTheme = dot.dataset.theme || ''; if (dot.style.background) customColor = dot.style.background; applyBranding(); saveSettings(); }));
-document.getElementById('customAccentColor')?.addEventListener('input', (e) => { orbTheme = ''; applyCustomColor(e.target.value); saveSettings(); });
-document.querySelectorAll('.preset-chip').forEach(ch => ch.addEventListener('click', () => applyPreset(ch.dataset.preset || 'companion')));
-quickActionsBar.addEventListener('click', (e) => { const btn = e.target.closest('button[data-action]'); if (btn) handleQuickAction(btn.dataset.action); });
-document.querySelectorAll('.prompt-chips button[data-prompt]').forEach(btn => btn.addEventListener('click', () => ask(btn.dataset.prompt)));
-document.getElementById('newChat').onclick = () => { stopRecognition(); stopSpeaking(); history = []; renderedMessages = []; chat.innerHTML = ''; saveState(); renderBubbleNode('Nayi chat shuru ho gayi hai! 👑'); };
+document.getElementById('toggleCmdGuide').onclick = () => { const g = document.getElementById('cmdGuide'); g.style.display = g.style.display === 'block' ? 'none' : 'block'; };
+document.getElementById('newChat').onclick = () => { stopSpeaking(); stopRecognition(); history = []; renderedMessages = []; saveState(); chat.innerHTML = ''; renderBubbleNode('🆕 Nayi chat shuru ho gayi hai.', 'bot', nowTimeLabel(), false); };
 document.getElementById('regenLast').onclick = () => { if (!lastUserPrompt || assistantBusy) return; ask(lastUserPrompt, true); };
-document.getElementById('stopSpeak').onclick = () => { stopSpeaking(); stopRecognition(); };
+document.getElementById('stopSpeak').onclick = () => { manualStop = true; stopSpeaking(); stopRecognition(); };
 document.getElementById('copyLast').onclick = async () => { if (!lastAssistantReply) return; try { await navigator.clipboard.writeText(lastAssistantReply); } catch (e) {} };
-document.getElementById('readLast').onclick = () => { if (lastAssistantReply) speak(lastAssistantReply, null, true); };
-document.getElementById('testVoiceBtn').onclick = () => { const sample = jaanModeOn ? '🔥 Jaan Mode voice check: bol jaan, awaaz kaisi aa rahi hai?' : jaanuModeOn ? '💗 Jaanu Girl Mode voice check: suniyen na, awaaz bilkul clear hai!' : `👑 ${companionName} voice check: awaaz aur connector dono ready hain.`; speak(sample, null, true); };
-document.getElementById('askWithContextBtn').onclick = () => { const q = input.value.trim() || prompt('Kya poochhna hai?'); if (q && q.trim()) ask(`Mere mood (${currentMood}), readiness (${computeReadinessScore()}%), habits, notes aur saved context ke hisaab se iska jawab do: ${q.trim()}`); };
+document.getElementById('readLast').onclick = () => { if (lastAssistantReply) speak(lastAssistantReply, () => scheduleAutoListen(850), true); };
+document.getElementById('testVoiceBtn').onclick = () => {
+  const sample = jaanModeOn
+    ? '🔥 Jaan Mode voice test bilkul mast chal rahi hai jaan!'
+    : jaanuModeOn
+      ? '💗 Hmph! Jaanu Girl Mode voice test bilkul clear aur pyari aa rahi hai!'
+      : `Namaste! ${companionName} ki voice test bilkul clear chal rahi hai.`;
+  speak(sample, () => scheduleAutoListen(850), true);
+};
 document.getElementById('exportChat').onclick = () => {
   if (!renderedMessages.length) return;
   const txt = renderedMessages.map(m => `[${m.time}] ${m.who === 'user' ? 'Aap' : companionName}: ${m.text}`).join('\n\n');
-  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' }); const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `altaf-ai-chat-${todayKey()}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `altaf-ai-chat-${todayKey()}.txt`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-document.getElementById('toggleCmdGuide').onclick = () => { const g = document.getElementById('cmdGuide'); g.style.display = g.style.display === 'block' ? 'none' : 'block'; };
+document.getElementById('clearChat').onclick = () => {
+  const prevMsgs = [...renderedMessages]; const prevHist = [...history];
+  stopSpeaking(); stopRecognition(); history = []; renderedMessages = []; saveState(); chat.innerHTML = '';
+  renderBubbleNode('Chat clear kar di gayi hai.', 'bot', nowTimeLabel(), false);
+  showUndoBanner('Cleared Chat', () => { history = prevHist; renderedMessages = prevMsgs; saveState(); chat.innerHTML = ''; renderedMessages.forEach(m => renderBubbleNode(m.text, m.who, m.time, false, m.linkUrl, m.sourcePrompt)); });
+};
 document.getElementById('resetAllLocal').onclick = () => {
-  if (!confirm('Kya aap saara local data, tasks, notes, memories aur chat reset karna chahte hain?')) return;
-  Object.values(STORAGE_KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); location.reload();
+  if (!confirm('Kya aap sab local data, tasks, notes aur settings reset karna chahte hain?')) return;
+  Object.values(STORAGE_KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  location.reload();
 };
-document.getElementById('clearChat').onclick = () => { stopRecognition(); stopSpeaking(); history = []; renderedMessages = []; chat.innerHTML = ''; saveState(); };
 
-['speak', 'voice', 'voiceRate', 'voicePitch', 'ultronMode', 'voiceLang', 'autoListen', 'emotionMode', 'aiStyle', 'autoMemoryExtract', 'autoWebAssist', 'autoUpdateToggle'].forEach(id => document.getElementById(id)?.addEventListener('change', () => { saveSettings(); syncVoiceControlsUI(); }));
-document.getElementById('thinkMode')?.addEventListener('change', () => { updateHeaderSubtitle(); saveSettings(); });
-document.getElementById('themeSelect')?.addEventListener('change', (e) => { orbTheme = e.target.value; applyBranding(); saveSettings(); });
-document.getElementById('hapticToggle')?.addEventListener('change', (e) => { hapticOn = e.target.checked; saveSettings(); });
-document.getElementById('shakePowerToggle')?.addEventListener('change', (e) => { shakePowerOn = e.target.checked; saveSettings(); });
-document.getElementById('ecoModeToggle')?.addEventListener('change', (e) => { ecoModeOn = e.target.checked; applyBranding(); saveSettings(); });
-document.getElementById('altafFirstToggle')?.addEventListener('change', (e) => { altafFirstOn = e.target.checked; saveSettings(); });
-document.getElementById('kingCrownToggle')?.addEventListener('change', (e) => { kingCrownOn = e.target.checked; saveSettings(); });
+['themeSelect', 'thinkMode', 'emotionMode', 'aiStyle', 'autoMemoryExtract', 'autoWebAssist', 'speak', 'voice', 'voiceRate', 'voicePitch', 'ultronMode', 'voiceLang', 'autoListen', 'autoUpdateToggle', 'hapticToggle', 'shakePowerToggle', 'ecoModeToggle', 'altafFirstToggle', 'kingCrownToggle'].forEach(id => {
+  const el = document.getElementById(id); if (!el) return;
+  el.addEventListener('change', () => {
+    if (id === 'themeSelect') { orbTheme = el.value; const colorMap = { '': '#38e2ff', 'theme-emerald': '#34d399', 'theme-purple': '#c084fc', 'theme-crimson': '#fb7185', 'theme-gold': '#fbbf24', 'theme-mono': '#e2e8f0' }; customColor = colorMap[orbTheme] || '#38e2ff'; applyBranding(); }
+    if (id === 'hapticToggle') hapticOn = el.checked;
+    if (id === 'shakePowerToggle') shakePowerOn = el.checked;
+    if (id === 'ecoModeToggle') { ecoModeOn = el.checked; applyBranding(); }
+    if (id === 'altafFirstToggle') altafFirstOn = el.checked;
+    if (id === 'kingCrownToggle') kingCrownOn = el.checked;
+    if (id === 'autoListen') {
+      if (el.checked) {
+        manualStop = false;
+        if (!isListening && !recognitionStarting && !assistantBusy) startRecognition();
+      } else {
+        manualStop = true;
+        clearScheduledAutoListen();
+      }
+    }
+    updateHeaderSubtitle(); saveSettings();
+  });
+});
+
+document.getElementById('saveNote').onclick = () => { if (addNoteItem(noteInput.value)) noteInput.value = ''; };
+noteInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (addNoteItem(noteInput.value)) noteInput.value = ''; } });
+document.getElementById('saveMemory').onclick = () => { if (addMemoryItem(memoryInput.value)) memoryInput.value = ''; };
+memoryInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (addMemoryItem(memoryInput.value)) memoryInput.value = ''; } });
+document.getElementById('saveRule').onclick = () => { if (addLearnedRule(ruleInput.value)) ruleInput.value = ''; };
+ruleInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (addLearnedRule(ruleInput.value)) ruleInput.value = ''; } });
+document.getElementById('saveTask').onclick = () => { if (addTaskItem(taskInput.value)) taskInput.value = ''; };
+taskInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (addTaskItem(taskInput.value)) taskInput.value = ''; } });
 
 document.getElementById('mediaSearch').onclick = () => searchMedia(undefined, 'video', false);
 document.getElementById('musicSearch').onclick = () => searchMedia(undefined, 'music', false);
 document.getElementById('videoSearch').onclick = () => searchMedia(undefined, 'video', true);
-document.getElementById('mediaQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchMedia(undefined, 'video', false); });
-document.getElementById('getLocation').onclick = () => fetchLocation(false);
+document.getElementById('mediaQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); searchMedia(undefined, 'video', false); } });
+document.getElementById('getLocation').onclick = () => fetchLocation(true);
 document.getElementById('openMap').onclick = () => { if (lastCoords) openExternal(`https://www.google.com/maps?q=${encodeURIComponent(lastCoords.lat + ',' + lastCoords.lon)}`); else fetchLocation(false); };
 
-function evalSimpleMath(expr) {
-  const cleaned = String(expr || '').trim().toLowerCase().replace(/×/g, '*').replace(/÷/g, '/').replace(/plus/g, '+').replace(/minus/g, '-').replace(/into|by/g, '*');
-  if (!cleaned || !/^[0-9+\-*/().%\s]+$/.test(cleaned)) return null;
-  if (/[a-zA-Z_$]/.test(cleaned)) return null;
-  const val = Function(`"use strict"; return (${cleaned});`)();
-  return (typeof val === 'number' && Number.isFinite(val)) ? val : null;
-}
-document.getElementById('calcTool').onclick = () => { const raw = prompt('Calculation likhein (jaise: 250 * 4 + 50):', '25 + 75'); if (!raw) return; const ans = evalSimpleMath(raw); smartResult.textContent = ans !== null ? `🧮 ${raw} = ${ans}` : 'Sahi math expression likhein.'; };
-document.getElementById('calcMPlus').onclick = () => { const raw = prompt('Memory mein jodne ke liye number/expression:', String(calcMemoryVal || 0)); if (!raw) return; const v = evalSimpleMath(raw); if (v !== null) { calcMemoryVal += v; localStorage.setItem(STORAGE_KEYS.calcMem, String(calcMemoryVal)); smartResult.textContent = `🧮 M+ (${v}) → Memory: ${calcMemoryVal}`; } };
-document.getElementById('calcMR').onclick = () => { smartResult.textContent = `🧮 Memory Recall (MR): ${calcMemoryVal}`; };
-document.getElementById('calcMC').onclick = () => { calcMemoryVal = 0; localStorage.setItem(STORAGE_KEYS.calcMem, '0'); smartResult.textContent = '🧮 Memory Cleared (MC = 0)'; };
+let lastCalcResult = 0;
+document.getElementById('calcTool').onclick = () => {
+  const expr = prompt('Expression likhein (jaise: 250*4+120):'); if (!expr) return;
+  const val = evalSimpleMath(expr);
+  if (val === null) { smartResult.textContent = 'Valid math expression likhein.'; return; }
+  lastCalcResult = val; smartResult.textContent = `🧮 ${expr} = ${val} (Mem: ${calcMemoryVal})`;
+};
+document.getElementById('calcMPlus').onclick = () => { calcMemoryVal += Number(lastCalcResult) || 0; localStorage.setItem(STORAGE_KEYS.calcMem, String(calcMemoryVal)); smartResult.textContent = `🧮 M+ Saved → Memory: ${calcMemoryVal}`; };
+document.getElementById('calcMR').onclick = () => { lastCalcResult = calcMemoryVal; smartResult.textContent = `🧮 Memory Recall (MR): ${calcMemoryVal}`; };
+document.getElementById('calcMC').onclick = () => { calcMemoryVal = 0; localStorage.setItem(STORAGE_KEYS.calcMem, '0'); smartResult.textContent = '🧮 Memory Cleared (MC): 0'; };
 
-document.getElementById('batteryTool').onclick = async () => { if (!navigator.getBattery) { smartResult.textContent = 'Is device mein Battery API available nahi hai.'; return; } try { const b = await navigator.getBattery(); smartResult.textContent = `🔋 Battery: ${Math.round(b.level * 100)}% (${b.charging ? 'Charging' : 'Not charging'})`; } catch (e) { smartResult.textContent = 'Battery status nahi mil saka.'; } };
-document.getElementById('alarmTool').onclick = () => { const mins = prompt('Kitne minute baad timer/alarm chahiye?', '10'); if (mins && Number(mins) > 0) startCountdownTimer(Number(mins), 'Alarm / Timer', 'reminder'); };
-document.getElementById('qTimer5').onclick = () => startCountdownTimer(5, 'Quick Timer', 'reminder');
-document.getElementById('qTimer15').onclick = () => startCountdownTimer(15, 'Quick Timer', 'reminder');
-document.getElementById('qTimer30').onclick = () => startCountdownTimer(30, 'Quick Timer', 'reminder');
-document.getElementById('qTimer60').onclick = () => startCountdownTimer(60, 'Quick Timer', 'reminder');
-document.getElementById('cancelTimer').onclick = clearTimerUI;
-document.getElementById('callTool').onclick = () => { const num = prompt('Phone number likhein:'); if (!num) return; const clean = num.replace(/[^+\d]/g, ''); if (!clean) return; smartResult.textContent = `📞 Number ready: ${clean}`; openExternal('tel:' + clean); };
-document.getElementById('weatherTool').onclick = () => { const city = prompt('Kis shehar ka weather dekhna hai?', 'Bhopal'); if (city && city.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(city.trim() + ' weather')); };
-document.getElementById('newsTool').onclick = () => { const topic = prompt('Kis topic ki news dekhni hai?', 'India latest news'); if (topic && topic.trim()) openExternal('https://news.google.com/search?q=' + encodeURIComponent(topic.trim())); };
+document.getElementById('batteryTool').onclick = async () => {
+  if (!navigator.getBattery) { smartResult.textContent = 'Is browser mein Battery API available nahi hai.'; return; }
+  try { const bat = await navigator.getBattery(); smartResult.textContent = `🔋 Battery: ${Math.round(bat.level * 100)}% (${bat.charging ? 'Charging' : 'Battery par'})`; } catch (e) { smartResult.textContent = 'Battery status nahi mil saka.'; }
+};
+document.getElementById('alarmTool').onclick = () => { const mins = Number(prompt('Kitne minute ka timer chahiye?', '5')); if (Number.isFinite(mins) && mins > 0) { startCountdownTimer(mins, `${mins}-Min Timer`, 'reminder'); smartResult.textContent = `⏰ ${mins} minute ka timer start ho gaya hai.`; } };
+document.getElementById('qTimer5').onclick = () => { startCountdownTimer(5, '5-Min Timer', 'reminder'); smartResult.textContent = '⏰ 5 min timer start.'; };
+document.getElementById('qTimer15').onclick = () => { startCountdownTimer(15, '15-Min Timer', 'reminder'); smartResult.textContent = '⏰ 15 min timer start.'; };
+document.getElementById('qTimer30').onclick = () => { startCountdownTimer(30, '30-Min Timer', 'reminder'); smartResult.textContent = '⏰ 30 min timer start.'; };
+document.getElementById('qTimer60').onclick = () => { startCountdownTimer(60, '60-Min Timer', 'reminder'); smartResult.textContent = '⏰ 60 min timer start.'; };
+document.getElementById('cancelTimer').onclick = () => { clearTimerUI(); smartResult.textContent = 'Timer cancel kar diya gaya hai.'; };
+
+document.getElementById('callTool').onclick = () => { const raw = (prompt('Phone number likhein:') || '').trim(); const clean = raw.replace(/[^+\d]/g, ''); if (!clean) return; smartResult.textContent = `📞 Number ready: ${clean}`; const a = document.createElement('a'); a.href = 'tel:' + clean; a.click(); };
+document.getElementById('weatherTool').onclick = () => { const city = (prompt('Shehar ka naam likhein (jaise: Bhopal, Indore, Delhi):') || '').trim(); if (!city) return; openExternal('https://www.google.com/search?q=' + encodeURIComponent(city + ' weather')); };
+document.getElementById('newsTool').onclick = () => { const topic = (prompt('News topic likhein (ya khali chhodein):') || '').trim(); openExternal('https://news.google.com/search?q=' + encodeURIComponent(topic || 'India latest news')); };
 document.getElementById('matrixJumpTool').onclick = () => { document.getElementById('kingMatrixPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
-let tttBoard = Array(9).fill(''), tttOver = false, activeGame = 'ttt', reflexSeq = [], reflexStep = 0, reflexAccepting = false, reflexScore = 0;
-function checkTttWinner(b) { for (const [a, c, d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]) { if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a]; } return b.includes('') ? null : 'draw'; }
-function renderTttBoard() {
-  const grid = document.getElementById('tttGrid'); grid.innerHTML = '';
-  tttBoard.forEach((val, idx) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ttt-cell'; btn.textContent = val; btn.onclick = () => handleTttMove(idx); grid.appendChild(btn); });
+let gameModeType = 'ttt', board = Array(9).fill(''), gameOver = false;
+const tttGrid = document.getElementById('tttGrid'); const tttStatus = document.getElementById('tttStatus'); const reflexGrid = document.getElementById('reflexGrid');
+let reflexTarget = -1, reflexStartAt = 0, reflexBestMs = 0, memSeq = [], memUserIdx = 0, memPlayingSeq = false;
+function checkWinner(b) { for (const [a, c, d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a]; return b.every(Boolean) ? 'draw' : null; }
+function aiMove() { const empty = board.map((v, idx) => v === '' ? idx : -1).filter(idx => idx >= 0); if (!empty.length) return; board[empty[Math.floor(Math.random() * empty.length)]] = 'O'; }
+function renderBoard() {
+  tttGrid.innerHTML = '';
+  board.forEach((val, idx) => {
+    const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'ttt-cell'; cell.textContent = val;
+    cell.onclick = () => {
+      if (gameModeType !== 'ttt' || gameOver || board[idx]) return;
+      board[idx] = 'X'; let res = checkWinner(board);
+      if (!res) { aiMove(); res = checkWinner(board); }
+      renderBoard();
+      if (res === 'X') { gameOver = true; tttStatus.textContent = '🎉 Aap jeet gaye!'; }
+      else if (res === 'O') { gameOver = true; tttStatus.textContent = `🤖 ${companionName} jeet gaya!`; }
+      else if (res === 'draw') { gameOver = true; tttStatus.textContent = '🤝 Match draw ho gaya!'; }
+    };
+    tttGrid.appendChild(cell);
+  });
 }
-function handleTttMove(idx) {
-  if (tttOver || tttBoard[idx]) return; tttBoard[idx] = 'X'; renderTttBoard();
-  let res = checkTttWinner(tttBoard);
-  if (res === 'X') { document.getElementById('tttStatus').textContent = '🎉 Aap jeet gaye!'; tttOver = true; return; }
-  if (res === 'draw') { document.getElementById('tttStatus').textContent = '🤝 Match draw!'; tttOver = true; return; }
-  const empty = tttBoard.map((v, i) => v === '' ? i : -1).filter(i => i >= 0);
-  if (empty.length) {
-    tttBoard[empty[Math.floor(Math.random() * empty.length)]] = 'O'; renderTttBoard();
-    res = checkTttWinner(tttBoard);
-    if (res === 'O') { document.getElementById('tttStatus').textContent = `👑 ${companionName} (O) jeet gaya!`; tttOver = true; return; }
-    if (res === 'draw') { document.getElementById('tttStatus').textContent = '🤝 Match draw!'; tttOver = true; return; }
-  }
-  document.getElementById('tttStatus').textContent = 'Aapki baari (X)';
-}
-function resetTttGame() { tttBoard = Array(9).fill(''); tttOver = false; document.getElementById('tttStatus').textContent = 'Aapki baari (X)'; renderTttBoard(); }
 function startReflexRound() {
-  activeGame = 'reflex'; reflexAccepting = false; reflexStep = 0;
-  document.getElementById('miniGameBox').style.display = 'flex'; document.getElementById('tttGrid').style.display = 'none'; document.getElementById('reflexGrid').style.display = 'grid';
-  reflexSeq.push(Math.floor(Math.random() * 6)); document.getElementById('tttStatus').textContent = `⚡ Pattern dekho (Score: ${reflexScore})...`;
-  reflexSeq.forEach((padIdx, i) => { setTimeout(() => { const el = document.querySelector(`.reflex-pad[data-pad="${padIdx}"]`); if (el) { el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), 280); } }, i * 460); });
-  setTimeout(() => { reflexAccepting = true; document.getElementById('tttStatus').textContent = `👆 Ab wahi sequence tap karo (${reflexSeq.length} steps)`; }, reflexSeq.length * 460 + 120);
+  reflexGrid.querySelectorAll('.reflex-pad').forEach(p => p.classList.remove('lit'));
+  reflexTarget = Math.floor(Math.random() * 6); reflexGrid.querySelector(`.reflex-pad[data-pad="${reflexTarget}"]`)?.classList.add('lit');
+  reflexStartAt = performance.now(); tttStatus.textContent = '⚡ Chamakte pad ko turant tap karein!';
 }
-document.querySelectorAll('.reflex-pad').forEach(pad => {
-  pad.onclick = () => {
-    if (!reflexAccepting) return; const clicked = Number(pad.dataset.pad);
-    if (clicked === reflexSeq[reflexStep]) { reflexStep += 1; if (reflexStep >= reflexSeq.length) { reflexAccepting = false; reflexScore += 1; setTimeout(startReflexRound, 650); } }
-    else { reflexAccepting = false; document.getElementById('tttStatus').textContent = `❌ Galat tap! Final Score: ${reflexScore}. Reset dabayein.`; reflexSeq = []; reflexScore = 0; }
+function startMemoryRound() {
+  memSeq.push(Math.floor(Math.random() * 6)); memUserIdx = 0; memPlayingSeq = true; tttStatus.textContent = `🧩 Sequence dekhein (Level ${memSeq.length})...`;
+  let i = 0;
+  const step = () => {
+    reflexGrid.querySelectorAll('.reflex-pad').forEach(p => p.classList.remove('lit'));
+    if (i >= memSeq.length) { memPlayingSeq = false; tttStatus.textContent = `🧩 Ab wahi sequence tap karein (1/${memSeq.length})`; return; }
+    reflexGrid.querySelector(`.reflex-pad[data-pad="${memSeq[i]}"]`)?.classList.add('lit');
+    i += 1; setTimeout(step, 520);
   };
-});
-document.getElementById('gameTool').onclick = () => { activeGame = 'ttt'; document.getElementById('miniGameBox').style.display = 'flex'; document.getElementById('tttGrid').style.display = 'grid'; document.getElementById('reflexGrid').style.display = 'none'; resetTttGame(); };
-document.getElementById('reflexGameBtn').onclick = () => { reflexSeq = []; reflexScore = 0; startReflexRound(); };
-document.getElementById('memoryGameBtn').onclick = () => { reflexSeq = []; reflexScore = 0; startReflexRound(); };
-document.getElementById('tttReset').onclick = () => { if (activeGame === 'reflex') { reflexSeq = []; reflexScore = 0; startReflexRound(); } else resetTttGame(); };
-document.getElementById('tttClose').onclick = () => { reflexAccepting = false; document.getElementById('miniGameBox').style.display = 'none'; };
+  setTimeout(step, 350);
+}
+reflexGrid.querySelectorAll('.reflex-pad').forEach(pad => pad.addEventListener('click', () => {
+  const idx = Number(pad.dataset.pad);
+  if (gameModeType === 'reflex') {
+    if (idx !== reflexTarget) return;
+    const ms = Math.max(1, Math.round(performance.now() - reflexStartAt));
+    if (!reflexBestMs || ms < reflexBestMs) reflexBestMs = ms;
+    smartResult.textContent = `⚡ Reflex Time: ${ms}ms | Best: ${reflexBestMs}ms`; setTimeout(startReflexRound, 450);
+  } else if (gameModeType === 'memory' && !memPlayingSeq) {
+    if (idx === memSeq[memUserIdx]) {
+      memUserIdx += 1;
+      if (memUserIdx >= memSeq.length) { smartResult.textContent = `🧩 Level ${memSeq.length} clear!`; setTimeout(startMemoryRound, 650); }
+      else tttStatus.textContent = `🧩 Good! (${memUserIdx + 1}/${memSeq.length})`;
+    } else { const reached = Math.max(0, memSeq.length - 1); smartResult.textContent = `🧩 Galat pad! Reached Level ${reached}.`; memSeq = []; memUserIdx = 0; setTimeout(startMemoryRound, 800); }
+  }
+}));
+document.getElementById('gameTool').onclick = () => { gameModeType = 'ttt'; board = Array(9).fill(''); gameOver = false; tttGrid.style.display = 'grid'; reflexGrid.style.display = 'none'; document.getElementById('miniGameBox').style.display = 'flex'; tttStatus.textContent = 'Aapki baari (X)'; renderBoard(); };
+document.getElementById('reflexGameBtn').onclick = () => { gameModeType = 'reflex'; tttGrid.style.display = 'none'; reflexGrid.style.display = 'grid'; document.getElementById('miniGameBox').style.display = 'flex'; startReflexRound(); };
+document.getElementById('memoryGameBtn').onclick = () => { gameModeType = 'memory'; memSeq = []; memUserIdx = 0; tttGrid.style.display = 'none'; reflexGrid.style.display = 'grid'; document.getElementById('miniGameBox').style.display = 'flex'; startMemoryRound(); };
+document.getElementById('tttReset').onclick = () => { if (gameModeType === 'ttt') { board = Array(9).fill(''); gameOver = false; tttStatus.textContent = 'Aapki baari (X)'; renderBoard(); } else if (gameModeType === 'reflex') startReflexRound(); else { memSeq = []; memUserIdx = 0; startMemoryRound(); } };
+document.getElementById('tttClose').onclick = () => { memPlayingSeq = false; document.getElementById('miniGameBox').style.display = 'none'; };
 
-document.getElementById('saveNote').onclick = () => { if (addNoteItem(noteInput.value)) noteInput.value = ''; };
-noteInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (addNoteItem(noteInput.value)) noteInput.value = ''; } });
-document.getElementById('saveMemory').onclick = () => { if (addMemoryItem(memoryInput.value)) memoryInput.value = ''; };
-memoryInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (addMemoryItem(memoryInput.value)) memoryInput.value = ''; } });
-document.getElementById('saveRule').onclick = () => { if (addLearnedRule(ruleInput.value)) ruleInput.value = ''; };
-ruleInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (addLearnedRule(ruleInput.value)) ruleInput.value = ''; } });
-document.getElementById('saveTask').onclick = () => { if (addTaskItem(taskInput.value)) taskInput.value = ''; };
-taskInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (addTaskItem(taskInput.value)) taskInput.value = ''; } });
+send.onclick = () => ask(input.value);
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input.value); } });
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 
-if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = () => pickVoice(); pickVoice(); }
-loadSettings();
-loadSavedState();
-applyBranding();
-updateHeaderSubtitle();
-syncVoiceControlsUI();
+loadSavedData();
 checkIncomingShareParams();
-setStatus('Ready');
 drawOrbVisualizer();
 if (document.getElementById('autoUpdateToggle')?.checked) runAutoUpdateCheck(false);
 </script>
