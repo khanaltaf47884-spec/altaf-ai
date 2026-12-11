@@ -9,8 +9,8 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="description" content="ALTAF AI — Artificial King Smart Studio, 110-Feature Matrix, Jaanu Mode, Jaan Mode & Companion Hub">
-<title>ALTAF AI — Artificial King + Jaanu & Jaan Mode</title>
+<meta name="description" content="ALTAF AI — Artificial King Smart Studio, 110-Feature Matrix, Jaanu Mode, Jaan Mode & Universal Voice Connector">
+<title>ALTAF AI — Universal Voice Connector + Jaanu & Jaan Mode</title>
 <style>
 :root{
   color-scheme:dark;
@@ -171,6 +171,13 @@ header p{margin:2px 0 0;color:var(--muted);font-size:10px;letter-spacing:.3px}
 }
 .protocol-banner strong{color:var(--warn)}
 
+.connector-card{
+  width:100%;max-width:680px;padding:11px 13px;border-radius:16px;
+  background:#091c2e;border:1px solid #236888;font-size:12px;color:#dcf4ff;line-height:1.5;
+  display:flex;flex-direction:column;gap:8px;
+}
+.connector-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
 .jaanu-card{
   width:100%;max-width:680px;padding:11px 13px;border-radius:16px;
   background:#1c0d1f;border:1px solid #7d2d57;font-size:12px;color:#ffe6f0;line-height:1.5;
@@ -322,7 +329,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <div class="logo" aria-hidden="true">👑</div>
     <div>
       <h1 id="headerBrandTitle">ALTAF AI</h1>
-      <p id="subHeader">ARTIFICIAL KING • 110 MATRIX • SMART STUDIO</p>
+      <p id="subHeader">ARTIFICIAL KING • UNIVERSAL VOICE CONNECTOR • 110 MATRIX</p>
     </div>
     <div class="header-right">
       <button type="button" class="hdr-pill-btn" id="cmdPaletteToggle" title="Command Palette (Ctrl+K)">⌘ Cmd</button>
@@ -334,7 +341,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
   <section class="orb-stage" id="orbStage" aria-label="Voice companion orb">
     <div class="top-pill">
       <span>🎙️</span>
-      <span class="live-transcript" id="liveTranscript">Hey Altaf AI, kaise ho?</span>
+      <span class="live-transcript" id="liveTranscript">Bolo kya karna hai — sab connect hai!</span>
       <div class="theme-dots" aria-label="Themes & custom accent">
         <button type="button" class="theme-dot" data-theme="" style="background:#38e2ff" title="Cyan"></button>
         <button type="button" class="theme-dot" data-theme="theme-emerald" style="background:#34d399" title="Emerald"></button>
@@ -367,7 +374,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     </div>
 
     <div class="companion-sub">
-      <span id="orbSubText">Tap orb or mic to talk</span>
+      <span id="orbSubText">Bol kar har connected kaam karwayein</span>
       <span id="micMeterBadge" style="padding:2px 7px;border-radius:999px;background:#0a1e33;border:1px solid #264c73;font-size:10px;color:#9ed8ff">Mic: Ready</span>
       <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </div>
@@ -375,6 +382,20 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
     <div class="protocol-banner" role="region" aria-label="Altaf First Protocol and Artificial King Crown">
       <div><strong>👑 #109 Altaf First Protocol:</strong> Altaf ki care, clarity aur priority sabse upar.</div>
       <div><strong>✨ #110 Artificial King Crown:</strong> Loyal, sharp aur adaptive partner active.</div>
+    </div>
+
+    <div class="connector-card" id="universalConnectorCard" role="region" aria-label="Universal Voice Connector">
+      <div class="connector-card-top">
+        <strong>🔗 Universal Voice & App Connector: <span id="connectorStatusText">READY</span></strong>
+        <div class="row-gap">
+          <button type="button" class="mini-btn" id="speakAndDoBtn">🎙️ Bol Kar Kaam Karao</button>
+          <button type="button" class="mini-btn" id="connectorHelpBtn">📋 Voice Examples</button>
+          <button type="button" class="mini-btn" id="waQuickBtn">💬 WhatsApp</button>
+          <button type="button" class="mini-btn" id="mapsQuickBtn">🗺️ Maps</button>
+          <button type="button" class="mini-btn" id="ytQuickBtn">▶️ YouTube</button>
+        </div>
+      </div>
+      <div id="connectorLogText">Bol kar kahein: "WhatsApp kholo / 9876543210 par message bhejo", "10 minute ka timer lagao aur paani 500ml add karo", "task add karo walk", ya koi bhi sawaal poochein.</div>
     </div>
 
     <div class="jaanu-card" id="jaanuCompanionCard" role="region" aria-label="Jaanu Mode Companion">
@@ -418,7 +439,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
   <section class="hero">
     <h2>Assalamualaikum! 👑</h2>
-    <p>110-Feature Matrix, Jaanu Girl Mode, Jaan Mode (Sexy, Mood, Ladai, Ulti-Seedhi & Mast Romantic), Smart Studio aur Voice Companion — sab ek jagah.</p>
+    <p>Universal Voice Connector, 110-Feature Matrix, Jaanu Girl Mode, Jaan Mode aur Smart Studio — bolte hi connected kaam aur AI jawab dono ready.</p>
   </section>
 
   <div class="preset-row" aria-label="Vibe presets">
@@ -466,7 +487,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
   <div id="cmdPaletteBox" class="cmd-palette">
     <div class="row-gap">
-      <input id="cmdPaletteInput" placeholder="⚡ Type command or filter action (jaise: jaan, jaanu, sexy, ladai, ulti)..." style="flex:1;background:#0e1c30;border:1px solid #2b4e7a;border-radius:10px;color:var(--white);padding:8px 11px;font-size:12px">
+      <input id="cmdPaletteInput" placeholder="⚡ Type command or filter action (jaise: jaan, jaanu, whatsapp, timer, map)..." style="flex:1;background:#0e1c30;border:1px solid #2b4e7a;border-radius:10px;color:var(--white);padding:8px 11px;font-size:12px">
       <button type="button" class="mini-btn" id="closeCmdPalette">✕</button>
     </div>
     <div id="cmdPaletteList" class="cmd-palette-list"></div>
@@ -509,20 +530,21 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
   </div>
 
   <div id="cmdGuide" class="cmd-guide">
-    <strong>Artificial King Smart Commands & #Macros:</strong><br>
-    • <em>"#jaan"</em> → Jaan Mode toggle | <em>"#jaanu"</em> → Jaanu Girl Mode toggle | <em>"#shift"</em> → Shift log | <em>"#water"</em> → +500ml paani | <em>"#focus"</em> → Focus mode<br>
-    • <em>"note likho paani peena hai aur 15 minute ka timer lagao"</em> → Chained actions<br>
-    • <em>"Tum Se Hi song chalao"</em> → YouTube search & open<br>
-    • <em>"task add karo walk par jaana"</em> → Daily task list mein add
+    <strong>Universal Voice & Text Commands (#Macros & Multi-Action):</strong><br>
+    • <em>"10 minute ka timer lagao aur paani 500ml add karo"</em> → Ek saath multiple actions<br>
+    • <em>"WhatsApp par 9876543210 ko message bhejo hello"</em> / <em>"WhatsApp kholo"</em><br>
+    • <em>"Google Maps par Bhopal search karo"</em> / <em>"Google par kya hai search karo"</em><br>
+    • <em>"Note likho ..."</em> / <em>"Task add karo ..."</em> / <em>"Memory mein save karo ..."</em> / <em>"Kharch 50 chai"</em><br>
+    • <em>"#jaan"</em> → Jaan Mode | <em>"#jaanu"</em> → Jaanu Mode | <em>"#shift"</em> → Shift | <em>"#focus"</em> → Focus mode
   </div>
 
   <div class="prompt-chips" aria-label="Suggested prompts">
+    <button type="button" data-prompt="10 minute ka timer lagao aur paani 500ml add karo">⚡ Multi-Action Voice Test</button>
     <button type="button" data-prompt="Jaan mode mein sexy, bold aur mast romantic andaaz mein baat karo">💋 Jaan Sexy & Mast</button>
     <button type="button" data-prompt="Jaan mode mein mujhse thodi ladai aur nok-jhok karo, par dil se mast aur romantic raho">⚡ Jaan Ladai & Romance</button>
     <button type="button" data-prompt="Jaan mode mein mood wali baat karo aur agar koi ulti-seedhi ya slang baat kare toh waise hi full masti mein jawab do">😈 Jaan Mood & Ulti-Seedhi</button>
     <button type="button" data-prompt="Jaanu mode mein girl ki tarah pyaar, thode nakhre aur care ke saath baat karo">💗 Jaanu Girl Baat</button>
     <button type="button" data-prompt="Mujhe aaj ke liye 3 step ka smart action plan banao">⚡ Smart Plan</button>
-    <button type="button" data-prompt="Ek gehri aur dil chhoo lene wali shayari likho">✨ Shayari</button>
   </div>
 
   <div class="chat-search-bar">
@@ -547,7 +569,7 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
   <div class="composer">
     <button id="mic" type="button" class="btn secondary" aria-label="Start or stop voice input">🎙️</button>
-    <input id="prompt" placeholder="Kuch bhi puchein, #jaan / #jaanu likhein ya bol kar sunein..." autocomplete="off">
+    <input id="prompt" placeholder="Bol kar ya likh kar har connected kaam karwayein..." autocomplete="off">
     <button id="send" type="button" class="btn" aria-label="Send message">➤</button>
   </div>
 
@@ -956,45 +978,45 @@ select{background:#10233c;color:var(--white);border:1px solid var(--line);paddin
 
   <div class="privacy-card" role="note" aria-label="Privacy mode">
     <div class="privacy-title">🔒 Privacy Mode: ON</div>
-    Altaf AI sirf aapki chat, pinned replies, custom shortcuts, habits, expenses, hydration, parking lot, shift logs, journal, links, snippets, prompt vault, tasks, notes, memories, learned rules, snapshots, voice notes aur aapke khud start kiye hue mic input par kaam karta hai.
+    Altaf AI sirf aapki chat, pinned replies, custom shortcuts, habits, expenses, hydration, parking lot, shift logs, journal, links, snippets, prompt vault, tasks, notes, memories, learned rules, snapshots, voice notes aur aapke khud start kiye hue mic input par kaam karta hai. Browser/WebView sandbox doosre apps ke andar khud tap nahi kar sakta, par connected links/actions aur app tools ko bolne se turant chalata hai.
   </div>
 
-  <div class="note">Glowing orb ya mic dabakar voice conversation shuru karein. 110-Feature Matrix, Jaanu Girl Mode, Jaan Mode aur Smart Studio yahin ready hain.</div>
+  <div class="note">Bol kar ya likh kar kaam karwayein. Universal Voice Connector, 110-Feature Matrix, Jaanu Girl Mode aur Jaan Mode yahin ready hain.</div>
 </div>
 
 <script>
 const BACKEND_URL = 'https://altaf-ai-backend.khanaltaf47884.workers.dev';
 const STORAGE_KEYS = {
-  history: 'altaf_ai_history_v13',
-  messages: 'altaf_ai_messages_v13',
-  settings: 'altaf_ai_settings_v13',
-  notes: 'altaf_ai_notes_v13',
-  memories: 'altaf_ai_memories_v13',
-  rules: 'altaf_ai_rules_v13',
-  tasks: 'altaf_ai_tasks_v13',
-  pinned: 'altaf_ai_pinned_v13',
-  shortcuts: 'altaf_ai_shortcuts_v13',
-  habits: 'altaf_ai_habits_v13',
-  mood: 'altaf_ai_mood_v13',
-  vault: 'altaf_ai_vault_v13',
-  water: 'altaf_ai_water_v13',
-  topFocus: 'altaf_ai_topfocus_v13',
-  posture: 'altaf_ai_posture_v13',
-  expenses: 'altaf_ai_expenses_v13',
-  budget: 'altaf_ai_budget_v13',
-  journal: 'altaf_ai_journal_v13',
-  links: 'altaf_ai_links_v13',
-  snippets: 'altaf_ai_snippets_v13',
-  streak: 'altaf_ai_streak_v13',
-  lastDay: 'altaf_ai_lastday_v13',
-  calcMem: 'altaf_ai_calcmem_v13',
-  shiftLogs: 'altaf_ai_shiftlogs_v13',
-  parked: 'altaf_ai_parked_v13',
-  snapshots: 'altaf_ai_snapshots_v13',
-  sandbox: 'altaf_ai_sandbox_v13',
-  pinCode: 'altaf_ai_pin_v13',
-  pomodoros: 'altaf_ai_pomodoros_v13',
-  voiceNotes: 'altaf_ai_voicenotes_v13'
+  history: 'altaf_ai_history_v14',
+  messages: 'altaf_ai_messages_v14',
+  settings: 'altaf_ai_settings_v14',
+  notes: 'altaf_ai_notes_v14',
+  memories: 'altaf_ai_memories_v14',
+  rules: 'altaf_ai_rules_v14',
+  tasks: 'altaf_ai_tasks_v14',
+  pinned: 'altaf_ai_pinned_v14',
+  shortcuts: 'altaf_ai_shortcuts_v14',
+  habits: 'altaf_ai_habits_v14',
+  mood: 'altaf_ai_mood_v14',
+  vault: 'altaf_ai_vault_v14',
+  water: 'altaf_ai_water_v14',
+  topFocus: 'altaf_ai_topfocus_v14',
+  posture: 'altaf_ai_posture_v14',
+  expenses: 'altaf_ai_expenses_v14',
+  budget: 'altaf_ai_budget_v14',
+  journal: 'altaf_ai_journal_v14',
+  links: 'altaf_ai_links_v14',
+  snippets: 'altaf_ai_snippets_v14',
+  streak: 'altaf_ai_streak_v14',
+  lastDay: 'altaf_ai_lastday_v14',
+  calcMem: 'altaf_ai_calcmem_v14',
+  shiftLogs: 'altaf_ai_shiftlogs_v14',
+  parked: 'altaf_ai_parked_v14',
+  snapshots: 'altaf_ai_snapshots_v14',
+  sandbox: 'altaf_ai_sandbox_v14',
+  pinCode: 'altaf_ai_pin_v14',
+  pomodoros: 'altaf_ai_pomodoros_v14',
+  voiceNotes: 'altaf_ai_voicenotes_v14'
 };
 
 const FEATURES_110 = [
@@ -1269,6 +1291,13 @@ const jaanRomanticBank = [
   '💞 "Dil chahta hai waqt yahin rok doon, bas tu ho, main hoon, aur dher sari mast-bhari baatein."'
 ];
 
+function setConnectorStatus(msg) {
+  const st = document.getElementById('connectorStatusText');
+  const lg = document.getElementById('connectorLogText');
+  if (st) st.textContent = 'CONNECTED ⚡';
+  if (lg && msg) lg.textContent = msg;
+}
+
 function syncCompanionModesUI() {
   document.body.classList.toggle('jaan-mode', Boolean(jaanModeOn));
   document.body.classList.toggle('jaanu-mode', Boolean(!jaanModeOn && jaanuModeOn));
@@ -1284,46 +1313,31 @@ function syncCompanionModesUI() {
   if (jnSt) jnSt.textContent = jaanModeOn ? 'ON 🔥' : 'OFF';
 
   const statJ = document.getElementById('statJaanu');
-  if (statJ) {
-    statJ.textContent = jaanuModeOn ? 'GIRL ON' : 'OFF';
-    statJ.style.color = jaanuModeOn ? '#ff85b3' : 'var(--cyan)';
-  }
+  if (statJ) { statJ.textContent = jaanuModeOn ? 'GIRL ON' : 'OFF'; statJ.style.color = jaanuModeOn ? '#ff85b3' : 'var(--cyan)'; }
   const statJn = document.getElementById('statJaan');
-  if (statJn) {
-    statJn.textContent = jaanModeOn ? 'JAAN ON' : 'OFF';
-    statJn.style.color = jaanModeOn ? '#ff4d79' : 'var(--cyan)';
-  }
+  if (statJn) { statJn.textContent = jaanModeOn ? 'JAAN ON' : 'OFF'; statJn.style.color = jaanModeOn ? '#ff4d79' : 'var(--cyan)'; }
 
   const jMsg = document.getElementById('jaanuMessageText');
-  if (jMsg) {
-    jMsg.textContent = jaanuModeOn
-      ? 'Jaanu Girl Mode ON hai — pyari ladki ki tarah nakhre, chhota-chhota gussa, jealousy aur dher saari care ke saath baat chal rahi hai.'
-      : 'Jaanu Girl Mode on karne par ALTAF AI pyari ladki ki tarah nakhre, chhota-chhota gussa, jealousy aur full care ke saath react karega.';
-  }
+  if (jMsg) jMsg.textContent = jaanuModeOn
+    ? 'Jaanu Girl Mode ON hai — pyari ladki ki tarah nakhre, chhota-chhota gussa, jealousy aur dher saari care ke saath baat chal rahi hai.'
+    : 'Jaanu Girl Mode on karne par ALTAF AI pyari ladki ki tarah nakhre, chhota-chhota gussa, jealousy aur full care ke saath react karega.';
   const jnMsg = document.getElementById('jaanMessageText');
-  if (jnMsg) {
-    jnMsg.textContent = jaanModeOn
-      ? 'JAAN MODE ON hai — sexy/bold baatein, mood-wali vibe, ladai/jhagda, mast romance, aur samne wale ke style mein ulti-seedhi ya slang/gaali wala full masti mode active hai.'
-      : 'Jaan Mode mein sexy/bold baatein, mood-wali vibe, ladai/jhagda, mast romance, aur samne wale ke style mein ulti-seedhi ya slang/gaali wali full masti chalti hai.';
-  }
+  if (jnMsg) jnMsg.textContent = jaanModeOn
+    ? 'JAAN MODE ON hai — sexy/bold baatein, mood-wali vibe, ladai/jhagda, mast romance, aur samne wale ke style mein ulti-seedhi ya slang/gaali wala full masti mode active hai.'
+    : 'Jaan Mode mein sexy/bold baatein, mood-wali vibe, ladai/jhagda, mast romance, aur samne wale ke style mein ulti-seedhi ya slang/gaali wali full masti chalti hai.';
 }
 
 function setJaanuMode(enable, announce = false) {
   jaanuModeOn = Boolean(enable);
   if (jaanuModeOn) {
-    jaanModeOn = false;
-    activePreset = 'jaanu';
+    jaanModeOn = false; activePreset = 'jaanu';
     document.getElementById('emotionMode').value = 'jealous_playful';
     document.getElementById('voice').value = 'female';
     document.getElementById('voicePitch').value = '1.16';
-  } else if (activePreset === 'jaanu') {
-    activePreset = 'companion';
-  }
+  } else if (activePreset === 'jaanu') activePreset = 'companion';
   syncCompanionModesUI(); applyBranding(); updateHeaderSubtitle(); saveSettings();
   if (announce) {
-    const line = jaanuModeOn
-      ? '💗 Hmph! Jaanu Girl Mode ON ho gaya hai! Ab thode nakhre aur pyara gussa bhi chalega... boliye jaanu, kaise ho?'
-      : 'Jaanu Girl Mode OFF kar diya gaya hai.';
+    const line = jaanuModeOn ? '💗 Hmph! Jaanu Girl Mode ON ho gaya hai! Ab thode nakhre aur pyara gussa bhi chalega... boliye jaanu, kaise ho?' : 'Jaanu Girl Mode OFF kar diya gaya hai.';
     renderBubbleNode(line); speak(line, null, true);
   }
 }
@@ -1331,18 +1345,13 @@ function setJaanuMode(enable, announce = false) {
 function setJaanMode(enable, announce = false) {
   jaanModeOn = Boolean(enable);
   if (jaanModeOn) {
-    jaanuModeOn = false;
-    activePreset = 'jaan';
+    jaanuModeOn = false; activePreset = 'jaan';
     document.getElementById('emotionMode').value = 'lively_friend';
     document.getElementById('voicePitch').value = '1.10';
-  } else if (activePreset === 'jaan') {
-    activePreset = 'companion';
-  }
+  } else if (activePreset === 'jaan') activePreset = 'companion';
   syncCompanionModesUI(); applyBranding(); updateHeaderSubtitle(); saveSettings();
   if (announce) {
-    const line = jaanModeOn
-      ? '🔥 JAAN MODE ON! Ab sexy baatein, mood-wali vibe, ladai, mast romance aur jaisi ulti-seedhi ya gaali/slang baat karega waise hi jawab milega—bol jaan, kya scene hai?'
-      : 'Jaan Mode OFF kar diya gaya hai.';
+    const line = jaanModeOn ? '🔥 JAAN MODE ON! Ab sexy baatein, mood-wali vibe, ladai, mast romance aur jaisi ulti-seedhi ya gaali/slang baat karega waise hi jawab milega—bol jaan, kya scene hai?' : 'Jaan Mode OFF kar diya gaya hai.';
     renderBubbleNode(line); speak(line, null, true);
   }
 }
@@ -1366,10 +1375,8 @@ function getNetworkStatusLabel() {
   return 'Online';
 }
 function updateNetworkBadge() {
-  const el = document.getElementById('statNet');
-  if (!el) return;
-  const label = getNetworkStatusLabel();
-  el.textContent = label;
+  const el = document.getElementById('statNet'); if (!el) return;
+  const label = getNetworkStatusLabel(); el.textContent = label;
   el.style.color = label === 'Offline' ? 'var(--warn)' : 'var(--ok)';
 }
 
@@ -1378,16 +1385,11 @@ window.addEventListener('offline', updateNetworkBadge);
 if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener('change', updateNetworkBadge);
 
 function renderMatrix110() {
-  const grid = document.getElementById('matrixGridList');
-  const countEl = document.getElementById('matrixCountLabel');
+  const grid = document.getElementById('matrixGridList'); const countEl = document.getElementById('matrixCountLabel');
   if (!grid || !countEl) return;
   const q = String(document.getElementById('matrixSearchInput')?.value || '').trim().toLowerCase();
   const catFilter = document.getElementById('matrixFilterSelect')?.value || 'all';
-  const badgeMeta = {
-    active: { text: 'Active', cls: 'badge-active' },
-    ai: { text: 'AI Studio', cls: 'badge-ai' },
-    bridge: { text: 'Bridge/Future', cls: 'badge-bridge' }
-  };
+  const badgeMeta = { active: { text: 'Active', cls: 'badge-active' }, ai: { text: 'AI Studio', cls: 'badge-ai' }, bridge: { text: 'Bridge/Future', cls: 'badge-bridge' } };
   const filtered = FEATURES_110.filter(f => (catFilter === 'all' || f.cat === catFilter) && (!q || f.name.toLowerCase().includes(q) || String(f.n) === q));
   countEl.textContent = `Showing ${filtered.length} of 110 features (#109 Altaf First & #110 Artificial King Crown included)`;
   grid.innerHTML = '';
@@ -1407,17 +1409,14 @@ function renderMatrix110() {
 document.getElementById('matrixSearchInput')?.addEventListener('input', renderMatrix110);
 document.getElementById('matrixFilterSelect')?.addEventListener('change', renderMatrix110);
 document.getElementById('resetMatrixFilterBtn')?.addEventListener('click', () => {
-  document.getElementById('matrixSearchInput').value = '';
-  document.getElementById('matrixFilterSelect').value = 'all';
-  renderMatrix110();
+  document.getElementById('matrixSearchInput').value = ''; document.getElementById('matrixFilterSelect').value = 'all'; renderMatrix110();
 });
 document.getElementById('microLearnBtn')?.addEventListener('click', () => {
   ask('Mujhe aaj ka ek 2-minute micro-learning bite (#102) do: koi ek practical tech, productivity ya clear-thinking tip aasaan bhasha mein samjhao.');
 });
 
 function tryHandleHashMacro(rawText) {
-  const t = String(rawText || '').trim().toLowerCase();
-  if (!t.startsWith('#')) return false;
+  const t = String(rawText || '').trim().toLowerCase(); if (!t.startsWith('#')) return false;
   triggerHaptic(18);
   if (t === '#jaan') { setJaanMode(!jaanModeOn, true); return true; }
   if (t === '#jaanu') { setJaanuMode(!jaanuModeOn, true); return true; }
@@ -1430,14 +1429,12 @@ function tryHandleHashMacro(rawText) {
 }
 
 document.getElementById('macroGuideBtn')?.addEventListener('click', () => {
-  triggerHaptic(14);
-  const g = document.getElementById('cmdGuide'); g.style.display = g.style.display === 'block' ? 'none' : 'block';
+  triggerHaptic(14); const g = document.getElementById('cmdGuide'); g.style.display = g.style.display === 'block' ? 'none' : 'block';
   renderBubbleNode('⚡ Instant #Macros: #jaan, #jaanu, #shift, #water (+500ml), #focus, #plan, #night — input box mein type karke send karein.');
 });
 
 document.getElementById('smartClipDetectBtn')?.addEventListener('click', async () => {
-  triggerHaptic(16);
-  let txt = (await readClipboardSafely()).trim();
+  triggerHaptic(16); let txt = (await readClipboardSafely()).trim();
   if (!txt) txt = (prompt('Clipboard text ya link/number paste karein:') || '').trim();
   if (!txt) return;
   if (/^https?:\/\//i.test(txt)) {
@@ -1452,8 +1449,7 @@ document.getElementById('smartClipDetectBtn')?.addEventListener('click', async (
 });
 
 document.getElementById('netPingTestBtn')?.addEventListener('click', async () => {
-  triggerHaptic(16);
-  const box = document.getElementById('deviceTelemetryBox');
+  triggerHaptic(16); const box = document.getElementById('deviceTelemetryBox');
   if (!navigator.onLine) { box.textContent = '🌐 Network Status: OFFLINE (Local mode & cached vault active).'; return; }
   const t0 = performance.now();
   try { await _nativeFetch(`${BACKEND_URL}?ping=${Date.now()}`, { method: 'GET', cache: 'no-store' }); } catch (e) {}
@@ -1476,21 +1472,17 @@ document.getElementById('permDoctorBtn')?.addEventListener('click', () => {
 });
 
 window.addEventListener('devicemotion', (ev) => {
-  if (!shakePowerOn) return;
-  const acc = ev.accelerationIncludingGravity;
-  if (!acc) return;
+  if (!shakePowerOn) return; const acc = ev.accelerationIncludingGravity; if (!acc) return;
   const mag = Math.sqrt((acc.x || 0) ** 2 + (acc.y || 0) ** 2 + (acc.z || 0) ** 2);
   if (mag > 26 && (Date.now() - lastShakeAt) > 2500) {
     lastShakeAt = Date.now(); triggerHaptic([35, 30, 35]);
-    const on = document.body.classList.toggle('focus-mode');
-    document.getElementById('dockFocus').classList.toggle('active-pill', on);
+    const on = document.body.classList.toggle('focus-mode'); document.getElementById('dockFocus').classList.toggle('active-pill', on);
     renderBubbleNode('📱 Shake detected! Focus mode toggle kiya gaya.');
   }
 });
 
 function tryVoiceHotkey(heardText) {
-  const low = String(heardText || '').trim().toLowerCase();
-  if (!low) return false;
+  const low = String(heardText || '').trim().toLowerCase(); if (!low) return false;
   if (/^(jaan mode|jaan on|jaan off)$/i.test(low)) { setJaanMode(!jaanModeOn, true); return true; }
   if (/^(jaanu mode|jaanu on|jaanu off)$/i.test(low)) { setJaanuMode(!jaanuModeOn, true); return true; }
   if (/^(focus mode|focus on|focus off)$/i.test(low)) { const on = document.body.classList.toggle('focus-mode'); document.getElementById('dockFocus').classList.toggle('active-pill', on); renderBubbleNode(`🎙️ Voice Hotkey: Focus mode ${on ? 'ON' : 'OFF'}`); return true; }
@@ -1524,15 +1516,13 @@ function updateStatsStrip() {
 setInterval(updateStatsStrip, 30000);
 
 function updateStreakCounter() {
-  const today = todayKey();
-  const prevDay = localStorage.getItem(STORAGE_KEYS.lastDay) || '';
+  const today = todayKey(); const prevDay = localStorage.getItem(STORAGE_KEYS.lastDay) || '';
   streakDays = Number(localStorage.getItem(STORAGE_KEYS.streak) || '1') || 1;
   if (prevDay && prevDay !== today) {
     const diffDays = Math.round((new Date(today + 'T00:00:00') - new Date(prevDay + 'T00:00:00')) / 86400000);
     streakDays = diffDays === 1 ? streakDays + 1 : 1;
   }
-  localStorage.setItem(STORAGE_KEYS.lastDay, today);
-  localStorage.setItem(STORAGE_KEYS.streak, String(streakDays));
+  localStorage.setItem(STORAGE_KEYS.lastDay, today); localStorage.setItem(STORAGE_KEYS.streak, String(streakDays));
 }
 
 function showUndoBanner(label, restoreFn) {
@@ -1561,20 +1551,17 @@ async function readClipboardSafely() {
 }
 
 document.getElementById('pasteClipToAskBtn')?.addEventListener('click', async () => {
-  triggerHaptic(16);
-  let txt = (await readClipboardSafely()).trim();
+  triggerHaptic(16); let txt = (await readClipboardSafely()).trim();
   if (!txt) txt = (prompt('Clipboard text paste karein:') || '').trim();
   if (txt) ask(txt);
 });
 document.getElementById('pasteClipToNoteBtn')?.addEventListener('click', async () => {
-  triggerHaptic(16);
-  let txt = (await readClipboardSafely()).trim();
+  triggerHaptic(16); let txt = (await readClipboardSafely()).trim();
   if (!txt) txt = (prompt('Note ke liye text paste karein:') || '').trim();
   if (txt) { addNoteItem(txt); renderBubbleNode('📝 Clipboard text note mein save ho gaya!'); }
 });
 document.getElementById('pasteClipToBoxBtn')?.addEventListener('click', async () => {
-  triggerHaptic(16);
-  let txt = (await readClipboardSafely()).trim();
+  triggerHaptic(16); let txt = (await readClipboardSafely()).trim();
   if (!txt) txt = (prompt('Studio box ke liye text paste karein:') || '').trim();
   if (txt) { document.getElementById('studioText').value = txt; document.getElementById('creatorStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 });
@@ -1582,14 +1569,11 @@ document.getElementById('vibrateTestBtn')?.addEventListener('click', () => { tri
 document.getElementById('nightShiftWindBtn')?.addEventListener('click', () => { triggerHaptic(20); applyPreset('night'); renderBubbleNode('🌙 Night-Shift mode active.'); });
 
 async function inspectDeviceTelemetry() {
-  const env = detectAppEnvLabel();
-  const net = getNetworkStatusLabel();
+  const env = detectAppEnvLabel(); const net = getNetworkStatusLabel();
   const orient = screen.orientation?.type || (window.innerWidth > window.innerHeight ? 'landscape' : 'portrait');
   const dpr = window.devicePixelRatio || 1;
   let batInfo = 'Battery API N/A';
-  if (navigator.getBattery) {
-    try { const b = await navigator.getBattery(); batInfo = `${Math.round(b.level * 100)}% (${b.charging ? 'Charging' : 'On Battery'})`; } catch (e) {}
-  }
+  if (navigator.getBattery) { try { const b = await navigator.getBattery(); batInfo = `${Math.round(b.level * 100)}% (${b.charging ? 'Charging' : 'On Battery'})`; } catch (e) {} }
   document.getElementById('deviceTelemetryBox').textContent = [
     `📱 Environment: ${env} | Platform: ${navigator.platform || 'Android/Mobile'}`,
     `🌐 Network: ${net} | Battery: ${batInfo}`,
@@ -1666,6 +1650,9 @@ document.getElementById('wakeLockBtn')?.addEventListener('click', async () => {
 });
 
 const paletteActions = [
+  { label: '🎙️ Bol Kar Kaam Karao', fn: () => startRecognition() },
+  { label: '💬 WhatsApp Kholo', fn: () => openWhatsAppAction('', '') },
+  { label: '🗺️ Google Maps Kholo', fn: () => openExternal('https://www.google.com/maps') },
   { label: '🔥 Toggle Jaan Mode', fn: () => setJaanMode(!jaanModeOn, true) },
   { label: '💋 Jaan Sexy / Bold', fn: () => document.getElementById('jaanSexyBtn').click() },
   { label: '⚡ Jaan Ladai / Jhagda', fn: () => document.getElementById('jaanFightBtn').click() },
@@ -1673,15 +1660,11 @@ const paletteActions = [
   { label: '😈 Jaan Ulti-Seedhi', fn: () => document.getElementById('jaanUltiBtn').click() },
   { label: '💘 Jaan Mast Romantic', fn: () => document.getElementById('jaanRomanticBtn').click() },
   { label: '💗 Toggle Jaanu Girl Mode', fn: () => setJaanuMode(!jaanuModeOn, true) },
-  { label: '😤 Nakhra / Gussa', fn: () => document.getElementById('jaanuNakhraBtn').click() },
-  { label: '😒 Jealous Check', fn: () => document.getElementById('jaanuJealousBtn').click() },
-  { label: '🎀 Girl Reaction', fn: () => document.getElementById('jaanuReactBtn').click() },
   { label: '🍅 Pomodoro 25m', fn: () => startCountdownTimer(25, 'Pomodoro Focus Session', 'pomodoro') },
   { label: '💧 +500ml Water', fn: () => document.getElementById('addWater500').click() },
   { label: '🧍 Posture +1', fn: () => document.getElementById('postureCheckBtn').click() },
   { label: '⚡ 2-Min Bite (#102)', fn: () => document.getElementById('microLearnBtn').click() },
   { label: '📊 Readiness Score', fn: () => document.getElementById('readinessCalcBtn').click() },
-  { label: '📱 Telemetry', fn: () => inspectDeviceTelemetry() },
   { label: '📸 Save Snapshot', fn: () => quickSnapshot() },
   { label: '💾 Backup JSON', fn: () => exportBackupJson() },
   { label: '⛶ Focus Mode', fn: () => document.getElementById('dockFocus').click() }
@@ -1710,8 +1693,7 @@ document.getElementById('cmdPaletteInput')?.addEventListener('input', (e) => ren
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleCommandPalette(); } });
 
 document.getElementById('runGlobalSearchBtn')?.addEventListener('click', () => {
-  const q = String(document.getElementById('globalVaultQuery')?.value || '').trim().toLowerCase();
-  const out = document.getElementById('globalSearchResults');
+  const q = String(document.getElementById('globalVaultQuery')?.value || '').trim().toLowerCase(); const out = document.getElementById('globalSearchResults');
   if (!q) { out.textContent = 'Koi search word likhein.'; return; }
   const hits = [];
   notes.forEach(x => { if (x.text.toLowerCase().includes(q)) hits.push(`📝 Note: ${x.text}`); });
@@ -1722,8 +1704,7 @@ document.getElementById('runGlobalSearchBtn')?.addEventListener('click', () => {
   out.textContent = hits.length ? hits.slice(0, 20).join('\n') : `"${q}" ke liye koi saved item nahi mila.`;
 });
 document.getElementById('clearGlobalSearchBtn')?.addEventListener('click', () => {
-  document.getElementById('globalVaultQuery').value = '';
-  document.getElementById('globalSearchResults').textContent = 'Yahan sab saved items ke search results dikhenge.';
+  document.getElementById('globalVaultQuery').value = ''; document.getElementById('globalSearchResults').textContent = 'Yahan sab saved items ke search results dikhenge.';
 });
 
 function syncVoiceControlsUI() {
@@ -1752,13 +1733,9 @@ function getAccentHex() {
 }
 
 function applyCustomColor(hex) {
-  customColor = hex || '#38e2ff';
-  const root = document.documentElement.style;
-  if (!jaanModeOn && !jaanuModeOn) {
-    root.setProperty('--cyan', customColor); root.setProperty('--orb-core2', customColor); root.setProperty('--orb-glow', customColor + '77');
-  } else {
-    root.removeProperty('--cyan'); root.removeProperty('--orb-core2'); root.removeProperty('--orb-glow');
-  }
+  customColor = hex || '#38e2ff'; const root = document.documentElement.style;
+  if (!jaanModeOn && !jaanuModeOn) { root.setProperty('--cyan', customColor); root.setProperty('--orb-core2', customColor); root.setProperty('--orb-glow', customColor + '77'); }
+  else { root.removeProperty('--cyan'); root.removeProperty('--orb-core2'); root.removeProperty('--orb-glow'); }
   const picker = document.getElementById('customAccentColor'); if (picker) picker.value = customColor;
 }
 
@@ -1770,19 +1747,14 @@ function drawOrbVisualizer() {
     if (ecoModeOn && !isListening && !assistantBusy) { ctx.clearRect(0, 0, w, h); return; }
     ctx.clearRect(0, 0, w, h);
     const active = isListening || assistantBusy;
-    let energy = isListening
-      ? 0.25 + 0.25 * Math.abs(Math.sin(timeMs / 190))
-      : assistantBusy
-        ? 0.45 + 0.35 * Math.sin(timeMs / 130)
-        : 0;
+    const energy = isListening ? 0.25 + 0.25 * Math.abs(Math.sin(timeMs / 190)) : assistantBusy ? 0.45 + 0.35 * Math.sin(timeMs / 130) : 0;
     const pulseR = 84 + energy * 18;
     ctx.save(); ctx.beginPath();
     const points = ecoModeOn ? 32 : 64;
     for (let i = 0; i <= points; i++) {
       const angle = (i / points) * Math.PI * 2;
       const wave = active ? Math.sin(angle * 6 + timeMs / 160) * (3 + energy * 10) : Math.sin(angle * 3 + timeMs / 700) * 1.2;
-      const r = pulseR + wave;
-      const x = cx + Math.cos(angle) * r; const y = cy + Math.sin(angle) * r;
+      const r = pulseR + wave; const x = cx + Math.cos(angle) * r; const y = cy + Math.sin(angle) * r;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.closePath(); ctx.strokeStyle = getAccentHex(); ctx.globalAlpha = active ? 0.88 : 0.32; ctx.lineWidth = active ? 2.5 : 1.3; ctx.stroke(); ctx.restore();
@@ -1823,12 +1795,11 @@ function applyPreset(presetName) {
 }
 
 function setStatus(s) {
-  const upper = String(s || 'READY').toUpperCase();
-  statusEl.textContent = '● ' + upper;
+  const upper = String(s || 'READY').toUpperCase(); statusEl.textContent = '● ' + upper;
   const active = isListening || assistantBusy || upper === 'SPEAKING' || upper === 'LISTENING';
   orbStage.classList.toggle('is-active', active);
   orbTrigger.textContent = isListening ? '⏹' : assistantBusy ? '🔊' : '▶';
-  orbSubText.textContent = isListening ? 'Hearing you...' : assistantBusy ? (upper === 'THINKING' ? 'Thinking deeply...' : 'Speaking...') : 'Tap orb or mic to talk';
+  orbSubText.textContent = isListening ? 'Sun raha hoon — jo bologe wahi karunga...' : assistantBusy ? (upper === 'THINKING' ? 'Thinking deeply...' : 'Speaking...') : 'Bol kar har connected kaam karwayein';
   syncVoiceControlsUI();
 }
 
@@ -1836,7 +1807,7 @@ function updateHeaderSubtitle() {
   const t = document.getElementById('thinkMode')?.value || 'deep';
   const e = document.getElementById('emotionMode')?.value || 'jealous_playful';
   const modeTag = jaanModeOn ? ' • JAAN MODE 🔥' : jaanuModeOn ? ' • JAANU GIRL MODE 💗' : '';
-  subHeader.textContent = `ARTIFICIAL KING • 110 MATRIX • ${t === 'deep' ? 'DEEP THINK' : t === 'fast' ? 'FAST' : 'BALANCED'} • ${e === 'jealous_playful' ? 'PLAYFUL JEALOUSY' : e === 'human_empathy' ? 'HUMAN EMPATHY' : 'LIVELY FRIEND'}${modeTag}`;
+  subHeader.textContent = `ARTIFICIAL KING • VOICE CONNECTOR • ${t === 'deep' ? 'DEEP THINK' : t === 'fast' ? 'FAST' : 'BALANCED'} • ${e === 'jealous_playful' ? 'PLAYFUL JEALOUSY' : e === 'human_empathy' ? 'HUMAN EMPATHY' : 'LIVELY FRIEND'}${modeTag}`;
 }
 
 function saveState() {
@@ -1863,6 +1834,26 @@ function checkIncomingShareParams() {
 document.getElementById('shareAskAi')?.addEventListener('click', () => { if (caughtShareText) { ask('Is shared content ka summary aur helpful breakdown do:\n' + caughtShareText); document.getElementById('shareCatchBox').style.display = 'none'; } });
 document.getElementById('shareSaveNote')?.addEventListener('click', () => { if (caughtShareText) { addNoteItem('Shared: ' + caughtShareText); document.getElementById('shareCatchBox').style.display = 'none'; } });
 document.getElementById('shareDismiss')?.addEventListener('click', () => { caughtShareText = ''; document.getElementById('shareCatchBox').style.display = 'none'; });
+
+document.getElementById('speakAndDoBtn')?.addEventListener('click', () => startRecognition());
+document.getElementById('connectorHelpBtn')?.addEventListener('click', () => {
+  const txt = '🎤 Bol kar yeh sab karwayein:\n• "10 minute ka timer lagao aur paani 500ml add karo"\n• "Task add karo walk" / "Note likho ..." / "Memory mein save karo ..."\n• "WhatsApp par 9876543210 ko message bhejo hi" / "WhatsApp kholo"\n• "Google Maps par Bhopal search karo" / "Google par kya hai search karo"\n• "Jaan mode on" / "Jaanu mode on" / "Focus mode on"';
+  setConnectorStatus(txt); renderBubbleNode(txt);
+});
+document.getElementById('waQuickBtn')?.addEventListener('click', () => openWhatsAppAction('', ''));
+document.getElementById('mapsQuickBtn')?.addEventListener('click', () => openExternal('https://www.google.com/maps'));
+document.getElementById('ytQuickBtn')?.addEventListener('click', () => openExternal('https://www.youtube.com/'));
+
+function openWhatsAppAction(phoneRaw = '', msgText = '') {
+  const digits = String(phoneRaw || '').replace(/\D/g, '');
+  const normalizedPhone = digits.length === 10 ? '91' + digits : digits;
+  const encodedMsg = encodeURIComponent(String(msgText || '').trim());
+  const url = normalizedPhone
+    ? `https://wa.me/${normalizedPhone}${encodedMsg ? '?text=' + encodedMsg : ''}`
+    : `https://api.whatsapp.com/send${encodedMsg ? '?text=' + encodedMsg : ''}`;
+  setConnectorStatus(`💬 WhatsApp link ready: ${normalizedPhone || 'General Chat'}`);
+  openExternal(url);
+}
 
 document.getElementById('jaanuToggleBtn')?.addEventListener('click', () => { triggerHaptic(18); setJaanuMode(!jaanuModeOn, true); });
 document.getElementById('jaanuModeQuickBtn')?.addEventListener('click', () => { triggerHaptic(18); setJaanuMode(!jaanuModeOn, true); });
@@ -1906,22 +1897,22 @@ document.getElementById('jaanSexyBtn')?.addEventListener('click', () => {
   document.getElementById('jaanMessageText').textContent = line; renderBubbleNode(line); speak(line, null, true);
 });
 document.getElementById('jaanFightBtn')?.addEventListener('click', () => {
-  triggerHaptic([30, 20, 30]); if (!jaanModeOn) setJaanuMode(true, false);
+  triggerHaptic([30, 20, 30]); if (!jaanModeOn) setJaanMode(true, false);
   const line = jaanFightBank[Math.floor(Math.random() * jaanFightBank.length)];
   document.getElementById('jaanMessageText').textContent = line; renderBubbleNode(line); speak(line, null, true);
 });
 document.getElementById('jaanMoodBtn')?.addEventListener('click', () => {
-  triggerHaptic(18); if (!jaanModeOn) setJaanuMode(true, false);
+  triggerHaptic(18); if (!jaanModeOn) setJaanMode(true, false);
   const line = jaanMoodBank[Math.floor(Math.random() * jaanMoodBank.length)];
   document.getElementById('jaanMessageText').textContent = line; renderBubbleNode(line); speak(line, null, true);
 });
 document.getElementById('jaanUltiBtn')?.addEventListener('click', () => {
-  triggerHaptic([25, 25, 25]); if (!jaanModeOn) setJaanuMode(true, false);
+  triggerHaptic([25, 25, 25]); if (!jaanModeOn) setJaanMode(true, false);
   const line = jaanUltiBank[Math.floor(Math.random() * jaanUltiBank.length)];
   document.getElementById('jaanMessageText').textContent = line; renderBubbleNode(line); speak(line, null, true);
 });
 document.getElementById('jaanRomanticBtn')?.addEventListener('click', () => {
-  triggerHaptic(18); if (!jaanModeOn) setJaanuMode(true, false);
+  triggerHaptic(18); if (!jaanModeOn) setJaanMode(true, false);
   const line = jaanRomanticBank[Math.floor(Math.random() * jaanRomanticBank.length)];
   document.getElementById('jaanMessageText').textContent = line; renderBubbleNode(line); speak(line, null, true);
 });
@@ -2062,6 +2053,13 @@ function quickSnapshot() {
 }
 document.getElementById('saveSnapshotBtn').onclick = quickSnapshot;
 
+function addExpenseItem(title, amount) {
+  const cleanTitle = String(title || '').trim(); const amt = Number(amount);
+  if (!cleanTitle || !Number.isFinite(amt) || amt <= 0) return false;
+  expenses.unshift({ id: Date.now(), title: cleanTitle.slice(0, 60), amount: amt });
+  expenses = expenses.slice(0, 50); localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses)); renderExpenses(); return true;
+}
+
 function renderExpenses() {
   const total = expenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
   document.getElementById('expenseSummaryLabel').textContent = `Spent ₹${total}`;
@@ -2080,10 +2078,9 @@ function renderExpenses() {
 }
 document.getElementById('saveBudgetBtn').onclick = () => { const b = Number(document.getElementById('budgetInput').value); if (!Number.isFinite(b) || b < 0) return; dailyBudget = b; localStorage.setItem(STORAGE_KEYS.budget, String(dailyBudget)); renderExpenses(); };
 document.getElementById('addExpBtn').onclick = () => {
-  const title = document.getElementById('expTitleInput').value.trim(); const amt = Number(document.getElementById('expAmtInput').value);
-  if (!title || !Number.isFinite(amt) || amt <= 0) return;
-  expenses.unshift({ id: Date.now(), title: title.slice(0, 60), amount: amt }); expenses = expenses.slice(0, 50); localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
-  document.getElementById('expTitleInput').value = ''; document.getElementById('expAmtInput').value = ''; renderExpenses();
+  if (addExpenseItem(document.getElementById('expTitleInput').value, document.getElementById('expAmtInput').value)) {
+    document.getElementById('expTitleInput').value = ''; document.getElementById('expAmtInput').value = '';
+  }
 };
 
 function setStudioOut(txt) { document.getElementById('studioOutput').textContent = txt; }
@@ -2153,8 +2150,7 @@ function renderVault() {
 document.getElementById('saveVault').onclick = () => { const title = document.getElementById('vaultTitleInput').value.trim(); const promptText = document.getElementById('vaultPromptInput').value.trim(); if (!title || !promptText) return; promptVault.unshift({ id: Date.now(), title: title.slice(0, 40), prompt: promptText.slice(0, 400) }); promptVault = promptVault.slice(0, 25); localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(promptVault)); document.getElementById('vaultTitleInput').value = ''; document.getElementById('vaultPromptInput').value = ''; renderVault(); };
 
 function renderCustomShortcuts() {
-  quickActionsBar.querySelectorAll('.custom-quick-btn').forEach(el => el.remove());
-  shortcutsList.innerHTML = '';
+  quickActionsBar.querySelectorAll('.custom-quick-btn').forEach(el => el.remove()); shortcutsList.innerHTML = '';
   customShortcuts.forEach((sc) => {
     const topBtn = document.createElement('button'); topBtn.type = 'button'; topBtn.className = 'quick custom-quick-btn'; topBtn.innerHTML = '<span>⚡</span>' + sc.label;
     topBtn.onclick = () => { if (/^https?:\/\//i.test(sc.value)) openExternal(sc.value); else ask(sc.value); };
@@ -2172,8 +2168,7 @@ document.getElementById('saveShortcut').onclick = () => { const label = document
 
 function autoExtractMemoryFromText(rawText) {
   if (!document.getElementById('autoMemoryExtract')?.checked) return;
-  const t = String(rawText || '').trim();
-  if (t.length < 8 || t.length > 160) return;
+  const t = String(rawText || '').trim(); if (t.length < 8 || t.length > 160) return;
   if (/^(kya|kaise|kab|kahan|kaun|why|what|how|when|where|search|song|time|location|stop|game)/i.test(t)) return;
   if (/\b(mujhe|mera|meri|mere|main hoon|i am|my favorite|i like|i love|mujhe pasand)\b/i.test(t)) addMemoryItem('Auto-learned: ' + t);
 }
@@ -2465,11 +2460,11 @@ function startRecognition() {
     recognition.onstart = () => {
       recognitionStarting = false; isListening = true; setStatus('Listening');
       const badge = document.getElementById('micMeterBadge'); if (badge) badge.textContent = 'Mic: Live 🎙️';
-      liveTranscript.textContent = 'Sun raha hoon... boliye';
+      liveTranscript.textContent = 'Sun raha hoon... boliye kya karna hai!';
     };
     recognition.onresult = (e) => {
       let interim = '', finalText = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) finalText += t; else interim += t; }
+      for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.result[i][0].transcript; if (e.results[i].isFinal) finalText += t; else interim += t; }
       const shown = (finalText || interim).trim();
       if (shown) { input.value = shown; liveTranscript.textContent = shown; }
       if (finalText.trim()) {
@@ -2549,34 +2544,112 @@ function renderMemories() {
 }
 
 function tryLocalAction(rawText) {
-  const text = String(rawText || '').trim(); const low = text.toLowerCase(); if (!text) return null;
+  const text = String(rawText || '').trim();
+  const low = text.toLowerCase();
+  if (!text) return null;
   if (tryHandleHashMacro(text)) return { handled: true, spoken: 'Macro chal gaya.' };
-  const chainedParts = text.split(/\s+(?:aur|and)\s+/i);
-  if (chainedParts.length > 1) {
-    const results = [];
-    for (const part of chainedParts) {
-      const mMin = part.match(/(\d+(?:\.\d+)?)\s*(?:minute|min|मिनट)/i);
-      if (/\b(?:timer|alarm|याद दिला|remind)\b/i.test(part) && mMin) { startCountdownTimer(Number(mMin[1]), part.trim().slice(0, 40)); results.push(`${mMin[1]} minute ka timer laga diya hai`); }
-      const noteMatch = part.match(/(?:note\s*(?:likho|save\s*karo|mein\s*likho)|likh\s*lo)\s+(.+)/i);
-      if (noteMatch && noteMatch[1] && addNoteItem(noteMatch[1].trim())) results.push(`note save kar liya "${noteMatch[1].trim()}"`);
-      const taskMatch = part.match(/(?:task\s*(?:add\s*karo|jodo)|routine\s*mein\s*jodo)\s+(.+)/i);
-      if (taskMatch && taskMatch[1] && addTaskItem(taskMatch[1].trim())) results.push(`task add kar diya "${taskMatch[1].trim()}"`);
+
+  const results = [];
+  let openedLink = '';
+
+  const parts = text.split(/\s+(?:aur|and)\s+/i);
+  for (const part of parts) {
+    const pLow = part.trim().toLowerCase();
+    if (!pLow) continue;
+
+    if (/\b(jaan\s*mode\s*(on|chalu)|jaan\s*mode\s*lagao)\b/i.test(pLow)) { setJaanMode(true, false); results.push('Jaan Mode ON kar diya'); continue; }
+    if (/\b(jaan\s*mode\s*(off|band))\b/i.test(pLow)) { setJaanMode(false, false); results.push('Jaan Mode OFF kar diya'); continue; }
+    if (/\b(jaanu\s*mode\s*(on|chalu)|jaanu\s*mode\s*lagao)\b/i.test(pLow)) { setJaanuMode(true, false); results.push('Jaanu Mode ON kar diya'); continue; }
+    if (/\b(jaanu\s*mode\s*(off|band))\b/i.test(pLow)) { setJaanuMode(false, false); results.push('Jaanu Mode OFF kar diya'); continue; }
+    if (/\b(focus\s*mode\s*(on|chalu))\b/i.test(pLow)) { document.body.classList.add('focus-mode'); document.getElementById('dockFocus').classList.add('active-pill'); results.push('Focus mode ON kar diya'); continue; }
+    if (/\b(focus\s*mode\s*(off|band))\b/i.test(pLow)) { document.body.classList.remove('focus-mode'); document.getElementById('dockFocus').classList.remove('active-pill'); results.push('Focus mode OFF kar diya'); continue; }
+
+    const waterMatch = pLow.match(/(?:paani|water)\s*(?:add|jodo|\+|plus)?\s*(\d{2,4})\s*(?:ml)?/i) || pLow.match(/(\d{2,4})\s*ml\s*(?:paani|water)/i);
+    if (waterMatch && Number(waterMatch[1]) > 0) {
+      const addMl = Number(waterMatch[1]); waterMl += addMl; localStorage.setItem(STORAGE_KEYS.water, String(waterMl)); renderHydrationFocusPosture();
+      results.push(`+${addMl}ml paani add kar diya (${waterMl}/${waterGoalMl}ml)`); continue;
     }
-    if (results.length) { const reply = 'Done! Maine ' + results.join(' aur ') + '.'; renderBubbleNode(reply); return { handled: true, spoken: reply }; }
+
+    const mMin = pLow.match(/(\d+(?:\.\d+)?)\s*(?:minute|min|मिनट)/i);
+    if (/\b(?:timer|alarm|याद दिला|remind)\b/i.test(pLow) && mMin) {
+      startCountdownTimer(Number(mMin[1]), part.trim().slice(0, 40));
+      results.push(`${mMin[1]} minute ka timer laga diya`); continue;
+    }
+
+    const expMatch = part.trim().match(/^(?:kharch|expense|spent)\s+(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)\s+(.+)/i);
+    if (expMatch && addExpenseItem(expMatch[2].trim(), Number(expMatch[1]))) {
+      results.push(`kharch ₹${expMatch[1]} (${expMatch[2].trim()}) add kar diya`); continue;
+    }
+
+    const memMatch = part.trim().match(/^(?:memory\s*(?:mein\s*)?(?:save|add|likho)|yaad\s*rakho)\s+(.+)/i);
+    if (memMatch && addMemoryItem(memMatch[1].trim())) {
+      results.push(`memory mein save kar liya "${memMatch[1].trim()}"`); continue;
+    }
+
+    const ruleMatch = part.trim().match(/^(?:yaad\s*rakhna\s*ki|rule\s*(?:likho|add\s*karo)|aise\s*jawab\s*dena\s*ki)\s+(.+)/i);
+    if (ruleMatch && addLearnedRule(ruleMatch[1].trim())) {
+      results.push(`rule seekh liya "${ruleMatch[1].trim()}"`); continue;
+    }
+
+    const taskMatch = part.trim().match(/^(?:task\s*(?:add\s*karo|jodo)|routine\s*mein\s*jodo)\s+(.+)/i);
+    if (taskMatch && addTaskItem(taskMatch[1].trim())) {
+      results.push(`task add kar diya "${taskMatch[1].trim()}"`); continue;
+    }
+
+    const noteMatch = part.trim().match(/^(?:note\s*(?:likho|save\s*karo|mein\s*likho)|likh\s*lo)\s+(.+)/i);
+    if (noteMatch && addNoteItem(noteMatch[1].trim())) {
+      results.push(`note save kar liya "${noteMatch[1].trim()}"`); continue;
+    }
+
+    const waSendMatch = part.trim().match(/whatsapp\s*(?:par|pe|mein)?\s*(\+?[0-9\s-]{8,16})\s*(?:ko|par|pe)?\s*(?:message|msg|bhejo|send)?\s*(.*)/i);
+    if (waSendMatch) {
+      const num = waSendMatch[1].trim(); const msgBody = (waSendMatch[2] || '').replace(/^(?:bhejo|send|message|msg)\s*/i, '').trim();
+      openWhatsAppAction(num, msgBody);
+      results.push(`WhatsApp (${num}) open kar diya`); continue;
+    }
+    if (/\b(whatsapp\s*kholo|open\s*whatsapp)\b/i.test(pLow)) {
+      openWhatsAppAction('', ''); results.push('WhatsApp open kar diya'); continue;
+    }
+
+    const mapSearchMatch = part.trim().match(/(?:google\s*maps|maps)\s*(?:par|pe)?\s+(.+?)\s*(?:search\s*karo|dikhao|dhundo|kholo)?$/i);
+    if (mapSearchMatch && mapSearchMatch[1] && !/^(kholo|open)$/i.test(mapSearchMatch[1].trim())) {
+      const placeQ = mapSearchMatch[1].trim();
+      const gMapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(placeQ);
+      openedLink = gMapUrl; openExternal(gMapUrl); results.push(`Google Maps par "${placeQ}" search kar diya`); continue;
+    }
+    if (/\b(google\s*maps\s*kholo|maps\s*kholo|open\s*maps)\b/i.test(pLow)) {
+      const gMapUrl = 'https://www.google.com/maps'; openedLink = gMapUrl; openExternal(gMapUrl); results.push('Google Maps open kar diya'); continue;
+    }
+
+    const googleSearchMatch = part.trim().match(/^(?:google\s*(?:par|pe)?\s+)(.+?)\s*(?:search\s*karo|dhundo)?$/i);
+    if (googleSearchMatch && googleSearchMatch[1]) {
+      const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(googleSearchMatch[1].trim());
+      openedLink = gUrl; openExternal(gUrl); results.push(`Google par "${googleSearchMatch[1].trim()}" search kar diya`); continue;
+    }
+
+    if (/\b(kya\s*time|time\s*kya|samay\s*kya|current\s*time|aaj\s*ki\s*tarikh|date\s*kya)\b/i.test(pLow)) {
+      results.push(`samay hai ${new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' })} (${new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'short' })})`); continue;
+    }
+
+    if (/\b(meri\s*location|location\s*kya|main\s*kahan|where\s*am\s*i)\b/i.test(pLow)) {
+      fetchLocation(false); results.push('location fetch kar raha hoon'); continue;
+    }
+
+    const ytMatch = part.trim().match(/(.+?)\s+(?:song|gaana|gana|video|bhajan|chalao|banao|play|suno)$/i) || part.trim().match(/^(?:youtube\s*par|yt\s*par|gaana|song|video)\s+(.+)/i);
+    if (ytMatch && ytMatch[1] && !/\b(kya\s*hai|kaise|kyun|matlab|meaning)\b/i.test(pLow)) {
+      const q = ytMatch[1].replace(/\b(song|gaana|gana|video|chalao|banao|play|suno|youtube\s*par|yt\s*par)\b/gi, '').trim();
+      if (q) { searchMedia(q, 'video', true); results.push(`YouTube par "${q}" chala diya`); continue; }
+    }
   }
-  const ruleMatch = text.match(/(?:yaad\s*rakhna\s*ki|rule\s*(?:likho|add\s*karo)|aise\s*jawab\s*dena\s*ki)\s+(.+)/i);
-  if (ruleMatch && ruleMatch[1] && addLearnedRule(ruleMatch[1].trim())) { const reply = `Samajh gaya! Maine naya rule seekh liya: "${ruleMatch[1].trim()}".`; renderBubbleNode(reply); return { handled: true, spoken: reply }; }
-  const taskOnlyMatch = text.match(/^(?:task\s*(?:add\s*karo|jodo)|routine\s*mein\s*jodo)\s+(.+)/i);
-  if (taskOnlyMatch && taskOnlyMatch[1] && addTaskItem(taskOnlyMatch[1].trim())) { const reply = `Task add kar diya hai: "${taskOnlyMatch[1].trim()}".`; renderBubbleNode(reply); return { handled: true, spoken: reply }; }
+
+  if (results.length) {
+    const reply = '⚡ Connected Action Done: Maine ' + results.join(' aur ') + '.';
+    setConnectorStatus(reply);
+    renderBubbleNode(reply, 'bot', nowTimeLabel(), true, openedLink);
+    return { handled: true, spoken: reply };
+  }
+
   if (/^(?:timer\s*band|cancel\s*timer|alarm\s*band)/i.test(low)) { clearTimerUI(); const reply = 'Timer band kar diya hai.'; renderBubbleNode(reply); return { handled: true, spoken: reply }; }
-  const minMatch = low.match(/(\d+(?:\.\d+)?)\s*(?:minute|min|मिनट)/i);
-  if (/\b(?:timer|alarm|याद दिला|remind)\b/i.test(low) && minMatch) { const mins = Number(minMatch[1]); startCountdownTimer(mins, text.slice(0, 45)); const reply = `${mins} minute ka timer shuru kar diya hai.`; renderBubbleNode(reply); return { handled: true, spoken: reply }; }
-  const noteOnlyMatch = text.match(/^(?:note\s*(?:likho|save\s*karo|mein\s*likho)|likh\s*lo)\s+(.+)/i);
-  if (noteOnlyMatch && noteOnlyMatch[1] && addNoteItem(noteOnlyMatch[1].trim())) { const reply = `Note save kar liya hai: "${noteOnlyMatch[1].trim()}".`; renderBubbleNode(reply); return { handled: true, spoken: reply }; }
-  if (/\b(kya\s*time|time\s*kya|samay\s*kya|current\s*time|aaj\s*ki\s*tarikh|date\s*kya)\b/i.test(low)) { const nowText = `Abhi samay hai ${new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })} aur aaj ki tareekh hai ${new Date().toLocaleDateString('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.`; renderBubbleNode(nowText); return { handled: true, spoken: nowText }; }
-  if (/\b(meri\s*location|location\s*kya|main\s*kahan|where\s*am\s*i)\b/i.test(low)) { fetchLocation(true); return { handled: true, spoken: 'Location check kar raha hoon.' }; }
-  const ytMatch = text.match(/(.+?)\s+(?:song|gaana|gana|video|bhajan|chalao|banao|play|suno)$/i) || text.match(/^(?:youtube\s*par|yt\s*par|gaana|song|video)\s+(.+)/i);
-  if (ytMatch && ytMatch[1] && !/\b(kya\s*hai|kaise|kyun|matlab|meaning)\b/i.test(low)) { const q = ytMatch[1].replace(/\b(song|gaana|gana|video|chalao|banao|play|suno|youtube\s*par|yt\s*par)\b/gi, '').trim(); if (q) { searchMedia(q, 'video', true); return { handled: true, spoken: `${q} YouTube par search kar raha hoon.` }; } }
   return null;
 }
 
@@ -2692,7 +2765,7 @@ function buildFullDossierText() {
 
 function exportBackupJson() {
   const payload = {
-    app: 'ALTAF_AI_ARTIFICIAL_KING_V13', exportedAt: new Date().toISOString(),
+    app: 'ALTAF_AI_ARTIFICIAL_KING_V14', exportedAt: new Date().toISOString(),
     settings: { companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn, jaanuModeOn, jaanModeOn, altafFirstOn, kingCrownOn, thinkMode: document.getElementById('thinkMode').value, emotionMode: document.getElementById('emotionMode').value, aiStyle: document.getElementById('aiStyle').value, voiceRate: document.getElementById('voiceRate').value, voicePitch: document.getElementById('voicePitch').value, voiceLang: document.getElementById('voiceLang').value },
     history, messages: renderedMessages, tasks, rules: learnedRules, memories, notes, pinned: pinnedReplies, shortcuts: customShortcuts, habits, vault: promptVault, waterMl, topFocusText, postureCount, pomodoroCount, expenses, dailyBudget, journalLogs, savedLinks, snippets, shiftLogs, streakDays, parked: parkedThoughts, snapshots, sandboxCode
   };
@@ -2703,227 +2776,301 @@ function exportBackupJson() {
 function restoreBackupFromObject(data) {
   if (!data || typeof data !== 'object') return;
   if (Array.isArray(data.history)) history = data.history.slice(-18);
-  if (Array.isArray(data.messages)) { renderedMessages = data.messages.slice(-60); chat.innerHTML = ''; renderedMessages.forEach(m => renderBubbleNode(m.text, m.who, m.time, false, m.linkUrl, m.sourcePrompt)); }
-  if (Array.isArray(data.tasks)) tasks = data.tasks.slice(0, 40);
-  if (Array.isArray(data.rules)) learnedRules = data.rules.slice(0, 20);
-  if (Array.isArray(data.memories)) memories = data.memories.slice(0, 25);
-  if (Array.isArray(data.notes)) notes = data.notes.slice(0, 30);
-  if (Array.isArray(data.pinned)) pinnedReplies = data.pinned.slice(0, 20);
-  if (Array.isArray(data.shortcuts)) customShortcuts = data.shortcuts.slice(0, 15);
-  if (Array.isArray(data.habits)) habits = data.habits.slice(0, 20);
-  if (Array.isArray(data.vault)) promptVault = data.vault.slice(0, 25);
+  if (Array.isArray(data.messages)) { renderedMessages = data.messages.slice(-60); chat.innerHTML = ''; renderedMessages.forEach(m => renderBubbleNode(m.text, m.who, m.time, false, m.linkUrl || '', m.sourcePrompt || '')); }
+  if (Array.isArray(data.tasks)) tasks = data.tasks;
+  if (Array.isArray(data.rules)) learnedRules = data.rules;
+  if (Array.isArray(data.memories)) memories = data.memories;
+  if (Array.isArray(data.notes)) notes = data.notes;
+  if (Array.isArray(data.pinned)) pinnedReplies = data.pinned;
+  if (Array.isArray(data.shortcuts)) customShortcuts = data.shortcuts;
+  if (Array.isArray(data.habits)) habits = data.habits;
+  if (Array.isArray(data.vault)) promptVault = data.vault;
+  if (Array.isArray(data.expenses)) expenses = data.expenses;
+  if (Array.isArray(data.journalLogs)) journalLogs = data.journalLogs;
+  if (Array.isArray(data.savedLinks)) savedLinks = data.savedLinks;
+  if (Array.isArray(data.snippets)) snippets = data.snippets;
+  if (Array.isArray(data.shiftLogs)) shiftLogs = data.shiftLogs;
+  if (Array.isArray(data.parked)) parkedThoughts = data.parked;
+  if (Array.isArray(data.snapshots)) snapshots = data.snapshots;
+  if (typeof data.sandboxCode === 'string') { sandboxCode = data.sandboxCode; document.getElementById('sandboxEditor').value = sandboxCode; runSandbox(); }
   if (typeof data.waterMl === 'number') waterMl = data.waterMl;
   if (typeof data.topFocusText === 'string') topFocusText = data.topFocusText;
   if (typeof data.postureCount === 'number') postureCount = data.postureCount;
   if (typeof data.pomodoroCount === 'number') pomodoroCount = data.pomodoroCount;
-  if (Array.isArray(data.expenses)) expenses = data.expenses.slice(0, 50);
   if (typeof data.dailyBudget === 'number') dailyBudget = data.dailyBudget;
-  if (Array.isArray(data.journalLogs)) journalLogs = data.journalLogs.slice(0, 30);
-  if (Array.isArray(data.savedLinks)) savedLinks = data.savedLinks.slice(0, 30);
-  if (Array.isArray(data.snippets)) snippets = data.snippets.slice(0, 30);
-  if (Array.isArray(data.shiftLogs)) shiftLogs = data.shiftLogs.slice(0, 30);
-  if (Array.isArray(data.parked)) parkedThoughts = data.parked.slice(0, 30);
-  if (Array.isArray(data.snapshots)) snapshots = data.snapshots.slice(0, 8);
-  if (typeof data.sandboxCode === 'string') { sandboxCode = data.sandboxCode; const ed = document.getElementById('sandboxEditor'); if (ed) { ed.value = sandboxCode; runSandbox(); } }
-  if (typeof data.streakDays === 'number' && data.streakDays > 0) streakDays = data.streakDays;
-  const st = data.settings || {};
-  if (st.companionName) companionName = String(st.companionName).slice(0, 24);
-  if (typeof st.orbTheme === 'string') orbTheme = st.orbTheme;
-  if (typeof st.customColor === 'string') customColor = st.customColor;
-  if (typeof st.activePreset === 'string') activePreset = st.activePreset;
-  if (typeof st.currentMood === 'string') currentMood = st.currentMood;
-  if (typeof st.largeTextOn === 'boolean') largeTextOn = st.largeTextOn;
-  if (typeof st.shiftState === 'string') shiftState = st.shiftState;
-  if (typeof st.hapticOn === 'boolean') hapticOn = st.hapticOn;
-  if (typeof st.shakePowerOn === 'boolean') shakePowerOn = st.shakePowerOn;
-  if (typeof st.ecoModeOn === 'boolean') ecoModeOn = st.ecoModeOn;
-  if (typeof st.jaanuModeOn === 'boolean') jaanuModeOn = st.jaanuModeOn;
-  if (typeof st.jaanModeOn === 'boolean') jaanModeOn = st.jaanModeOn;
-  if (typeof st.altafFirstOn === 'boolean') altafFirstOn = st.altafFirstOn;
-  if (typeof st.kingCrownOn === 'boolean') kingCrownOn = st.kingCrownOn;
-  if (st.thinkMode) document.getElementById('thinkMode').value = st.thinkMode;
-  if (st.emotionMode) document.getElementById('emotionMode').value = st.emotionMode;
-  if (st.aiStyle) document.getElementById('aiStyle').value = st.aiStyle;
-  if (st.voiceRate) document.getElementById('voiceRate').value = st.voiceRate;
-  if (st.voicePitch) document.getElementById('voicePitch').value = st.voicePitch;
-  if (st.voiceLang) document.getElementById('voiceLang').value = st.voiceLang;
-
-  saveState(); renderTasks(); renderRules(); renderMemories(); renderNotes(); renderPinned(); renderCustomShortcuts(); renderMoodAndHabits(); renderVault(); renderHydrationFocusPosture(); renderExpenses(); renderJournalLinksSnippets(); renderShiftLog(); renderParkedThoughts(); renderSnapshots(); applyBranding(); saveSettings();
-  renderBubbleNode('📂 Backup restore ho gaya hai!');
+  if (data.settings) {
+    if (data.settings.companionName) companionName = String(data.settings.companionName).slice(0, 24);
+    if (typeof data.settings.orbTheme === 'string') orbTheme = data.settings.orbTheme;
+    if (typeof data.settings.customColor === 'string') customColor = data.settings.customColor;
+    if (typeof data.settings.activePreset === 'string') activePreset = data.settings.activePreset;
+    if (typeof data.settings.currentMood === 'string') currentMood = data.settings.currentMood;
+    if (typeof data.settings.largeTextOn === 'boolean') largeTextOn = data.settings.largeTextOn;
+    if (typeof data.settings.shiftState === 'string') shiftState = data.settings.shiftState;
+    if (typeof data.settings.hapticOn === 'boolean') hapticOn = data.settings.hapticOn;
+    if (typeof data.settings.shakePowerOn === 'boolean') shakePowerOn = data.settings.shakePowerOn;
+    if (typeof data.settings.ecoModeOn === 'boolean') ecoModeOn = data.settings.ecoModeOn;
+    if (typeof data.settings.jaanuModeOn === 'boolean') jaanuModeOn = data.settings.jaanuModeOn;
+    if (typeof data.settings.jaanModeOn === 'boolean') jaanModeOn = data.settings.jaanModeOn;
+    if (typeof data.settings.altafFirstOn === 'boolean') altafFirstOn = data.settings.altafFirstOn;
+    if (typeof data.settings.kingCrownOn === 'boolean') kingCrownOn = data.settings.kingCrownOn;
+    if (data.settings.thinkMode) document.getElementById('thinkMode').value = data.settings.thinkMode;
+    if (data.settings.emotionMode) document.getElementById('emotionMode').value = data.settings.emotionMode;
+    if (data.settings.aiStyle) document.getElementById('aiStyle').value = data.settings.aiStyle;
+    if (data.settings.voiceRate) document.getElementById('voiceRate').value = data.settings.voiceRate;
+    if (data.settings.voicePitch) document.getElementById('voicePitch').value = data.settings.voicePitch;
+    if (data.settings.voiceLang) document.getElementById('voiceLang').value = data.settings.voiceLang;
+  }
+  saveState(); saveSettings(); applyBranding(); updateHeaderSubtitle(); renderAllLists();
 }
 
-document.getElementById('restoreFileInput').addEventListener('change', (e) => {
-  const file = e.target.files?.[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => { try { restoreBackupFromObject(JSON.parse(String(reader.result || '{}'))); } catch (err) { renderBubbleNode('Backup file valid JSON nahi hai.'); } e.target.value = ''; };
-  reader.readAsText(file);
-});
-
-let tttBoard = Array(9).fill(''), tttGameOver = false, activeArcadeMode = 'ttt', reflexSeq = [], reflexStep = 0, reflexPlaying = false;
-function checkTttWinner(b) {
-  const lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-  for (const [a, c, d] of lines) { if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a]; }
-  return b.every(Boolean) ? 'draw' : null;
-}
-function renderTttBoard() {
-  const grid = document.getElementById('tttGrid'); const statusNode = document.getElementById('tttStatus'); if (!grid || !statusNode) return;
-  grid.style.display = 'grid'; document.getElementById('reflexGrid').style.display = 'none'; grid.innerHTML = '';
-  tttBoard.forEach((cell, idx) => {
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ttt-cell'; btn.textContent = cell;
-    btn.onclick = () => {
-      if (tttGameOver || tttBoard[idx]) return;
-      tttBoard[idx] = 'X';
-      let res = checkTttWinner(tttBoard);
-      if (!res) { const empty = tttBoard.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (empty.length) { const pick = empty[Math.floor(Math.random() * empty.length)]; tttBoard[pick] = 'O'; res = checkTttWinner(tttBoard); } }
-      if (res === 'X') { tttGameOver = true; statusNode.textContent = '🎉 Aap jeet gaye (X)!'; }
-      else if (res === 'O') { tttGameOver = true; statusNode.textContent = `🤖 ${companionName} jeet gaya (O)!`; }
-      else if (res === 'draw') { tttGameOver = true; statusNode.textContent = '🤝 Match Draw!'; }
-      else statusNode.textContent = 'Aapki baari (X)';
-      renderTttBoard();
-    };
-    grid.appendChild(btn);
-  });
-}
-function openTicTacToe() { activeArcadeMode = 'ttt'; tttBoard = Array(9).fill(''); tttGameOver = false; document.getElementById('miniGameBox').style.display = 'flex'; document.getElementById('tttStatus').textContent = 'Aapki baari (X)'; renderTttBoard(); }
-
-function startReflexOrMemory(mode = 'reflex') {
-  activeArcadeMode = mode; document.getElementById('miniGameBox').style.display = 'flex'; document.getElementById('tttGrid').style.display = 'none';
-  const rGrid = document.getElementById('reflexGrid'); rGrid.style.display = 'grid';
-  reflexSeq = Array.from({ length: mode === 'memory' ? 4 : 3 }, () => Math.floor(Math.random() * 6));
-  reflexStep = 0; reflexPlaying = true;
-  const st = document.getElementById('tttStatus'); st.textContent = (mode === 'memory' ? '🧩 Memory Pad' : '⚡ Reflex Tap') + ': Sequence dekho...';
-  const pads = Array.from(rGrid.querySelectorAll('.reflex-pad'));
-  reflexSeq.forEach((padIdx, i) => {
-    setTimeout(() => { const p = pads[padIdx]; if (!p) return; p.classList.add('lit'); setTimeout(() => p.classList.remove('lit'), 320); }, i * 480);
-  });
-  setTimeout(() => { st.textContent = `Ab aapki baari (${reflexSeq.length} taps): pad ${reflexSeq.map(x => x + 1).join(' → ')}`; }, reflexSeq.length * 480 + 200);
+function renderAllLists() {
+  renderNotes(); renderMemories(); renderRules(); renderTasks(); renderPinned(); renderCustomShortcuts();
+  renderMoodAndHabits(); renderVault(); renderHydrationFocusPosture(); renderExpenses(); renderJournalLinksSnippets();
+  renderShiftLog(); renderParkedThoughts(); renderSnapshots(); renderVoiceNotes(); renderMatrix110();
 }
 
-document.querySelectorAll('#reflexGrid .reflex-pad').forEach(btn => {
-  btn.onclick = () => {
-    if (!reflexPlaying || (activeArcadeMode !== 'reflex' && activeArcadeMode !== 'memory')) return;
-    const val = Number(btn.dataset.pad); const st = document.getElementById('tttStatus');
-    if (val === reflexSeq[reflexStep]) {
-      reflexStep += 1; triggerHaptic(14);
-      if (reflexStep >= reflexSeq.length) { reflexPlaying = false; st.textContent = `🎉 Jeet gaye! Score: +${reflexSeq.length * 10}`; }
-      else st.textContent = `Achha! ${reflexStep}/${reflexSeq.length} sahi`;
-    } else { reflexPlaying = false; st.textContent = '❌ Galat tap! Reset Game dabakar dubara khelein.'; }
-  };
-});
-
-document.getElementById('gameTool').onclick = openTicTacToe;
-document.getElementById('reflexGameBtn').onclick = () => startReflexOrMemory('reflex');
-document.getElementById('memoryGameBtn').onclick = () => startReflexOrMemory('memory');
-document.getElementById('tttReset').onclick = () => { if (activeArcadeMode === 'reflex' || activeArcadeMode === 'memory') startReflexOrMemory(activeArcadeMode); else openTicTacToe(); };
-document.getElementById('tttClose').onclick = () => { reflexPlaying = false; document.getElementById('miniGameBox').style.display = 'none'; };
-document.getElementById('matrixJumpTool')?.addEventListener('click', () => { document.getElementById('kingMatrixPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-
-document.getElementById('qTimer5').onclick = () => startCountdownTimer(5, 'Quick Timer');
-document.getElementById('qTimer15').onclick = () => startCountdownTimer(15, 'Quick Timer');
-document.getElementById('qTimer30').onclick = () => startCountdownTimer(30, 'Quick Timer');
-document.getElementById('qTimer60').onclick = () => startCountdownTimer(60, 'Quick Timer');
-document.getElementById('calcMPlus').onclick = () => { const expr = prompt('M+ mein jodne ke liye expression:', '0') || '0'; try { calcMemoryVal += Number(Function('"use strict";return (' + expr + ')')()) || 0; localStorage.setItem(STORAGE_KEYS.calcMem, String(calcMemoryVal)); smartResult.textContent = `🧮 Memory M+ updated: ${calcMemoryVal}`; } catch (e) {} };
-document.getElementById('calcMR').onclick = () => { smartResult.textContent = `🧮 Memory Recall (MR): ${calcMemoryVal}`; };
-document.getElementById('calcMC').onclick = () => { calcMemoryVal = 0; localStorage.setItem(STORAGE_KEYS.calcMem, '0'); smartResult.textContent = '🧮 Memory Cleared (MC): 0'; };
-
-function runQuickAction(action) {
-  triggerHaptic(16);
-  if (action === 'websearch') { const q = prompt('Google par kya search karna hai?'); if (q && q.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(q.trim())); }
-  else if (action === 'youtube') { const q = prompt('YouTube par kya search karna hai?'); if (q && q.trim()) openExternal('https://www.youtube.com/results?search_query=' + encodeURIComponent(q.trim())); }
+function handleQuickAction(action) {
+  stopRecognition(); triggerHaptic(16);
+  if (action === 'websearch') { const q = input.value.trim() || lastUserPrompt || prompt('Google par kya search karna hai?'); if (q && q.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(q.trim())); }
+  else if (action === 'youtube') { const q = input.value.trim() || document.getElementById('mediaQuery').value.trim(); openExternal(q ? 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) : 'https://www.youtube.com/'); }
   else if (action === 'instagram') openExternal('https://www.instagram.com/');
-  else if (action === 'time') { const msg = `Abhi samay hai ${new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' })} (${new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'short', year: 'numeric' })}).`; renderBubbleNode(msg); speak(msg); }
+  else if (action === 'time') { const msg = `Abhi ${new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' })} baje hain (${new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}).`; renderBubbleNode(msg); speak(msg); }
   else if (action === 'location') fetchLocation(true);
-  else if (action === 'breathe') { startCountdownTimer(1, '1-Min Calm Breathing', 'breath'); const msg = '1 minute ke liye shaant hokar dheere-dheere saans lein.'; renderBubbleNode(msg); speak(msg); }
-  else if (action === 'pomodoro') { startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro'); renderBubbleNode('🍅 25-minute Pomodoro focus timer shuru kar diya gaya hai.'); }
+  else if (action === 'breathe') { startCountdownTimer(1, '1-Min Relax', 'breath'); renderBubbleNode('🧘 1-minute calm timer shuru kar diya hai.'); }
+  else if (action === 'pomodoro') { startCountdownTimer(25, 'Pomodoro Focus (25m)', 'pomodoro'); renderBubbleNode('🍅 25-minute Pomodoro timer shuru kar diya hai.'); }
   else if (action === 'quiet') {
-    const sp = document.getElementById('speak'); const al = document.getElementById('autoListen');
     if (!savedQuietSnapshot) {
-      savedQuietSnapshot = { speak: sp.checked, autoListen: al.checked, haptic: hapticOn };
-      sp.checked = false; al.checked = false; hapticOn = false; stopSpeaking(); stopRecognition(); saveSettings();
-      renderBubbleNode('🔇 Quiet Mode ON: Awaaz, voice loop aur haptic band kar diye gaye hain.');
+      savedQuietSnapshot = { speakChecked: document.getElementById('speak').checked, autoListenChecked: document.getElementById('autoListen').checked, rateVal: document.getElementById('voiceRate').value };
+      stopSpeaking(); document.getElementById('speak').checked = false; document.getElementById('autoListen').checked = false; document.getElementById('voiceRate').value = '0.90';
+      saveSettings(); syncVoiceControlsUI(); renderBubbleNode('🔇 Quiet Mode ON.');
     } else {
-      sp.checked = savedQuietSnapshot.speak; al.checked = savedQuietSnapshot.autoListen; hapticOn = savedQuietSnapshot.haptic;
-      savedQuietSnapshot = null; saveSettings();
-      renderBubbleNode('🔊 Quiet Mode OFF: Pehle wali awaaz/voice settings restore ho gayi hain.');
+      document.getElementById('speak').checked = savedQuietSnapshot.speakChecked; document.getElementById('autoListen').checked = savedQuietSnapshot.autoListenChecked; document.getElementById('voiceRate').value = savedQuietSnapshot.rateVal;
+      savedQuietSnapshot = null; saveSettings(); syncVoiceControlsUI(); renderBubbleNode('🔊 Quiet Mode OFF.');
     }
-  }
-  else if (action === 'font') { largeTextOn = !largeTextOn; applyBranding(); saveSettings(); renderBubbleNode(largeTextOn ? '🔤 Text size bada (Large) kar diya gaya hai.' : '🔤 Text size normal kar diya gaya hai.'); }
+  } else if (action === 'font') { largeTextOn = !largeTextOn; applyBranding(); saveSettings(); renderBubbleNode(`🔤 Text size: ${largeTextOn ? 'Large' : 'Normal'}.`); }
   else if (action === 'dossier') {
-    const docText = buildFullDossierText();
-    const blob = new Blob([docText], { type: 'text/plain;charset=utf-8' });
+    const txt = buildFullDossierText(); const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `altaf-ai-report-${todayKey()}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-    renderBubbleNode('📄 Full Personal Report (.txt) download kar di gayi hai.');
-  }
-  else if (action === 'backup') exportBackupJson();
-  else if (action === 'restore') document.getElementById('restoreFileInput').click();
+  } else if (action === 'backup') exportBackupJson();
+  else if (action === 'restore') document.getElementById('restoreFileInput')?.click();
   else if (action === 'update') runAutoUpdateCheck(true);
 }
 
-document.querySelectorAll('#quickActionsBar .quick').forEach(btn => btn.addEventListener('click', () => runQuickAction(btn.dataset.action)));
-document.querySelectorAll('.preset-chip').forEach(ch => ch.addEventListener('click', () => { triggerHaptic(16); applyPreset(ch.dataset.preset); renderBubbleNode(`✨ Vibe set: ${ch.textContent.trim()}`); }));
-document.querySelectorAll('.theme-dot').forEach(dot => dot.addEventListener('click', () => { triggerHaptic(14); orbTheme = dot.dataset.theme || ''; customColor = dot.style.backgroundColor ? '#38e2ff' : customColor; applyBranding(); saveSettings(); }));
-document.getElementById('customAccentColor').addEventListener('input', (e) => { orbTheme = ''; customColor = e.target.value; applyCustomColor(customColor); saveSettings(); });
-document.getElementById('themeSelect').addEventListener('change', (e) => { orbTheme = e.target.value; applyBranding(); saveSettings(); });
-document.getElementById('editCompanionName').addEventListener('click', () => { const next = prompt('Assistant ka naya naam likhein:', companionName); if (next && next.trim()) { companionName = next.trim().slice(0, 24); applyBranding(); saveSettings(); } });
-
-document.getElementById('dockMic').onclick = () => { if (isListening || recognitionStarting) { const al = document.getElementById('autoListen'); if (al) al.checked = false; stopRecognition(); } else startRecognition(); };
-document.getElementById('dockSpeaker').onclick = () => { triggerHaptic(14); const sp = document.getElementById('speak'); sp.checked = !sp.checked; if (!sp.checked) stopSpeaking(); syncVoiceControlsUI(); saveSettings(); };
-document.getElementById('dockFocus').onclick = () => { triggerHaptic(18); const on = document.body.classList.toggle('focus-mode'); document.getElementById('dockFocus').classList.toggle('active-pill', on); };
-document.getElementById('dockChat').onclick = () => { triggerHaptic(14); if (document.body.classList.contains('focus-mode')) { document.body.classList.remove('focus-mode'); document.getElementById('dockFocus').classList.remove('active-pill'); } chat.scrollIntoView({ behavior: 'smooth', block: 'start' }); input.focus(); };
-orbTrigger.onclick = () => { if (isListening || recognitionStarting) stopRecognition(); else if (assistantBusy) stopSpeaking(); else startRecognition(); };
-
-document.getElementById('newChat').onclick = () => { stopSpeaking(); stopRecognition(); history = []; renderedMessages = []; chat.innerHTML = ''; saveState(); renderBubbleNode(`Nayi chat shuru ho gayi hai. ${companionName} aapke saath hai!`); };
-document.getElementById('regenLast').onclick = () => { if (lastUserPrompt) ask(lastUserPrompt, true); };
-document.getElementById('stopSpeak').onclick = () => { const al = document.getElementById('autoListen'); if (al) al.checked = false; stopSpeaking(); stopRecognition(); };
-document.getElementById('copyLast').onclick = async () => { if (!lastAssistantReply) return; try { await navigator.clipboard.writeText(lastAssistantReply); } catch (e) {} };
-document.getElementById('readLast').onclick = () => { if (lastAssistantReply) speak(lastAssistantReply, null, true); };
-document.getElementById('testVoiceBtn').onclick = () => speak(`Namaste! Main ${companionName} hoon, aapki awaaz mein baat karne ke liye tayaar hoon.`, null, true);
-document.getElementById('askWithContextBtn').onclick = () => { const base = input.value.trim() || lastUserPrompt || 'Meri aaj ki situation samajh kar sabse zaroori 3 kaam batao'; ask(`${base}\n\n[Context: Mood=${currentMood}, Water=${waterMl}/${waterGoalMl}ml, Readiness=${computeReadinessScore()}%, Shift=${shiftState}, Jaan=${jaanModeOn ? 'ON' : 'OFF'}, Jaanu=${jaanuModeOn ? 'ON' : 'OFF'}]`); };
-document.getElementById('exportChat').onclick = () => {
-  if (!renderedMessages.length) return;
-  const lines = renderedMessages.map(m => `[${m.time}] ${m.who === 'user' ? 'Aap' : companionName}: ${m.text}`);
-  const blob = new Blob([lines.join('\n\n')], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `altaf-ai-chat-${todayKey()}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
-document.getElementById('toggleCmdGuide').onclick = () => { const g = document.getElementById('cmdGuide'); g.style.display = g.style.display === 'block' ? 'none' : 'block'; };
-document.getElementById('clearChat').onclick = () => { stopSpeaking(); stopRecognition(); history = []; renderedMessages = []; chat.innerHTML = ''; saveState(); };
-
-document.getElementById('resetAllLocal')?.addEventListener('click', () => {
-  if (!confirm('Kya aap sabhi local saved data (notes, tasks, memories, chat, settings) reset karna chahte hain?')) return;
-  Object.values(STORAGE_KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
-  location.reload();
+document.getElementById('restoreFileInput')?.addEventListener('change', (ev) => {
+  const file = ev.target.files?.[0]; if (!file) return;
+  const reader = new FileReader(); reader.onload = () => { try { restoreBackupFromObject(JSON.parse(String(reader.result || '{}'))); renderBubbleNode('✅ Backup restore ho gaya hai!'); } catch (e) { renderBubbleNode('⚠️ Invalid backup file.'); } };
+  reader.readAsText(file); ev.target.value = '';
 });
 
-chatSearch.addEventListener('input', applyChatSearchFilter);
-document.getElementById('clearChatSearch').onclick = () => { chatSearch.value = ''; applyChatSearchFilter(); };
-document.querySelectorAll('.prompt-chips button').forEach(b => b.addEventListener('click', () => ask(b.dataset.prompt)));
+function saveSettings() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
+      speak: document.getElementById('speak').checked, voice: document.getElementById('voice').value, voiceRate: document.getElementById('voiceRate').value, voicePitch: document.getElementById('voicePitch').value, ultronMode: document.getElementById('ultronMode').checked, voiceLang: document.getElementById('voiceLang').value, autoListen: document.getElementById('autoListen').checked, thinkMode: document.getElementById('thinkMode').value, emotionMode: document.getElementById('emotionMode').value, aiStyle: document.getElementById('aiStyle').value, companionName, orbTheme, customColor, activePreset, largeTextOn, hapticOn, shakePowerOn, ecoModeOn, jaanuModeOn, jaanModeOn, altafFirstOn, kingCrownOn, autoMemoryExtract: document.getElementById('autoMemoryExtract').checked, autoWebAssist: document.getElementById('autoWebAssist').checked, autoUpdate: document.getElementById('autoUpdateToggle').checked
+    }));
+  } catch (e) {}
+}
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.settings); if (!raw) return; const s = JSON.parse(raw);
+    if (typeof s.speak === 'boolean') document.getElementById('speak').checked = s.speak;
+    if (s.voice) document.getElementById('voice').value = s.voice;
+    if (s.voiceRate) document.getElementById('voiceRate').value = s.voiceRate;
+    if (s.voicePitch) document.getElementById('voicePitch').value = s.voicePitch;
+    if (typeof s.ultronMode === 'boolean') document.getElementById('ultronMode').checked = s.ultronMode;
+    if (s.voiceLang) document.getElementById('voiceLang').value = s.voiceLang;
+    if (typeof s.autoListen === 'boolean') document.getElementById('autoListen').checked = s.autoListen;
+    if (s.thinkMode) document.getElementById('thinkMode').value = s.thinkMode;
+    if (s.emotionMode) document.getElementById('emotionMode').value = s.emotionMode;
+    if (s.aiStyle) document.getElementById('aiStyle').value = s.aiStyle;
+    if (s.companionName) companionName = String(s.companionName).slice(0, 24);
+    if (typeof s.orbTheme === 'string') orbTheme = s.orbTheme;
+    if (typeof s.customColor === 'string') customColor = s.customColor;
+    if (typeof s.activePreset === 'string') activePreset = s.activePreset;
+    if (typeof s.largeTextOn === 'boolean') largeTextOn = s.largeTextOn;
+    if (typeof s.hapticOn === 'boolean') { hapticOn = s.hapticOn; document.getElementById('hapticToggle').checked = hapticOn; }
+    if (typeof s.shakePowerOn === 'boolean') { shakePowerOn = s.shakePowerOn; document.getElementById('shakePowerToggle').checked = shakePowerOn; }
+    if (typeof s.ecoModeOn === 'boolean') { ecoModeOn = s.ecoModeOn; document.getElementById('ecoModeToggle').checked = ecoModeOn; }
+    if (typeof s.jaanuModeOn === 'boolean') jaanuModeOn = s.jaanuModeOn;
+    if (typeof s.jaanModeOn === 'boolean') jaanModeOn = s.jaanModeOn;
+    if (typeof s.altafFirstOn === 'boolean') { altafFirstOn = s.altafFirstOn; document.getElementById('altafFirstToggle').checked = altafFirstOn; }
+    if (typeof s.kingCrownOn === 'boolean') { kingCrownOn = s.kingCrownOn; document.getElementById('kingCrownToggle').checked = kingCrownOn; }
+    if (typeof s.autoMemoryExtract === 'boolean') document.getElementById('autoMemoryExtract').checked = s.autoMemoryExtract;
+    if (typeof s.autoWebAssist === 'boolean') document.getElementById('autoWebAssist').checked = s.autoWebAssist;
+    if (typeof s.autoUpdate === 'boolean') document.getElementById('autoUpdateToggle').checked = s.autoUpdate;
+  } catch (e) {}
+}
+
+function loadSavedState() {
+  updateStreakCounter();
+  try {
+    const h = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+    const m = JSON.parse(localStorage.getItem(STORAGE_KEYS.messages) || '[]');
+    const n = JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '[]');
+    const mem = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]');
+    const rl = JSON.parse(localStorage.getItem(STORAGE_KEYS.rules) || '[]');
+    const tk = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || '[]');
+    const pn = JSON.parse(localStorage.getItem(STORAGE_KEYS.pinned) || '[]');
+    const sc = JSON.parse(localStorage.getItem(STORAGE_KEYS.shortcuts) || '[]');
+    const hb = JSON.parse(localStorage.getItem(STORAGE_KEYS.habits) || '[]');
+    const vl = JSON.parse(localStorage.getItem(STORAGE_KEYS.vault) || '[]');
+    const ex = JSON.parse(localStorage.getItem(STORAGE_KEYS.expenses) || '[]');
+    const jn = JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '[]');
+    const lk = JSON.parse(localStorage.getItem(STORAGE_KEYS.links) || '[]');
+    const sn = JSON.parse(localStorage.getItem(STORAGE_KEYS.snippets) || '[]');
+    const sl = JSON.parse(localStorage.getItem(STORAGE_KEYS.shiftLogs) || '[]');
+    const pk = JSON.parse(localStorage.getItem(STORAGE_KEYS.parked) || '[]');
+    const sp = JSON.parse(localStorage.getItem(STORAGE_KEYS.snapshots) || '[]');
+    const vn = JSON.parse(localStorage.getItem(STORAGE_KEYS.voiceNotes) || '[]');
+    if (Array.isArray(h)) history = h;
+    if (Array.isArray(n)) notes = n;
+    if (Array.isArray(mem)) memories = mem;
+    if (Array.isArray(rl)) learnedRules = rl;
+    if (Array.isArray(tk)) tasks = tk;
+    if (Array.isArray(pn)) pinnedReplies = pn;
+    if (Array.isArray(sc)) customShortcuts = sc;
+    if (Array.isArray(hb)) habits = hb;
+    if (Array.isArray(vl)) promptVault = vl;
+    if (Array.isArray(ex)) expenses = ex;
+    if (Array.isArray(jn)) journalLogs = jn;
+    if (Array.isArray(lk)) savedLinks = lk;
+    if (Array.isArray(sn)) snippets = sn;
+    if (Array.isArray(sl)) shiftLogs = sl;
+    if (Array.isArray(pk)) parkedThoughts = pk;
+    if (Array.isArray(sp)) snapshots = sp;
+    if (Array.isArray(vn)) voiceNotes = vn;
+    currentMood = localStorage.getItem(STORAGE_KEYS.mood) || 'Calm';
+    waterMl = Number(localStorage.getItem(STORAGE_KEYS.water) || '0') || 0;
+    topFocusText = localStorage.getItem(STORAGE_KEYS.topFocus) || '';
+    postureCount = Number(localStorage.getItem(STORAGE_KEYS.posture) || '0') || 0;
+    pomodoroCount = Number(localStorage.getItem(STORAGE_KEYS.pomodoros) || '0') || 0;
+    dailyBudget = Number(localStorage.getItem(STORAGE_KEYS.budget) || '0') || 0;
+    calcMemoryVal = Number(localStorage.getItem(STORAGE_KEYS.calcMem) || '0') || 0;
+    vaultPin = localStorage.getItem(STORAGE_KEYS.pinCode) || '';
+    const savedSb = localStorage.getItem(STORAGE_KEYS.sandbox); if (savedSb) sandboxCode = savedSb;
+    if (Array.isArray(m) && m.length) { renderedMessages = m; for (const item of m) renderBubbleNode(item.text, item.who, item.time, false, item.linkUrl || '', item.sourcePrompt || ''); }
+    else renderBubbleNode('Assalamualaikum! 👑 Universal Voice Connector, 110-Feature Matrix, Jaanu Girl Mode aur Jaan Mode ready hain. Bol kar ya likh kar jo kaam bologe, main karunga!');
+  } catch (e) { renderBubbleNode('Assalamualaikum! 👑 Main tayaar hoon.'); }
+  document.getElementById('sandboxEditor').value = sandboxCode;
+  runSandbox(); renderAllLists();
+}
+
 send.onclick = () => ask(input.value);
 input.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(input.value); });
-mic.onclick = () => { if (isListening || recognitionStarting) { const al = document.getElementById('autoListen'); if (al) al.checked = false; stopRecognition(); } else startRecognition(); };
+chatSearch.addEventListener('input', applyChatSearchFilter);
+document.getElementById('clearChatSearch').onclick = () => { chatSearch.value = ''; applyChatSearchFilter(); };
+mic.onclick = () => { if (isListening || recognitionStarting) stopRecognition(); else startRecognition(); };
+orbTrigger.onclick = () => { if (assistantBusy && !isListening) stopSpeaking(); else if (isListening || recognitionStarting) stopRecognition(); else startRecognition(); };
+document.getElementById('dockMic').onclick = () => { if (isListening || recognitionStarting) stopRecognition(); else startRecognition(); };
+document.getElementById('dockSpeaker').onclick = () => { const sp = document.getElementById('speak'); sp.checked = !sp.checked; if (!sp.checked) stopSpeaking(); saveSettings(); syncVoiceControlsUI(); };
+document.getElementById('dockFocus').onclick = () => { const on = document.body.classList.toggle('focus-mode'); document.getElementById('dockFocus').classList.toggle('active-pill', on); };
+document.getElementById('dockChat').onclick = () => { document.body.classList.remove('focus-mode'); document.getElementById('dockFocus').classList.remove('active-pill'); chat.scrollIntoView({ behavior: 'smooth', block: 'start' }); input.focus(); };
+document.getElementById('editCompanionName').onclick = () => { const next = prompt('Assistant ka naya naam likhein:', companionName); if (next && next.trim()) { companionName = next.trim().slice(0, 24); applyBranding(); saveSettings(); } };
+document.querySelectorAll('.theme-dot').forEach(dot => dot.addEventListener('click', () => { orbTheme = dot.dataset.theme || ''; if (dot.style.background) customColor = dot.style.background; applyBranding(); saveSettings(); }));
+document.getElementById('customAccentColor')?.addEventListener('input', (e) => { orbTheme = ''; applyCustomColor(e.target.value); saveSettings(); });
+document.querySelectorAll('.preset-chip').forEach(ch => ch.addEventListener('click', () => applyPreset(ch.dataset.preset || 'companion')));
+quickActionsBar.addEventListener('click', (e) => { const btn = e.target.closest('button[data-action]'); if (btn) handleQuickAction(btn.dataset.action); });
+document.querySelectorAll('.prompt-chips button[data-prompt]').forEach(btn => btn.addEventListener('click', () => ask(btn.dataset.prompt)));
+document.getElementById('newChat').onclick = () => { stopRecognition(); stopSpeaking(); history = []; renderedMessages = []; chat.innerHTML = ''; saveState(); renderBubbleNode('Nayi chat shuru ho gayi hai! 👑'); };
+document.getElementById('regenLast').onclick = () => { if (!lastUserPrompt || assistantBusy) return; ask(lastUserPrompt, true); };
+document.getElementById('stopSpeak').onclick = () => { stopSpeaking(); stopRecognition(); };
+document.getElementById('copyLast').onclick = async () => { if (!lastAssistantReply) return; try { await navigator.clipboard.writeText(lastAssistantReply); } catch (e) {} };
+document.getElementById('readLast').onclick = () => { if (lastAssistantReply) speak(lastAssistantReply, null, true); };
+document.getElementById('testVoiceBtn').onclick = () => { const sample = jaanModeOn ? '🔥 Jaan Mode voice check: bol jaan, awaaz kaisi aa rahi hai?' : jaanuModeOn ? '💗 Jaanu Girl Mode voice check: suniyen na, awaaz bilkul clear hai!' : `👑 ${companionName} voice check: awaaz aur connector dono ready hain.`; speak(sample, null, true); };
+document.getElementById('askWithContextBtn').onclick = () => { const q = input.value.trim() || prompt('Kya poochhna hai?'); if (q && q.trim()) ask(`Mere mood (${currentMood}), readiness (${computeReadinessScore()}%), habits, notes aur saved context ke hisaab se iska jawab do: ${q.trim()}`); };
+document.getElementById('exportChat').onclick = () => {
+  if (!renderedMessages.length) return;
+  const txt = renderedMessages.map(m => `[${m.time}] ${m.who === 'user' ? 'Aap' : companionName}: ${m.text}`).join('\n\n');
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' }); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `altaf-ai-chat-${todayKey()}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+document.getElementById('toggleCmdGuide').onclick = () => { const g = document.getElementById('cmdGuide'); g.style.display = g.style.display === 'block' ? 'none' : 'block'; };
+document.getElementById('resetAllLocal').onclick = () => {
+  if (!confirm('Kya aap saara local data, tasks, notes, memories aur chat reset karna chahte hain?')) return;
+  Object.values(STORAGE_KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); location.reload();
+};
+document.getElementById('clearChat').onclick = () => { stopRecognition(); stopSpeaking(); history = []; renderedMessages = []; chat.innerHTML = ''; saveState(); };
+
+['speak', 'voice', 'voiceRate', 'voicePitch', 'ultronMode', 'voiceLang', 'autoListen', 'emotionMode', 'aiStyle', 'autoMemoryExtract', 'autoWebAssist', 'autoUpdateToggle'].forEach(id => document.getElementById(id)?.addEventListener('change', () => { saveSettings(); syncVoiceControlsUI(); }));
+document.getElementById('thinkMode')?.addEventListener('change', () => { updateHeaderSubtitle(); saveSettings(); });
+document.getElementById('themeSelect')?.addEventListener('change', (e) => { orbTheme = e.target.value; applyBranding(); saveSettings(); });
+document.getElementById('hapticToggle')?.addEventListener('change', (e) => { hapticOn = e.target.checked; saveSettings(); });
+document.getElementById('shakePowerToggle')?.addEventListener('change', (e) => { shakePowerOn = e.target.checked; saveSettings(); });
+document.getElementById('ecoModeToggle')?.addEventListener('change', (e) => { ecoModeOn = e.target.checked; applyBranding(); saveSettings(); });
+document.getElementById('altafFirstToggle')?.addEventListener('change', (e) => { altafFirstOn = e.target.checked; saveSettings(); });
+document.getElementById('kingCrownToggle')?.addEventListener('change', (e) => { kingCrownOn = e.target.checked; saveSettings(); });
 
 document.getElementById('mediaSearch').onclick = () => searchMedia(undefined, 'video', false);
-document.getElementById('musicSearch').onclick = () => searchMedia(undefined, 'music', true);
+document.getElementById('musicSearch').onclick = () => searchMedia(undefined, 'music', false);
 document.getElementById('videoSearch').onclick = () => searchMedia(undefined, 'video', true);
 document.getElementById('mediaQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchMedia(undefined, 'video', false); });
-
-document.getElementById('getLocation').onclick = () => fetchLocation(true);
+document.getElementById('getLocation').onclick = () => fetchLocation(false);
 document.getElementById('openMap').onclick = () => { if (lastCoords) openExternal(`https://www.google.com/maps?q=${encodeURIComponent(lastCoords.lat + ',' + lastCoords.lon)}`); else fetchLocation(false); };
 
-document.getElementById('calcTool').onclick = () => {
-  const expr = prompt('Calculation likhein (jaise: 250*4+100):'); if (!expr || !expr.trim()) return;
-  const cleaned = expr.trim();
-  if (!/^[0-9+\-*/().%\s]+$/.test(cleaned)) { smartResult.textContent = 'Sirf numbers aur + - * / ( ) % use karein.'; return; }
-  try { const val = Function('"use strict";return (' + cleaned + ')')(); smartResult.textContent = `🧮 ${cleaned} = ${val}`; renderBubbleNode(`Calculator: ${cleaned} = ${val}`); } catch (e) { smartResult.textContent = 'Expression valid nahi hai.'; }
-};
-document.getElementById('batteryTool').onclick = async () => {
-  if (!navigator.getBattery) { smartResult.textContent = 'Is browser mein battery status available nahi hai.'; return; }
-  try { const b = await navigator.getBattery(); const pct = Math.round(b.level * 100); const msg = `🔋 Battery ${pct}% (${b.charging ? 'Charging ho rahi hai' : 'Battery par chal rahi hai'}).`; smartResult.textContent = msg; renderBubbleNode(msg); } catch (e) { smartResult.textContent = 'Battery status nahi mil saka.'; }
-};
-document.getElementById('alarmTool').onclick = () => { const mins = prompt('Kitne minute baad alarm/timer chahiye? (jaise: 5, 10, 25)'); if (mins && Number(mins) > 0) startCountdownTimer(Number(mins), 'Alarm'); };
+function evalSimpleMath(expr) {
+  const cleaned = String(expr || '').trim().toLowerCase().replace(/×/g, '*').replace(/÷/g, '/').replace(/plus/g, '+').replace(/minus/g, '-').replace(/into|by/g, '*');
+  if (!cleaned || !/^[0-9+\-*/().%\s]+$/.test(cleaned)) return null;
+  if (/[a-zA-Z_$]/.test(cleaned)) return null;
+  const val = Function(`"use strict"; return (${cleaned});`)();
+  return (typeof val === 'number' && Number.isFinite(val)) ? val : null;
+}
+document.getElementById('calcTool').onclick = () => { const raw = prompt('Calculation likhein (jaise: 250 * 4 + 50):', '25 + 75'); if (!raw) return; const ans = evalSimpleMath(raw); smartResult.textContent = ans !== null ? `🧮 ${raw} = ${ans}` : 'Sahi math expression likhein.'; };
+document.getElementById('calcMPlus').onclick = () => { const raw = prompt('Memory mein jodne ke liye number/expression:', String(calcMemoryVal || 0)); if (!raw) return; const v = evalSimpleMath(raw); if (v !== null) { calcMemoryVal += v; localStorage.setItem(STORAGE_KEYS.calcMem, String(calcMemoryVal)); smartResult.textContent = `🧮 M+ (${v}) → Memory: ${calcMemoryVal}`; } };
+document.getElementById('calcMR').onclick = () => { smartResult.textContent = `🧮 Memory Recall (MR): ${calcMemoryVal}`; };
+document.getElementById('calcMC').onclick = () => { calcMemoryVal = 0; localStorage.setItem(STORAGE_KEYS.calcMem, '0'); smartResult.textContent = '🧮 Memory Cleared (MC = 0)'; };
+
+document.getElementById('batteryTool').onclick = async () => { if (!navigator.getBattery) { smartResult.textContent = 'Is device mein Battery API available nahi hai.'; return; } try { const b = await navigator.getBattery(); smartResult.textContent = `🔋 Battery: ${Math.round(b.level * 100)}% (${b.charging ? 'Charging' : 'Not charging'})`; } catch (e) { smartResult.textContent = 'Battery status nahi mil saka.'; } };
+document.getElementById('alarmTool').onclick = () => { const mins = prompt('Kitne minute baad timer/alarm chahiye?', '10'); if (mins && Number(mins) > 0) startCountdownTimer(Number(mins), 'Alarm / Timer', 'reminder'); };
+document.getElementById('qTimer5').onclick = () => startCountdownTimer(5, 'Quick Timer', 'reminder');
+document.getElementById('qTimer15').onclick = () => startCountdownTimer(15, 'Quick Timer', 'reminder');
+document.getElementById('qTimer30').onclick = () => startCountdownTimer(30, 'Quick Timer', 'reminder');
+document.getElementById('qTimer60').onclick = () => startCountdownTimer(60, 'Quick Timer', 'reminder');
 document.getElementById('cancelTimer').onclick = clearTimerUI;
-document.getElementById('callTool').onclick = () => { const num = prompt('Kisko call karna hai? Phone number likhein:'); if (num && num.trim()) { const tel = num.trim().replace(/[^+\d]/g, ''); if (tel) { window.location.href = 'tel:' + tel; smartResult.textContent = `📞 Dialer open kiya gaya: ${tel}`; } } };
-document.getElementById('weatherTool').onclick = () => { const city = prompt('Kis shehar ka weather jaanna hai? (khali chhodne par current location)'); openExternal('https://www.google.com/search?q=' + encodeURIComponent((city && city.trim() ? city.trim() + ' ' : '') + 'weather forecast')); };
-document.getElementById('newsTool').onclick = () => { const topic = prompt('Kis topic ki news chahiye? (khali chhodne par top news)'); openExternal('https://news.google.com/search?q=' + encodeURIComponent((topic && topic.trim()) || 'India top news')); };
+document.getElementById('callTool').onclick = () => { const num = prompt('Phone number likhein:'); if (!num) return; const clean = num.replace(/[^+\d]/g, ''); if (!clean) return; smartResult.textContent = `📞 Number ready: ${clean}`; openExternal('tel:' + clean); };
+document.getElementById('weatherTool').onclick = () => { const city = prompt('Kis shehar ka weather dekhna hai?', 'Bhopal'); if (city && city.trim()) openExternal('https://www.google.com/search?q=' + encodeURIComponent(city.trim() + ' weather')); };
+document.getElementById('newsTool').onclick = () => { const topic = prompt('Kis topic ki news dekhni hai?', 'India latest news'); if (topic && topic.trim()) openExternal('https://news.google.com/search?q=' + encodeURIComponent(topic.trim())); };
+document.getElementById('matrixJumpTool').onclick = () => { document.getElementById('kingMatrixPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+let tttBoard = Array(9).fill(''), tttOver = false, activeGame = 'ttt', reflexSeq = [], reflexStep = 0, reflexAccepting = false, reflexScore = 0;
+function checkTttWinner(b) { for (const [a, c, d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]) { if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a]; } return b.includes('') ? null : 'draw'; }
+function renderTttBoard() {
+  const grid = document.getElementById('tttGrid'); grid.innerHTML = '';
+  tttBoard.forEach((val, idx) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ttt-cell'; btn.textContent = val; btn.onclick = () => handleTttMove(idx); grid.appendChild(btn); });
+}
+function handleTttMove(idx) {
+  if (tttOver || tttBoard[idx]) return; tttBoard[idx] = 'X'; renderTttBoard();
+  let res = checkTttWinner(tttBoard);
+  if (res === 'X') { document.getElementById('tttStatus').textContent = '🎉 Aap jeet gaye!'; tttOver = true; return; }
+  if (res === 'draw') { document.getElementById('tttStatus').textContent = '🤝 Match draw!'; tttOver = true; return; }
+  const empty = tttBoard.map((v, i) => v === '' ? i : -1).filter(i => i >= 0);
+  if (empty.length) {
+    tttBoard[empty[Math.floor(Math.random() * empty.length)]] = 'O'; renderTttBoard();
+    res = checkTttWinner(tttBoard);
+    if (res === 'O') { document.getElementById('tttStatus').textContent = `👑 ${companionName} (O) jeet gaya!`; tttOver = true; return; }
+    if (res === 'draw') { document.getElementById('tttStatus').textContent = '🤝 Match draw!'; tttOver = true; return; }
+  }
+  document.getElementById('tttStatus').textContent = 'Aapki baari (X)';
+}
+function resetTttGame() { tttBoard = Array(9).fill(''); tttOver = false; document.getElementById('tttStatus').textContent = 'Aapki baari (X)'; renderTttBoard(); }
+function startReflexRound() {
+  activeGame = 'reflex'; reflexAccepting = false; reflexStep = 0;
+  document.getElementById('miniGameBox').style.display = 'flex'; document.getElementById('tttGrid').style.display = 'none'; document.getElementById('reflexGrid').style.display = 'grid';
+  reflexSeq.push(Math.floor(Math.random() * 6)); document.getElementById('tttStatus').textContent = `⚡ Pattern dekho (Score: ${reflexScore})...`;
+  reflexSeq.forEach((padIdx, i) => { setTimeout(() => { const el = document.querySelector(`.reflex-pad[data-pad="${padIdx}"]`); if (el) { el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), 280); } }, i * 460); });
+  setTimeout(() => { reflexAccepting = true; document.getElementById('tttStatus').textContent = `👆 Ab wahi sequence tap karo (${reflexSeq.length} steps)`; }, reflexSeq.length * 460 + 120);
+}
+document.querySelectorAll('.reflex-pad').forEach(pad => {
+  pad.onclick = () => {
+    if (!reflexAccepting) return; const clicked = Number(pad.dataset.pad);
+    if (clicked === reflexSeq[reflexStep]) { reflexStep += 1; if (reflexStep >= reflexSeq.length) { reflexAccepting = false; reflexScore += 1; setTimeout(startReflexRound, 650); } }
+    else { reflexAccepting = false; document.getElementById('tttStatus').textContent = `❌ Galat tap! Final Score: ${reflexScore}. Reset dabayein.`; reflexSeq = []; reflexScore = 0; }
+  };
+});
+document.getElementById('gameTool').onclick = () => { activeGame = 'ttt'; document.getElementById('miniGameBox').style.display = 'flex'; document.getElementById('tttGrid').style.display = 'grid'; document.getElementById('reflexGrid').style.display = 'none'; resetTttGame(); };
+document.getElementById('reflexGameBtn').onclick = () => { reflexSeq = []; reflexScore = 0; startReflexRound(); };
+document.getElementById('memoryGameBtn').onclick = () => { reflexSeq = []; reflexScore = 0; startReflexRound(); };
+document.getElementById('tttReset').onclick = () => { if (activeGame === 'reflex') { reflexSeq = []; reflexScore = 0; startReflexRound(); } else resetTttGame(); };
+document.getElementById('tttClose').onclick = () => { reflexAccepting = false; document.getElementById('miniGameBox').style.display = 'none'; };
 
 document.getElementById('saveNote').onclick = () => { if (addNoteItem(noteInput.value)) noteInput.value = ''; };
 noteInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (addNoteItem(noteInput.value)) noteInput.value = ''; } });
@@ -2934,117 +3081,16 @@ ruleInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (addL
 document.getElementById('saveTask').onclick = () => { if (addTaskItem(taskInput.value)) taskInput.value = ''; };
 taskInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (addTaskItem(taskInput.value)) taskInput.value = ''; } });
 
-function saveSettings() {
-  try {
-    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
-      companionName, orbTheme, customColor, activePreset, currentMood, largeTextOn, shiftState, hapticOn, shakePowerOn, ecoModeOn, jaanuModeOn, jaanModeOn, altafFirstOn, kingCrownOn,
-      thinkMode: document.getElementById('thinkMode').value, emotionMode: document.getElementById('emotionMode').value, aiStyle: document.getElementById('aiStyle').value,
-      autoMemoryExtract: document.getElementById('autoMemoryExtract').checked, autoWebAssist: document.getElementById('autoWebAssist').checked,
-      speak: document.getElementById('speak').checked, voice: document.getElementById('voice').value, voiceRate: document.getElementById('voiceRate').value,
-      voicePitch: document.getElementById('voicePitch').value, ultronMode: document.getElementById('ultronMode').checked,
-      voiceLang: document.getElementById('voiceLang').value, autoListen: document.getElementById('autoListen').checked,
-      autoUpdate: document.getElementById('autoUpdateToggle').checked
-    }));
-  } catch (e) {}
-}
-
-function loadSavedAll() {
-  updateStreakCounter();
-  try { notes = JSON.parse(localStorage.getItem(STORAGE_KEYS.notes) || '[]'); } catch (e) { notes = []; }
-  try { memories = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]'); } catch (e) { memories = []; }
-  try { learnedRules = JSON.parse(localStorage.getItem(STORAGE_KEYS.rules) || '[]'); } catch (e) { learnedRules = []; }
-  try { tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || '[]'); } catch (e) { tasks = []; }
-  try { pinnedReplies = JSON.parse(localStorage.getItem(STORAGE_KEYS.pinned) || '[]'); } catch (e) { pinnedReplies = []; }
-  try { customShortcuts = JSON.parse(localStorage.getItem(STORAGE_KEYS.shortcuts) || '[]'); } catch (e) { customShortcuts = []; }
-  try { habits = JSON.parse(localStorage.getItem(STORAGE_KEYS.habits) || '[]'); } catch (e) { habits = []; }
-  try { promptVault = JSON.parse(localStorage.getItem(STORAGE_KEYS.vault) || '[]'); } catch (e) { promptVault = []; }
-  try { expenses = JSON.parse(localStorage.getItem(STORAGE_KEYS.expenses) || '[]'); } catch (e) { expenses = []; }
-  try { journalLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.journal) || '[]'); } catch (e) { journalLogs = []; }
-  try { savedLinks = JSON.parse(localStorage.getItem(STORAGE_KEYS.links) || '[]'); } catch (e) { savedLinks = []; }
-  try { snippets = JSON.parse(localStorage.getItem(STORAGE_KEYS.snippets) || '[]'); } catch (e) { snippets = []; }
-  try { shiftLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.shiftLogs) || '[]'); } catch (e) { shiftLogs = []; }
-  try { parkedThoughts = JSON.parse(localStorage.getItem(STORAGE_KEYS.parked) || '[]'); } catch (e) { parkedThoughts = []; }
-  try { snapshots = JSON.parse(localStorage.getItem(STORAGE_KEYS.snapshots) || '[]'); } catch (e) { snapshots = []; }
-  try { voiceNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.voiceNotes) || '[]'); } catch (e) { voiceNotes = []; }
-
-  currentMood = localStorage.getItem(STORAGE_KEYS.mood) || 'Calm';
-  waterMl = Number(localStorage.getItem(STORAGE_KEYS.water) || '0') || 0;
-  topFocusText = localStorage.getItem(STORAGE_KEYS.topFocus) || '';
-  postureCount = Number(localStorage.getItem(STORAGE_KEYS.posture) || '0') || 0;
-  pomodoroCount = Number(localStorage.getItem(STORAGE_KEYS.pomodoros) || '0') || 0;
-  dailyBudget = Number(localStorage.getItem(STORAGE_KEYS.budget) || '0') || 0;
-  calcMemoryVal = Number(localStorage.getItem(STORAGE_KEYS.calcMem) || '0') || 0;
-  vaultPin = localStorage.getItem(STORAGE_KEYS.pinCode) || '';
-  sandboxCode = localStorage.getItem(STORAGE_KEYS.sandbox) || sandboxCode;
-  const ed = document.getElementById('sandboxEditor'); if (ed) { ed.value = sandboxCode; runSandbox(); }
-
-  try {
-    const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || '{}');
-    if (s.companionName) companionName = String(s.companionName).slice(0, 24);
-    if (typeof s.orbTheme === 'string') orbTheme = s.orbTheme;
-    if (typeof s.customColor === 'string') customColor = s.customColor;
-    if (typeof s.activePreset === 'string') activePreset = s.activePreset;
-    if (typeof s.largeTextOn === 'boolean') largeTextOn = s.largeTextOn;
-    if (typeof s.shiftState === 'string') shiftState = s.shiftState;
-    if (typeof s.hapticOn === 'boolean') hapticOn = s.hapticOn;
-    if (typeof s.shakePowerOn === 'boolean') shakePowerOn = s.shakePowerOn;
-    if (typeof s.ecoModeOn === 'boolean') ecoModeOn = s.ecoModeOn;
-    if (typeof s.jaanuModeOn === 'boolean') jaanuModeOn = s.jaanuModeOn;
-    if (typeof s.jaanModeOn === 'boolean') jaanModeOn = s.jaanModeOn;
-    if (typeof s.altafFirstOn === 'boolean') altafFirstOn = s.altafFirstOn;
-    if (typeof s.kingCrownOn === 'boolean') kingCrownOn = s.kingCrownOn;
-    if (s.thinkMode) document.getElementById('thinkMode').value = s.thinkMode;
-    if (s.emotionMode) document.getElementById('emotionMode').value = s.emotionMode;
-    if (s.aiStyle) document.getElementById('aiStyle').value = s.aiStyle;
-    if (typeof s.autoMemoryExtract === 'boolean') document.getElementById('autoMemoryExtract').checked = s.autoMemoryExtract;
-    if (typeof s.autoWebAssist === 'boolean') document.getElementById('autoWebAssist').checked = s.autoWebAssist;
-    if (typeof s.speak === 'boolean') document.getElementById('speak').checked = s.speak;
-    if (s.voice) document.getElementById('voice').value = s.voice;
-    if (s.voiceRate) document.getElementById('voiceRate').value = s.voiceRate;
-    if (s.voicePitch) document.getElementById('voicePitch').value = s.voicePitch;
-    if (typeof s.ultronMode === 'boolean') document.getElementById('ultronMode').checked = s.ultronMode;
-    if (s.voiceLang) document.getElementById('voiceLang').value = s.voiceLang;
-    if (typeof s.autoListen === 'boolean') document.getElementById('autoListen').checked = s.autoListen;
-    if (typeof s.autoUpdate === 'boolean') document.getElementById('autoUpdateToggle').checked = s.autoUpdate;
-  } catch (e) {}
-
-  document.getElementById('hapticToggle').checked = hapticOn;
-  document.getElementById('shakePowerToggle').checked = shakePowerOn;
-  document.getElementById('ecoModeToggle').checked = ecoModeOn;
-  document.getElementById('jaanuModeToggle').checked = jaanuModeOn;
-  document.getElementById('jaanModeToggle').checked = jaanModeOn;
-  document.getElementById('altafFirstToggle').checked = altafFirstOn;
-  document.getElementById('kingCrownToggle').checked = kingCrownOn;
-
-  ['thinkMode', 'emotionMode', 'aiStyle', 'autoMemoryExtract', 'autoWebAssist', 'speak', 'voice', 'voiceRate', 'voicePitch', 'ultronMode', 'voiceLang', 'autoListen', 'autoUpdateToggle'].forEach(id => {
-    document.getElementById(id)?.addEventListener('change', () => { updateHeaderSubtitle(); syncVoiceControlsUI(); saveSettings(); });
-  });
-  document.getElementById('hapticToggle').addEventListener('change', (e) => { hapticOn = e.target.checked; saveSettings(); });
-  document.getElementById('shakePowerToggle').addEventListener('change', (e) => { shakePowerOn = e.target.checked; saveSettings(); });
-  document.getElementById('ecoModeToggle').addEventListener('change', (e) => { ecoModeOn = e.target.checked; applyBranding(); saveSettings(); });
-  document.getElementById('altafFirstToggle').addEventListener('change', (e) => { altafFirstOn = e.target.checked; saveSettings(); });
-  document.getElementById('kingCrownToggle').addEventListener('change', (e) => { kingCrownOn = e.target.checked; saveSettings(); });
-
-  applyBranding(); updateHeaderSubtitle(); syncVoiceControlsUI();
-  renderNotes(); renderMemories(); renderRules(); renderTasks(); renderPinned(); renderCustomShortcuts();
-  renderMoodAndHabits(); renderVault(); renderHydrationFocusPosture(); renderExpenses();
-  renderJournalLinksSnippets(); renderShiftLog(); renderParkedThoughts(); renderSnapshots(); renderVoiceNotes(); renderMatrix110();
-  checkIncomingShareParams(); inspectDeviceTelemetry(); updateStatsStrip();
-
-  try { history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]'); renderedMessages = JSON.parse(localStorage.getItem(STORAGE_KEYS.messages) || '[]'); } catch (e) { history = []; renderedMessages = []; }
-  if (renderedMessages.length) {
-    renderedMessages.forEach(m => renderBubbleNode(m.text, m.who, m.time, false, m.linkUrl, m.sourcePrompt));
-    const lastBot = [...renderedMessages].reverse().find(m => m.who === 'bot'); if (lastBot) lastAssistantReply = lastBot.text;
-    const lastUsr = [...renderedMessages].reverse().find(m => m.who === 'user'); if (lastUsr) lastUserPrompt = lastUsr.text;
-  } else renderBubbleNode(`Assalamualaikum! ${companionName} (110-Feature King Matrix, Jaanu Girl Mode & Jaan Mode) ready hai.`);
-
-  if (document.getElementById('autoUpdateToggle')?.checked) setTimeout(() => runAutoUpdateCheck(false), 1200);
-}
-
-if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = () => { pickVoice(); }; }
+if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = () => pickVoice(); pickVoice(); }
+loadSettings();
+loadSavedState();
+applyBranding();
+updateHeaderSubtitle();
+syncVoiceControlsUI();
+checkIncomingShareParams();
+setStatus('Ready');
 drawOrbVisualizer();
-loadSavedAll();
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {}); }); }
+if (document.getElementById('autoUpdateToggle')?.checked) runAutoUpdateCheck(false);
 </script>
 </body>
 </html>
