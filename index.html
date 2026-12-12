@@ -3,625 +3,616 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#020811">
-<title>ALTAF AI // VORTEX ULTRA</title>
+<title>ALTAF AI // NOVA PRIME</title>
 <style>
 :root{
   color-scheme:dark;
-  --bg:#020811;
-  --card:#061324;
-  --card2:#040d19;
-  --line:#163859;
-  --cyan:#18f2e6;
-  --blue:#1c8cff;
-  --amber:#ffbe2e;
-  --pink:#ff4d8d;
-  --green:#34d399;
-  --text:#f0f9ff;
-  --muted:#83a8ca;
-  --accent:var(--cyan);
+  --bg:#040812;
+  --surface:#091426;
+  --surface-2:#0d1d36;
+  --border:#1b3b63;
+  --neon:#00f0ff;
+  --neon-2:#3b82f6;
+  --gold:#fbbf24;
+  --pink:#f43f5e;
+  --mint:#10b981;
+  --text:#f8fafc;
+  --sub:#94a3b8;
 }
-body.mood-boost{--accent:var(--amber);}
-body.mood-romantic{--accent:var(--pink);}
-body.mood-focus{--accent:var(--green);}
+body.mood-boost{--neon:#fbbf24;--neon-2:#f97316;}
+body.mood-love{--neon:#fb7185;--neon-2:#ec4899;}
+body.mood-work{--neon:#34d399;--neon-2:#06b6d4;}
 
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
   background:
-    radial-gradient(circle at 50% -10%, #0d2b4d 0%, transparent 52%),
-    radial-gradient(circle at 85% 20%, #09303b 0%, transparent 40%),
+    radial-gradient(ellipse at 50% -15%, rgba(0,240,255,.18), transparent 55%),
+    radial-gradient(ellipse at 90% 35%, rgba(59,130,246,.14), transparent 45%),
     var(--bg);
   color:var(--text);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
-.shell{
-  max-width:560px;
+.wrap{
+  max-width:540px;
   margin:0 auto;
-  padding:12px 12px calc(22px + env(safe-area-inset-bottom));
+  padding:12px 12px calc(24px + env(safe-area-inset-bottom));
   display:flex;
   flex-direction:column;
-  gap:11px;
+  gap:12px;
 }
 
-/* Top Header HUD */
-.top-hud{
-  background:linear-gradient(160deg,#08192f,#040c18);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:12px 13px;
-  box-shadow:0 14px 34px #0000008c;
+/* Header */
+.head-card{
+  background:rgba(9,20,38,.9);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:13px 14px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 16px 36px rgba(0,0,0,.45);
 }
-.hud-row{display:flex;align-items:center;gap:10px}
-.logo-box{
-  width:42px;height:42px;border-radius:13px;flex-shrink:0;
-  background:linear-gradient(135deg,#09283d,#061526);
-  border:1px solid #226685;
-  display:grid;place-items:center;font-size:20px;color:var(--accent);
-  box-shadow:0 0 18px #18f2e626;
+.head-top{display:flex;align-items:center;gap:11px}
+.avatar{
+  width:44px;height:44px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--neon),var(--neon-2));
+  color:#04101c;font-weight:900;font-size:20px;
+  display:grid;place-items:center;
+  box-shadow:0 0 22px rgba(0,240,255,.35);
 }
-.title-wrap{flex:1;min-width:0}
-.title-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.brand-name{font-size:15px;font-weight:900;letter-spacing:.7px}
-.state-pill{
+.h-info{flex:1;min-width:0}
+.h-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.h-title{font-size:16px;font-weight:900;letter-spacing:.5px}
+.pill{
   font-size:10px;font-weight:800;letter-spacing:.6px;
   padding:3px 9px;border-radius:999px;
-  background:#062833;color:var(--accent);border:1px solid #186f7c;
+  background:rgba(0,240,255,.12);color:var(--neon);border:1px solid rgba(0,240,255,.35);
 }
-.state-pill.speaking{background:#2a1f08;color:var(--amber);border-color:#9b7016}
-.state-pill.error{background:#2d0c18;color:#ff85a8;border-color:#8d2446}
-.hud-meta{
-  margin-top:4px;font-size:11px;color:var(--muted);
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-}
-.hud-meta b{color:#dceeff;font-weight:700}
+.pill.warn{background:rgba(251,191,36,.14);color:var(--gold);border-color:rgba(251,191,36,.4)}
+.h-sub{margin-top:4px;font-size:11px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap}
 
-.ctrl-strip{
-  margin-top:11px;display:grid;grid-template-columns:1fr auto auto;gap:8px;
+.bar-3{margin-top:11px;display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.btn-top{
+  height:38px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);
+  font-size:11.5px;font-weight:800;cursor:pointer;padding:0 12px;
 }
-.boost-toggle{
-  height:38px;border-radius:11px;
-  border:1px solid #8a6419;background:#17130b;color:var(--amber);
-  font-size:11.5px;font-weight:800;letter-spacing:.7px;cursor:pointer;
-}
-.boost-toggle.on{background:#2e2007;border-color:var(--amber);box-shadow:0 0 16px #ffbe2e2e}
-.hud-btn{
-  height:38px;padding:0 12px;border-radius:11px;
-  border:1px solid #1d4469;background:#081a2e;color:#d9eeff;
-  font-size:11px;font-weight:800;cursor:pointer;
-}
+.btn-top.boost{border-color:rgba(251,191,36,.45);color:var(--gold)}
+.btn-top.boost.on{background:rgba(251,191,36,.18);border-color:var(--gold)}
 
-/* Center Core Stage */
-.core-panel{
-  background:linear-gradient(180deg,#071629e8,#040b16f5);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:14px 13px;
+/* Main Stage */
+.stage{
+  background:rgba(9,20,38,.92);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:14px;
   display:flex;flex-direction:column;gap:12px;
-  box-shadow:0 14px 32px #00000080;
+  box-shadow:0 16px 36px rgba(0,0,0,.45);
 }
-.orb-center{
-  display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0;
-}
-.orb-btn{
-  position:relative;width:112px;height:112px;border-radius:50%;
-  border:2px solid var(--accent);
-  background:radial-gradient(circle at 35% 30%, #ffffff 0%, var(--accent) 42%, #07395c 100%);
-  box-shadow:0 0 28px #18f2e64d, inset 0 0 18px #ffffff66;
+.orb-zone{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0}
+.core-orb{
+  width:104px;height:104px;border-radius:50%;
+  border:2px solid var(--neon);
+  background:radial-gradient(circle at 32% 28%, #ffffff 0%, var(--neon) 42%, #0b2c54 100%);
+  box-shadow:0 0 32px rgba(0,240,255,.38);
   cursor:pointer;display:grid;place-items:center;
-  transition:transform .16s ease, box-shadow .2s ease;
+  transition:transform .18s ease, box-shadow .2s ease;
 }
-.orb-btn:hover{transform:scale(1.03)}
-.orb-btn.pulse{transform:scale(1.1);box-shadow:0 0 42px #18f2e699}
-.orb-icon{
-  width:46px;height:46px;border-radius:50%;
-  background:#03101dCC;border:1px solid #ffffff55;
-  color:#fff;font-size:18px;display:grid;place-items:center;
+.core-orb:active,.core-orb.live{
+  transform:scale(1.08);
+  box-shadow:0 0 46px rgba(0,240,255,.72);
 }
-.orb-label{font-size:12px;font-weight:800;letter-spacing:.6px;color:#dff3ff}
-.orb-sub{font-size:11px;color:var(--muted);text-align:center}
+.core-orb span{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(4,8,18,.82);color:#fff;font-size:18px;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);
+}
+.orb-title{font-size:13px;font-weight:800;color:var(--text)}
+.orb-hint{font-size:11px;color:var(--sub);text-align:center}
+
+/* Instant Action Banner for YT / IG */
+.launch-banner{
+  display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:14px;
+  background:linear-gradient(90deg, rgba(0,240,255,.14), rgba(59,130,246,.14));
+  border:1px solid var(--neon);
+}
+.launch-banner.show{display:flex}
+.launch-txt{font-size:12px;font-weight:700;color:#fff;flex:1;min-width:160px}
+.launch-cta{
+  padding:8px 14px;border-radius:11px;text-decoration:none;
+  background:linear-gradient(135deg,var(--neon),var(--neon-2));
+  color:#03101c;font-size:12px;font-weight:900;white-space:nowrap;
+}
 
 /* Quick Chips */
-.quick-row{
-  display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;
-}
-.quick-row::-webkit-scrollbar{display:none}
-.q-chip{
-  border:1px solid #1b4266;background:#081a2f;color:#e3f3ff;
-  border-radius:11px;padding:8px 11px;font-size:11.5px;font-weight:700;
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  border-radius:12px;padding:8px 12px;font-size:11.5px;font-weight:700;
   white-space:nowrap;cursor:pointer;
 }
-.q-chip:hover{border-color:var(--accent)}
+.chip:hover{border-color:var(--neon)}
 
-/* Confirm Prompt for IG Follow/Unfollow */
-.confirm-card{
+/* Confirm Box */
+.confirm-box{
   display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  padding:9px 11px;border-radius:12px;
-  background:#28111e;border:1px solid #ff5c8a;font-size:12px;
+  padding:10px 12px;border-radius:12px;
+  background:rgba(244,63,94,.14);border:1px solid var(--pink);font-size:12px;
 }
-.c-act{
-  height:30px;padding:0 11px;border-radius:8px;border:1px solid #2d5e85;
-  background:#0a253d;color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;
+.c-btn{
+  height:30px;padding:0 12px;border-radius:9px;border:1px solid var(--border);
+  background:var(--surface-2);color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;
 }
 
-/* Chat Area */
-.chat-box{
-  min-height:175px;max-height:310px;overflow-y:auto;
-  background:#030a14;border:1px solid #14324f;border-radius:14px;
+/* Messages */
+.stream{
+  min-height:175px;max-height:300px;overflow-y:auto;
+  background:#050b16;border:1px solid #152b47;border-radius:16px;
   padding:11px;display:flex;flex-direction:column;gap:9px;
 }
-.bubble-wrap{display:flex;flex-direction:column;gap:2px;max-width:90%}
-.bubble-wrap.bot{align-self:flex-start}
-.bubble-wrap.user{align-self:flex-end}
-.bubble{
-  padding:9px 12px;border-radius:13px;font-size:13.5px;line-height:1.5;
+.m-row{display:flex;flex-direction:column;gap:2px;max-width:88%}
+.m-row.bot{align-self:flex-start}
+.m-row.user{align-self:flex-end}
+.m-box{
+  padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.5;
   white-space:pre-wrap;overflow-wrap:anywhere;
 }
-.bubble-wrap.bot .bubble{background:#091a2e;border:1px solid #1b3d5e;color:#eef8ff}
-.bubble-wrap.user .bubble{background:#0d3557;border:1px solid #246599;color:#ffffff}
-.bubble a{
-  display:inline-block;margin-top:6px;color:var(--accent);
-  font-weight:800;text-decoration:underline;
-}
-.b-time{font-size:10px;color:#6c8fb0;padding:0 4px}
+.m-row.bot .m-box{background:#0b192e;border:1px solid #1d395c}
+.m-row.user .m-box{background:#123a63;border:1px solid #2667a8}
+.m-box a{display:inline-block;margin-top:5px;color:var(--neon);font-weight:800}
+.m-meta{font-size:10px;color:#6c89ab;padding:0 4px}
 
-/* Bottom Input Bar */
-.input-bar{
+/* Bottom Input */
+.dock{
   display:flex;align-items:center;gap:8px;
-  background:#061324;border:1px solid #1b4266;border-radius:15px;padding:6px 8px;
+  background:rgba(9,20,38,.95);border:1px solid var(--border);
+  border-radius:16px;padding:6px 8px;
 }
-.m-btn{
-  width:42px;height:42px;border-radius:11px;flex-shrink:0;
-  border:1px solid #1c5c73;background:#072330;color:var(--accent);
+.icon-b{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--neon);
   font-size:17px;cursor:pointer;display:grid;place-items:center;
 }
-.m-btn.listening{background:#4d1022;border-color:#ff5c8a;color:#ffe0ea}
-.input-bar input{
+.icon-b.rec{background:#4c1122;border-color:var(--pink);color:#ffe4ec}
+.dock input{
   flex:1;min-width:0;height:42px;border:0;background:transparent;
   color:#fff;font-size:14px;outline:none;padding:0 4px;
 }
-.s-btn{
-  height:42px;padding:0 15px;border-radius:11px;border:0;flex-shrink:0;
-  background:linear-gradient(135deg,var(--accent),var(--blue));
-  color:#02101c;font-size:12px;font-weight:900;letter-spacing:.6px;cursor:pointer;
+.send-b{
+  height:42px;padding:0 16px;border-radius:12px;border:0;flex-shrink:0;
+  background:linear-gradient(135deg,var(--neon),var(--neon-2));
+  color:#03101c;font-size:12px;font-weight:900;cursor:pointer;
 }
 </style>
 </head>
 <body>
-<div class="shell">
-  <header class="top-hud">
-    <div class="hud-row">
-      <div class="logo-box">⚡</div>
-      <div class="title-wrap">
-        <div class="title-top">
-          <span class="brand-name">ALTAF AI // VORTEX ULTRA</span>
-          <span class="state-pill" id="statePill">● READY</span>
+<div class="wrap">
+  <header class="head-card">
+    <div class="head-top">
+      <div class="avatar">✦</div>
+      <div class="h-info">
+        <div class="h-row">
+          <span class="h-title">ALTAF AI // NOVA PRIME</span>
+          <span class="pill" id="statusPill">● READY</span>
         </div>
-        <div class="hud-meta">
-          <span id="clockDisp">09:31:00</span>
+        <div class="h-sub">
+          <span id="clockNow">01:45:00</span>
           <span>•</span>
-          <span>MOOD: <b id="moodDisp">CALM</b></span>
+          <span>MOOD: <strong id="moodNow">CALM</strong></span>
           <span>•</span>
-          <span>AUTO VOICE: <b id="autoDisp">ON</b></span>
+          <span>AUTO: <strong id="autoNow">ON</strong></span>
         </div>
       </div>
     </div>
-
-    <div class="ctrl-strip">
-      <button type="button" class="boost-toggle" id="boostBtn">⚡ BOOST: OFF</button>
-      <button type="button" class="hud-btn" id="autoToggleBtn">🔁 AUTO</button>
-      <button type="button" class="hud-btn" id="clearBtn">CLEAR</button>
+    <div class="bar-3">
+      <button type="button" class="btn-top boost" id="boostBtn">⚡ BOOST: OFF</button>
+      <button type="button" class="btn-top" id="autoBtn">🔁 AUTO VOICE</button>
+      <button type="button" class="btn-top" id="clearBtn">CLEAR</button>
     </div>
   </header>
 
-  <main class="core-panel">
-    <div class="orb-center">
-      <button type="button" class="orb-btn" id="orbBtn" aria-label="Mic trigger">
-        <span class="orb-icon" id="orbIcon">🎙️</span>
+  <section class="stage">
+    <div class="orb-zone">
+      <button type="button" class="core-orb" id="orbBtn" aria-label="Voice button">
+        <span id="orbGlyph">🎙️</span>
       </button>
-      <div class="orb-label" id="orbLabel">Bolne ke liye tap karein ya seedha likhein</div>
-      <div class="orb-sub" id="orbSub">YouTube jo bolein wahi khulega • Instagram Reels &amp; search alag chalenge</div>
+      <div class="orb-title" id="orbTitle">Bolne ke liye orb tap karein ya likh kar bhejein</div>
+      <div class="orb-hint" id="orbHint">Jo song YouTube par bolenge wahi khulega • Instagram bolne par Instagram/Reels khulega</div>
     </div>
 
-    <div class="quick-row">
-      <button type="button" class="q-chip" data-cmd="YouTube par Arijit Singh song play karo">▶ YT Song</button>
-      <button type="button" class="q-chip" data-cmd="Instagram reels chalao">📸 IG Reels</button>
-      <button type="button" class="q-chip" data-cmd="200 kVA load amp batao">⚡ 200 kVA Load</button>
-      <button type="button" class="q-chip" data-cmd="Aaj ka smart plan batao">✦ Smart Plan</button>
+    <div class="launch-banner" id="launchBanner">
+      <div class="launch-txt" id="launchText">Action ready</div>
+      <a class="launch-cta" id="launchLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">↗ OPEN NOW</a>
     </div>
 
-    <div class="confirm-card" id="confirmCard">
-      <span id="confirmText">Instagram action confirm karein</span>
+    <div class="chips">
+      <button type="button" class="chip" data-q="YouTube par Arijit Singh song play karo">▶ YT Song</button>
+      <button type="button" class="chip" data-q="Instagram reels chalao">📸 IG Reels</button>
+      <button type="button" class="chip" data-q="Instagram open karo">✦ IG Open</button>
+      <button type="button" class="chip" data-q="200 kVA transformer load amp batao">⚡ 200 kVA</button>
+    </div>
+
+    <div class="confirm-box" id="confirmBox">
+      <span id="confirmMsg">Confirm karein</span>
       <div style="display:flex;gap:6px">
-        <button type="button" class="c-act" id="yesBtn">✓ Haan</button>
-        <button type="button" class="c-act" id="noBtn">✕ Nahi</button>
+        <button type="button" class="c-btn" id="yesBtn">✓ Haan</button>
+        <button type="button" class="c-btn" id="noBtn">✕ Nahi</button>
       </div>
     </div>
 
-    <div class="chat-box" id="chatBox" aria-live="polite"></div>
-  </main>
+    <div class="stream" id="stream" aria-live="polite"></div>
+  </section>
 
-  <form class="input-bar" id="chatForm">
-    <button type="button" class="m-btn" id="micBtn" aria-label="Voice mic">🎙️</button>
-    <input id="textInput" type="text" placeholder="Bol kar ya likh kar command dein..." autocomplete="off">
-    <button type="submit" class="s-btn">SEND</button>
+  <form class="dock" id="dockForm">
+    <button type="button" class="icon-b" id="micBtn" aria-label="Mic">🎙️</button>
+    <input id="cmdInput" type="text" placeholder="Bol kar ya likh kar bolein..." autocomplete="off">
+    <button type="submit" class="send-b">SEND</button>
   </form>
 </div>
 
 <script>
 const BACKEND_URL = 'https://altaf-ai-backend.khanaltaf47884.workers.dev';
-const chatBox = document.getElementById('chatBox');
-const textInput = document.getElementById('textInput');
-const chatForm = document.getElementById('chatForm');
+const stream = document.getElementById('stream');
+const cmdInput = document.getElementById('cmdInput');
+const dockForm = document.getElementById('dockForm');
 const micBtn = document.getElementById('micBtn');
 const orbBtn = document.getElementById('orbBtn');
-const orbIcon = document.getElementById('orbIcon');
-const orbLabel = document.getElementById('orbLabel');
-const orbSub = document.getElementById('orbSub');
-const statePill = document.getElementById('statePill');
-const moodDisp = document.getElementById('moodDisp');
-const autoDisp = document.getElementById('autoDisp');
+const orbGlyph = document.getElementById('orbGlyph');
+const orbTitle = document.getElementById('orbTitle');
+const orbHint = document.getElementById('orbHint');
+const statusPill = document.getElementById('statusPill');
+const moodNow = document.getElementById('moodNow');
+const autoNow = document.getElementById('autoNow');
 const boostBtn = document.getElementById('boostBtn');
-const confirmCard = document.getElementById('confirmCard');
-const confirmText = document.getElementById('confirmText');
+const launchBanner = document.getElementById('launchBanner');
+const launchText = document.getElementById('launchText');
+const launchLink = document.getElementById('launchLink');
+const confirmBox = document.getElementById('confirmBox');
+const confirmMsg = document.getElementById('confirmMsg');
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-let recognition = null;
-let listening = false;
-let speaking = false;
-let busy = false;
-let autoMode = true;
+let rec = null;
+let isRec = false;
+let isSpk = false;
+let isBusy = false;
+let autoOn = true;
 let boostOn = false;
-let currentMood = 'CALM';
+let mood = 'CALM';
 let loopTimer = null;
-let pendingAction = null;
+let pendingIg = null;
 let history = [];
 
-function clockTick() {
-  document.getElementById('clockDisp').textContent = new Date().toTimeString().slice(0, 8);
-}
-setInterval(clockTick, 1000);
-clockTick();
+setInterval(() => {
+  document.getElementById('clockNow').textContent = new Date().toTimeString().slice(0, 8);
+}, 1000);
 
-function setState(label, mode = 'normal') {
-  statePill.textContent = '● ' + label.toUpperCase();
-  statePill.classList.remove('speaking', 'error');
-  if (mode === 'speaking') statePill.classList.add('speaking');
-  if (mode === 'error') statePill.classList.add('error');
+function setPill(txt, kind = '') {
+  statusPill.textContent = '● ' + txt.toUpperCase();
+  statusPill.classList.remove('warn');
+  if (kind === 'warn') statusPill.classList.add('warn');
 }
 
-function setMood(m) {
-  currentMood = String(m || 'CALM').toUpperCase();
-  moodDisp.textContent = currentMood;
-  document.body.classList.remove('mood-boost', 'mood-romantic', 'mood-focus');
-  if (boostOn) document.body.classList.add('mood-boost');
-  else if (currentMood === 'ROMANTIC' || currentMood === 'JAANU') document.body.classList.add('mood-romantic');
-  else if (currentMood === 'FOCUSED') document.body.classList.add('mood-focus');
-}
-
-function detectMood(t) {
+function applyAutoMood(t) {
   const s = String(t || '').toLowerCase();
-  if (/pyaar|mohabbat|dil|romantic|shayari|jaanu|jaan/.test(s)) return setMood('ROMANTIC');
-  if (/kva|amp|kw|load|feeder|transformer|meter|line|kaam|plan/.test(s)) return setMood('FOCUSED');
-  if (boostOn) return setMood('BOOST');
-  setMood('CALM');
+  if (/kva|amp|kw|load|feeder|transformer|meter|line|kaam/.test(s)) mood = 'FOCUSED';
+  else if (/pyaar|mohabbat|dil|romantic|shayari|jaanu|jaan/.test(s)) mood = 'LOVE';
+  else if (boostOn) mood = 'BOOST';
+  else mood = 'CALM';
+
+  moodNow.textContent = mood;
+  document.body.classList.remove('mood-boost', 'mood-love', 'mood-work');
+  if (mood === 'BOOST') document.body.classList.add('mood-boost');
+  else if (mood === 'LOVE') document.body.classList.add('mood-love');
+  else if (mood === 'FOCUSED') document.body.classList.add('mood-work');
 }
 
-function addMessage(text, who = 'bot', url = '') {
-  const wrap = document.createElement('div');
-  wrap.className = 'bubble-wrap ' + who;
+function addMsg(text, who = 'bot', url = '') {
+  const row = document.createElement('div');
+  row.className = 'm-row ' + who;
 
-  const b = document.createElement('div');
-  b.className = 'bubble';
-  b.textContent = text;
+  const box = document.createElement('div');
+  box.className = 'm-box';
+  box.textContent = text;
 
   if (url && /^https?:\/\//i.test(url)) {
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = '↗ Yahan tap karke open karein';
-    b.appendChild(link);
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = '↗ Direct Open Karein';
+    box.appendChild(document.createElement('br'));
+    box.appendChild(a);
   }
 
   const meta = document.createElement('div');
-  meta.className = 'b-time';
-  meta.textContent = (who === 'user' ? 'Aap' : 'ALTAF AI') + ' • ' + new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
+  meta.className = 'm-meta';
+  meta.textContent = (who === 'user' ? 'Aap' : 'NOVA AI') + ' • ' + mood;
 
-  wrap.appendChild(b);
-  wrap.appendChild(meta);
-  chatBox.appendChild(wrap);
-  chatBox.scrollTop = chatBox.scrollHeight;
-  orbSub.textContent = text.replace(/\s+/g, ' ').slice(0, 80);
+  row.appendChild(box);
+  row.appendChild(meta);
+  stream.appendChild(row);
+  stream.scrollTop = stream.scrollHeight;
+  orbHint.textContent = text.replace(/\s+/g, ' ').slice(0, 82);
 }
 
-function launchUrlSafely(url) {
+function showLaunchAndOpen(label, url) {
   let clean = '';
   try {
     const u = new URL(url);
     if (u.protocol === 'https:' || u.protocol === 'http:') clean = u.href;
   } catch (e) {}
   if (!clean) return;
-  const a = document.createElement('a');
-  a.href = clean;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+
+  launchText.textContent = label;
+  launchLink.href = clean;
+  launchBanner.classList.add('show');
+
+  // Direct open attempt; if blocked by browser, user can tap OPEN NOW button immediately
+  try { window.open(clean, '_blank', 'noopener,noreferrer'); } catch (e) {}
 }
 
-function cleanQuery(q) {
-  return String(q || '')
-    .replace(/\b(youtube|yt|instagram|insta|reels?|par|pe|se|me|mein|open|kholo|chalao|play|karo|kar|do|de|banao|suno|dekho|search|karke|aur|song|gaana|video|chahiye|mujhe|aata|aan|aana)\b/gi, ' ')
+function stripCommandWords(s) {
+  return String(s || '')
+    .replace(/\b(youtube|yutub|yt|instagram|instagarm|insta|reels?|reel|par|pe|se|me|mein|open|kholo|chalao|play|karo|kar|do|de|banao|suno|dekho|search|karke|aur|song|gaana|video|chahiye|mujhe|aata|aan|aana|hota|ho)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function handleCommands(raw) {
+function checkAppCommands(raw) {
   const txt = String(raw || '').trim();
   const low = txt.toLowerCase();
 
-  // Pending confirmation for IG follow/unfollow
-  if (pendingAction) {
-    if (/^(haan|ha|yes|karo|ok|okay|bilkul)\b/i.test(low)) {
-      const { act, handle, url } = pendingAction;
-      pendingAction = null;
-      confirmCard.style.display = 'none';
-      launchUrlSafely(url);
-      const reply = `Instagram par @${handle} (${act}) ke liye profile open kar diya hai.`;
-      addMessage(reply, 'bot', url);
-      speakOut(reply);
+  // IG follow/unfollow confirmation
+  if (pendingIg) {
+    if (/^(haan|ha|yes|karo|ok|okay)\b/i.test(low)) {
+      const { act, handle, url } = pendingIg;
+      pendingIg = null;
+      confirmBox.style.display = 'none';
+      showLaunchAndOpen(`Instagram @${handle} (${act})`, url);
+      const r = `Instagram par @${handle} (${act}) ke liye link tayaar hai. Open karein.`;
+      addMsg(r, 'bot', url);
+      speak(r);
       return true;
     }
-    if (/^(nahi|na|no|cancel|mat karo|ruk)\b/i.test(low)) {
-      pendingAction = null;
-      confirmCard.style.display = 'none';
-      const reply = 'Theek hai, action cancel kar diya gaya.';
-      addMessage(reply, 'bot');
-      speakOut(reply);
+    if (/^(nahi|na|no|cancel|mat karo)\b/i.test(low)) {
+      pendingIg = null;
+      confirmBox.style.display = 'none';
+      const r = 'Action cancel kar diya gaya.';
+      addMsg(r, 'bot');
+      speak(r);
       return true;
     }
   }
 
-  // Instagram follow / unfollow (pooch kar)
-  const followM = txt.match(/(?:instagram|insta)?\s*(?:par|pe)?\s*@?([a-zA-Z0-9._]+)\s*(?:ko|ki id ko)?\s*(unfollow|follow)\s*(?:karo|kar do)?/i)
+  // Follow / unfollow on Instagram (pooch kar)
+  const fMatch = txt.match(/(?:instagram|insta)?\s*(?:par|pe)?\s*@?([a-zA-Z0-9._]+)\s*(?:ko|ki id ko)?\s*(unfollow|follow)\s*(?:karo|kar do)?/i)
     || txt.match(/(unfollow|follow)\s+(?:instagram|insta)?\s*(?:par|pe)?\s*@?([a-zA-Z0-9._]+)/i);
-  if (followM) {
+  if (fMatch) {
     const act = /unfollow/i.test(low) ? 'unfollow' : 'follow';
-    const handle = (followM[1] && !/^(follow|unfollow)$/i.test(followM[1]) ? followM[1] : followM[2] || '').replace(/^@/, '').trim();
+    const handle = (fMatch[1] && !/^(follow|unfollow)$/i.test(fMatch[1]) ? fMatch[1] : fMatch[2] || '').replace(/^@/, '').trim();
     if (handle) {
-      pendingAction = { act, handle, url: `https://www.instagram.com/${encodeURIComponent(handle)}/` };
-      confirmText.textContent = `Instagram par @${handle} ko ${act} karein?`;
-      confirmCard.style.display = 'flex';
-      const reply = `Kya main Instagram par @${handle} ko ${act} karoon? Haan ya Nahi bolein.`;
-      addMessage(reply, 'bot');
-      speakOut(reply);
+      pendingIg = { act, handle, url: `https://www.instagram.com/${encodeURIComponent(handle)}/` };
+      confirmMsg.textContent = `Instagram par @${handle} ko ${act} karein?`;
+      confirmBox.style.display = 'flex';
+      const r = `Kya main Instagram par @${handle} ko ${act} karoon? Haan ya Nahi bolein.`;
+      addMsg(r, 'bot');
+      speak(r);
       return true;
     }
   }
 
-  // Instagram reels or search (never YouTube)
-  if (/\b(instagram|insta|reels?)\b/i.test(low)) {
-    const topic = cleanQuery(txt);
-    if (/\breels?\b/i.test(low) && !topic) {
+  // Instagram / Reels / Search (NEVER YouTube)
+  if (/\b(instagram|instagarm|insta|reels?|reel)\b/i.test(low)) {
+    const topic = stripCommandWords(txt);
+    if (/\b(reels?|reel)\b/i.test(low) && !topic) {
       const url = 'https://www.instagram.com/reels/';
-      launchUrlSafely(url);
-      const reply = 'Instagram Reels open kar di gayi hai.';
-      addMessage(reply, 'bot', url);
-      speakOut(reply);
+      showLaunchAndOpen('Instagram Reels Ready', url);
+      const r = 'Instagram Reels tayaar hai—upar OPEN NOW ya neeche link tap karein.';
+      addMsg(r, 'bot', url);
+      speak(r);
       return true;
     }
     if (topic) {
       const url = `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(topic)}`;
-      launchUrlSafely(url);
-      const reply = `Instagram par "${topic}" search karke open kar diya hai.`;
-      addMessage(reply, 'bot', url);
-      speakOut(reply);
+      showLaunchAndOpen(`IG Search: ${topic}`, url);
+      const r = `Instagram par "${topic}" ke liye link tayaar hai.`;
+      addMsg(r, 'bot', url);
+      speak(r);
       return true;
     }
-    const homeUrl = 'https://www.instagram.com/';
-    launchUrlSafely(homeUrl);
-    const reply = 'Instagram open kar diya hai.';
-    addMessage(reply, 'bot', homeUrl);
-    speakOut(reply);
+    const url = 'https://www.instagram.com/';
+    showLaunchAndOpen('Instagram Ready', url);
+    const r = 'Instagram tayaar hai—open karein.';
+    addMsg(r, 'bot', url);
+    speak(r);
     return true;
   }
 
-  // YouTube open / exact song or search play
-  if (/\b(youtube|yt|song|gaana)\b/i.test(low)) {
-    const q = cleanQuery(txt);
+  // YouTube Open / Exact Song or Search Play
+  if (/\b(youtube|yutub|yt|song|gaana)\b/i.test(low)) {
+    const q = stripCommandWords(txt);
     if (q) {
       const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
-      launchUrlSafely(url);
-      const reply = `YouTube par "${q}" search karke play ke liye open kar diya hai.`;
-      addMessage(reply, 'bot', url);
-      speakOut(reply);
+      showLaunchAndOpen(`YouTube: ${q}`, url);
+      const r = `YouTube par "${q}" ke liye direct link tayaar hai.`;
+      addMsg(r, 'bot', url);
+      speak(r);
       return true;
     }
-    const ytUrl = 'https://www.youtube.com/';
-    launchUrlSafely(ytUrl);
-    const reply = 'YouTube open kar diya hai. Jo song chahiye uska naam bolein.';
-    addMessage(reply, 'bot', ytUrl);
-    speakOut(reply);
+    const url = 'https://www.youtube.com/';
+    showLaunchAndOpen('YouTube Home Ready', url);
+    const r = 'YouTube tayaar hai. Jo song chahiye uska naam bolein.';
+    addMsg(r, 'bot', url);
+    speak(r);
     return true;
   }
 
-  // Quick local load helper if user asks kVA / amp
+  // Local 3-phase kVA amp helper
   const kvaM = low.match(/(\d+(?:\.\d+)?)\s*kva/);
   if (kvaM) {
     const kva = Number(kvaM[1]);
     const fullA = ((kva * 1000) / (1.732 * 415)).toFixed(1);
     const safeA = (fullA * 0.8).toFixed(1);
-    const reply = `${kva} kVA (3-Phase 415V): Full load ≈ ${fullA} Amp, Safe 80% load ≈ ${safeA} Amp.`;
-    addMessage(reply, 'bot');
-    speakOut(reply);
+    const r = `${kva} kVA (415V 3-Phase): Full load ≈ ${fullA} A, Safe 80% load ≈ ${safeA} A.`;
+    addMsg(r, 'bot');
+    speak(r);
     return true;
   }
 
   return false;
 }
 
-function clearLoopTimer() {
+function clearLoop() {
   if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
 }
-
-function scheduleNextListen(ms = 900) {
-  clearLoopTimer();
-  if (!autoMode || busy || listening || speaking) return;
+function queueListen(delay = 1000) {
+  clearLoop();
+  if (!autoOn || isBusy || isRec || isSpk) return;
   loopTimer = setTimeout(() => {
-    if (autoMode && !busy && !listening && !speaking) startMic();
-  }, ms);
+    if (autoOn && !isBusy && !isRec && !isSpk) beginMic();
+  }, delay);
 }
 
-function speakOut(text) {
-  clearLoopTimer();
-  if (!('speechSynthesis' in window)) {
-    scheduleNextListen(900);
-    return;
-  }
-  const clean = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 380);
-  if (!clean) { scheduleNextListen(900); return; }
+function speak(text) {
+  clearLoop();
+  if (!('speechSynthesis' in window)) { queueListen(1000); return; }
+  const clean = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 360);
+  if (!clean) { queueListen(1000); return; }
 
   try { speechSynthesis.cancel(); } catch (e) {}
-  speaking = true;
-  setState('SPEAKING', 'speaking');
-  orbLabel.textContent = 'Bol raha hoon...';
+  isSpk = true;
+  setPill('SPEAKING', 'warn');
+  orbTitle.textContent = 'Bol raha hoon...';
 
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'hi-IN';
   u.rate = boostOn ? 1.05 : 0.98;
-  u.pitch = 1.06;
 
-  let finished = false;
-  const done = () => {
-    if (finished) return;
-    finished = true;
-    speaking = false;
-    setState('READY');
-    orbLabel.textContent = 'Bolne ke liye tap karein ya seedha likhein';
-    scheduleNextListen(950);
+  let doneOnce = false;
+  const finish = () => {
+    if (doneOnce) return;
+    doneOnce = true;
+    isSpk = false;
+    setPill('READY');
+    orbTitle.textContent = 'Bolne ke liye orb tap karein ya likh kar bhejein';
+    queueListen(1050);
   };
-  const timer = setTimeout(done, Math.min(15000, Math.max(2200, clean.length * 75)));
-  u.onend = () => { clearTimeout(timer); done(); };
-  u.onerror = () => { clearTimeout(timer); done(); };
-  try { speechSynthesis.speak(u); } catch (e) { clearTimeout(timer); done(); }
+  const guard = setTimeout(finish, Math.min(14000, Math.max(2000, clean.length * 70)));
+  u.onend = () => { clearTimeout(guard); finish(); };
+  u.onerror = () => { clearTimeout(guard); finish(); };
+  try { speechSynthesis.speak(u); } catch (e) { clearTimeout(guard); finish(); }
 }
 
-function startMic() {
+function beginMic() {
   if (!SR) {
-    setState('NO MIC API', 'error');
-    orbLabel.textContent = 'Is browser mein voice mic supported nahi hai—likh kar bhejein';
+    setPill('NO MIC', 'warn');
+    orbTitle.textContent = 'Is browser mein mic API nahi hai—likh kar bhejein';
     return;
   }
-  if (listening || busy) return;
-  clearLoopTimer();
+  if (isRec || isBusy) return;
+  clearLoop();
   try { speechSynthesis.cancel(); } catch (e) {}
 
-  if (!recognition) {
-    recognition = new SR();
-    recognition.lang = 'hi-IN';
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
+  if (!rec) {
+    rec = new SR();
+    rec.lang = 'hi-IN';
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
 
-    recognition.onstart = () => {
-      listening = true;
-      micBtn.classList.add('listening');
-      orbBtn.classList.add('pulse');
-      orbIcon.textContent = '⏹';
-      orbLabel.textContent = 'Sun raha hoon... boliye';
-      setState('LISTENING');
+    rec.onstart = () => {
+      isRec = true;
+      micBtn.classList.add('rec');
+      orbBtn.classList.add('live');
+      orbGlyph.textContent = '⏹';
+      orbTitle.textContent = 'Sun raha hoon... boliye';
+      setPill('LISTENING');
     };
 
-    recognition.onresult = (ev) => {
+    rec.onresult = (ev) => {
       let interim = '', finalStr = '';
       for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        const tr = ev.results[i][0].transcript;
-        if (ev.results[i].isFinal) finalStr += tr;
-        else interim += tr;
+        const t = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finalStr += t;
+        else interim += t;
       }
-      if ((interim || finalStr).trim()) textInput.value = (interim || finalStr).trim();
+      if ((interim || finalStr).trim()) cmdInput.value = (interim || finalStr).trim();
       if (finalStr.trim()) {
         const clean = finalStr.trim();
-        textInput.value = '';
-        try { recognition.stop(); } catch (e) {}
-        listening = false;
-        micBtn.classList.remove('listening');
-        orbBtn.classList.remove('pulse');
-        orbIcon.textContent = '🎙️';
-        processUserInput(clean);
+        cmdInput.value = '';
+        try { rec.stop(); } catch (e) {}
+        isRec = false;
+        micBtn.classList.remove('rec');
+        orbBtn.classList.remove('live');
+        orbGlyph.textContent = '🎙️';
+        handleInput(clean);
       }
     };
 
-    recognition.onerror = (ev) => {
-      listening = false;
-      micBtn.classList.remove('listening');
-      orbBtn.classList.remove('pulse');
-      orbIcon.textContent = '🎙️';
-      const errCode = ev?.error || 'mic';
-      if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
-        autoMode = false;
-        autoDisp.textContent = 'OFF';
-        setState('MIC BLOCKED', 'error');
-        orbLabel.textContent = 'Mic permission allow karein ya neeche likh kar bhejein';
+    rec.onerror = (ev) => {
+      isRec = false;
+      micBtn.classList.remove('rec');
+      orbBtn.classList.remove('live');
+      orbGlyph.textContent = '🎙️';
+      if (ev?.error === 'not-allowed' || ev?.error === 'service-not-allowed') {
+        autoOn = false;
+        autoNow.textContent = 'OFF';
+        setPill('MIC OFF', 'warn');
+        orbTitle.textContent = 'Mic permission dein ya neeche likh kar bhejein';
       } else {
-        setState('READY');
-        orbLabel.textContent = 'Bolne ke liye tap karein ya seedha likhein';
-        scheduleNextListen(1400);
+        setPill('READY');
+        orbTitle.textContent = 'Bolne ke liye orb tap karein ya likh kar bhejein';
+        queueListen(1500);
       }
     };
 
-    recognition.onend = () => {
-      listening = false;
-      micBtn.classList.remove('listening');
-      orbBtn.classList.remove('pulse');
-      orbIcon.textContent = '🎙️';
-      if (!busy && !speaking) {
-        setState('READY');
-        orbLabel.textContent = 'Bolne ke liye tap karein ya seedha likhein';
-        scheduleNextListen(950);
+    rec.onend = () => {
+      isRec = false;
+      micBtn.classList.remove('rec');
+      orbBtn.classList.remove('live');
+      orbGlyph.textContent = '🎙️';
+      if (!isBusy && !isSpk) {
+        setPill('READY');
+        orbTitle.textContent = 'Bolne ke liye orb tap karein ya likh kar bhejein';
+        queueListen(1050);
       }
     };
   }
 
-  try { recognition.start(); } catch (e) {}
+  try { rec.start(); } catch (e) {}
 }
 
-function stopMic() {
-  clearLoopTimer();
-  if (recognition && listening) {
-    try { recognition.stop(); } catch (e) {}
-  }
-  listening = false;
-  micBtn.classList.remove('listening');
-  orbBtn.classList.remove('pulse');
-  orbIcon.textContent = '🎙️';
-  setState('READY');
-  orbLabel.textContent = 'Bolne ke liye tap karein ya seedha likhein';
+function haltMic() {
+  clearLoop();
+  if (rec && isRec) { try { rec.stop(); } catch (e) {} }
+  isRec = false;
+  micBtn.classList.remove('rec');
+  orbBtn.classList.remove('live');
+  orbGlyph.textContent = '🎙️';
+  setPill('READY');
+  orbTitle.textContent = 'Bolne ke liye orb tap karein ya likh kar bhejein';
 }
 
-async function processUserInput(raw) {
+async function handleInput(raw) {
   const q = String(raw || '').trim();
-  if (!q || busy) return;
+  if (!q || isBusy) return;
 
-  clearLoopTimer();
-  textInput.value = '';
-  detectMood(q);
-  addMessage(q, 'user');
-  orbBtn.classList.add('pulse');
-  setTimeout(() => orbBtn.classList.remove('pulse'), 280);
+  clearLoop();
+  cmdInput.value = '';
+  applyAutoMood(q);
+  addMsg(q, 'user');
 
-  if (handleCommands(q)) return;
+  if (checkAppCommands(q)) return;
 
-  busy = true;
-  setState('THINKING');
-  orbLabel.textContent = 'Jawab tayaar kar raha hoon...';
+  isBusy = true;
+  setPill('THINKING', 'warn');
+  orbTitle.textContent = 'Jawab aa raha hai...';
 
   const contents = [
     ...history.slice(-8),
-    { role: 'user', text: `Mood:${currentMood} | Boost:${boostOn ? 'ON' : 'OFF'}. Reply concisely and naturally in Hinglish.\nUser: ${q}` }
+    { role: 'user', text: `Mood:${mood} | Boost:${boostOn ? 'ON' : 'OFF'}. Reply naturally in Hinglish.\nUser: ${q}` }
   ];
 
   try {
@@ -634,19 +625,19 @@ async function processUserInput(raw) {
     const reply = String(
       data.reply ||
       data.candidates?.[0]?.content?.parts?.[0]?.text ||
-      'Main sun raha hoon Altaf bhai—kya song chalana hai, Instagram kholna hai ya koi baat karni hai?'
+      'Main yahan hoon—kaunsa YouTube song ya Instagram reels chalana hai?'
     ).trim();
 
-    busy = false;
-    addMessage(reply, 'bot');
+    isBusy = false;
+    addMsg(reply, 'bot');
     history.push({ role: 'user', text: q }, { role: 'model', text: reply });
     history = history.slice(-14);
-    speakOut(reply);
+    speak(reply);
   } catch (e) {
-    busy = false;
-    const fallback = 'Network abhi thoda slow hai, par aap YouTube song, Instagram reels ya load check seedha bol sakte hain.';
-    addMessage(fallback, 'bot');
-    speakOut(fallback);
+    isBusy = false;
+    const fb = 'Network thoda slow hai, par YouTube song ya Instagram reels command aap abhi bhi bhej sakte hain.';
+    addMsg(fb, 'bot');
+    speak(fb);
   }
 }
 
@@ -654,49 +645,51 @@ boostBtn.onclick = () => {
   boostOn = !boostOn;
   boostBtn.classList.toggle('on', boostOn);
   boostBtn.textContent = boostOn ? '⚡ BOOST: ON' : '⚡ BOOST: OFF';
-  detectMood('');
+  applyAutoMood('');
 };
 
-document.getElementById('autoToggleBtn').onclick = () => {
-  autoMode = !autoMode;
-  autoDisp.textContent = autoMode ? 'ON' : 'OFF';
-  if (autoMode) startMic();
-  else stopMic();
+document.getElementById('autoBtn').onclick = () => {
+  autoOn = !autoOn;
+  autoNow.textContent = autoOn ? 'ON' : 'OFF';
+  if (autoOn) beginMic();
+  else haltMic();
 };
 
 document.getElementById('clearBtn').onclick = () => {
   history = [];
-  chatBox.innerHTML = '';
-  addMessage('VORTEX ULTRA ready hai Altaf bhai. Bol kar ya likh kar jo chahiye woh command dein.', 'bot');
+  stream.innerHTML = '';
+  launchBanner.classList.remove('show');
+  confirmBox.style.display = 'none';
+  addMsg('NOVA PRIME ready hai. Jo song YouTube par chahiye ya Instagram/Reels chahiye woh bolein.', 'bot');
 };
 
-document.querySelectorAll('.q-chip').forEach(btn => {
-  btn.onclick = () => processUserInput(btn.dataset.cmd);
+document.querySelectorAll('.chip').forEach(c => {
+  c.onclick = () => handleInput(c.dataset.q);
 });
 
-micBtn.onclick = () => { if (listening) stopMic(); else startMic(); };
-orbBtn.onclick = () => { if (listening) stopMic(); else startMic(); };
-chatForm.addEventListener('submit', (e) => {
+micBtn.onclick = () => { if (isRec) haltMic(); else beginMic(); };
+orbBtn.onclick = () => { if (isRec) haltMic(); else beginMic(); };
+dockForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  processUserInput(textInput.value);
+  handleInput(cmdInput.value);
 });
 
 document.getElementById('yesBtn').onclick = () => {
-  if (!pendingAction) return;
-  const { act, handle, url } = pendingAction;
-  pendingAction = null;
-  confirmCard.style.display = 'none';
-  launchUrlSafely(url);
-  addMessage(`Instagram par @${handle} (${act}) ke liye profile open kar diya hai.`, 'bot', url);
+  if (!pendingIg) return;
+  const { act, handle, url } = pendingIg;
+  pendingIg = null;
+  confirmBox.style.display = 'none';
+  showLaunchAndOpen(`Instagram @${handle} (${act})`, url);
+  addMsg(`Instagram par @${handle} (${act}) ke liye link tayaar hai.`, 'bot', url);
 };
 document.getElementById('noBtn').onclick = () => {
-  pendingAction = null;
-  confirmCard.style.display = 'none';
-  addMessage('Action cancel kar diya gaya.', 'bot');
+  pendingIg = null;
+  confirmBox.style.display = 'none';
+  addMsg('Action cancel kar diya gaya.', 'bot');
 };
 
-addMessage('VORTEX ULTRA ready hai Altaf bhai. Bol kar ya likh kar jo song, reels ya baat karni hai woh bolein.', 'bot');
-setState('READY');
+addMsg('NOVA PRIME ready hai Altaf bhai. Bol kar ya likh kar YouTube song, Instagram reels ya koi bhi baat bolein.', 'bot');
+setPill('READY');
 </script>
 </body>
 </html>
