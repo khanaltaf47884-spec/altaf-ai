@@ -1,345 +1,58 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080914">
-<title>ALTAF AI — Maya Style</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080914"><title>ALTAF AI — SUPER KING</title>
 <style>
-:root{color-scheme:dark;--bg:#070812;--panel:#111421;--panel2:#1a1e30;--line:#2a3047;--a:#ec4899;--b:#8b5cf6;--c:#38bdf8;--mint:#34d399;--txt:#f8fafc;--muted:#9ca3af}
-body.boost-mode{--a:#f59e0b;--b:#ef4444}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 0,rgba(236,72,153,.2),transparent 42%),radial-gradient(circle at 90% 8%,rgba(139,92,246,.2),transparent 44%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.app{width:min(100%,520px);min-height:100vh;margin:auto;padding:12px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;background:#111421ed;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px #0007}
-.identity{display:flex;align-items:center;gap:10px;min-width:0}
-.orb{width:44px;height:44px;flex:none;border-radius:50%;padding:2px;background:conic-gradient(var(--a),var(--b),var(--c),var(--a));display:grid;place-items:center;box-shadow:0 0 20px #ec489955}
-.orb span{width:100%;height:100%;border-radius:50%;background:#090b15;display:grid;place-items:center;font-size:19px;font-weight:900}
-.name{font-weight:850;font-size:16px;letter-spacing:.3px}
-.badge{font-size:9px;color:#f9a8d4;border:1px solid #ec489977;background:#ec489922;border-radius:20px;padding:3px 7px;vertical-align:2px}
-.sub{font-size:11px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--mint)}
-.dot.speaking{background:#fbbf24}.dot.error{background:#fb7185}
-.controls{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
-.pill{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:20px;padding:7px 9px;font-size:11px;font-weight:750}
-.pill.active{border-color:var(--a);background:#ec489925;color:#fbcfe8}
-.suggestions{display:flex;gap:7px;overflow:auto;scrollbar-width:none;padding:2px}
-.suggestions::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;border:1px solid var(--line);background:#191d2d;color:#f1f5f9;border-radius:30px;padding:8px 12px;font-size:12px}
-main{flex:1;min-height:300px;display:flex;flex-direction:column;gap:9px;background:#111421eF;border:1px solid var(--line);border-radius:23px;padding:11px;box-shadow:0 14px 35px #0006}
-.banner,.confirm{display:none;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;font-size:12px}
-.banner.show{display:flex;background:#8b5cf622;border:1px solid #8b5cf677}
-.confirm.show{display:flex;background:#ef444422;border:1px solid #ef444477}
-.openlink{color:white;background:linear-gradient(120deg,var(--a),var(--b));padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:800;white-space:nowrap}
-.confirm button{border:1px solid var(--line);background:var(--panel2);color:white;padding:7px 12px;border-radius:9px}
-.stream{flex:1;min-height:260px;max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
-.message{max-width:88%;display:flex;flex-direction:column;gap:3px}
-.message.bot{align-self:flex-start}.message.user{align-self:flex-end}
-.bubble{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 13px;border-radius:18px;font-size:13.5px;line-height:1.5}
-.bot .bubble{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}
-.user .bubble{background:linear-gradient(135deg,var(--a),var(--b));border-bottom-right-radius:5px}
-.bubble a{display:inline-block;margin-top:5px;color:#bfdbfe;font-weight:800}
-.meta{font-size:10px;color:#737b8d;padding:0 6px}
-.composer{display:flex;align-items:center;gap:7px;padding:6px;background:#111421f2;border:1px solid var(--line);border-radius:30px;position:sticky;bottom:5px}
-.mic,.send{border:0;color:white;flex:none;font-weight:800}
-.mic{width:42px;height:42px;border-radius:50%;background:var(--panel2);font-size:17px}
-.mic.recording{background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 0 4px #ec489933}
-.composer input{min-width:0;flex:1;height:42px;background:transparent;border:0;outline:0;color:white;font-size:14px}
-.send{padding:0 16px;height:40px;border-radius:22px;background:linear-gradient(135deg,var(--a),var(--b))}
-.note{text-align:center;color:#81899a;font-size:10px;padding:0 8px}
-button{cursor:pointer}
-</style>
-</head>
-<body>
-<div class="app">
-  <header>
-    <div class="identity">
-      <div class="orb"><span>✦</span></div>
-      <div>
-        <div class="name">ALTAF AI <span class="badge">MAYA STYLE</span></div>
-        <div class="sub"><span class="dot" id="statusDot"></span><span id="status">Ready</span><span>•</span><span id="clock">--:--:--</span></div>
-      </div>
-    </div>
-    <div class="controls">
-      <button class="pill" id="boostBtn" type="button">⚡ Boost</button>
-      <button class="pill" id="autoBtn" type="button">🔁 Auto Off</button>
-      <button class="pill" id="clearBtn" type="button">Clear</button>
-    </div>
-  </header>
-
-  <div class="suggestions">
-    <button class="chip" data-cmd="YouTube par Arijit Singh ke gaane search karo">▶ YT Song</button>
-    <button class="chip" data-cmd="Instagram reels kholo">📸 IG Reels</button>
-    <button class="chip" data-cmd="Instagram open karo">✦ Instagram</button>
-    <button class="chip" data-cmd="200 kVA transformer ka load amp batao">⚡ 200 kVA</button>
-    <button class="chip" data-cmd="Abhi time kya hua hai">🕒 Time</button>
-  </div>
-
-  <main>
-    <div class="banner" id="linkBanner"><span id="linkLabel">Link ready</span><a class="openlink" id="openLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open ↗</a></div>
-    <div class="confirm" id="confirmBox"><span id="confirmText">Confirm?</span><span><button id="yesBtn" type="button">Haan</button> <button id="noBtn" type="button">Nahi</button></span></div>
-    <div class="stream" id="chat" aria-live="polite"></div>
-  </main>
-
-  <form class="composer" id="composer">
-    <button class="mic" id="micBtn" type="button" aria-label="Start voice input">🎙️</button>
-    <input id="messageInput" autocomplete="off" placeholder="Altaf AI se kuch bhi poochhein…">
-    <button class="send" type="submit">Send</button>
-  </form>
-  <div class="note">Voice ke liye microphone permission allow karein. Auto mode ko aap khud ON kar sakte hain.</div>
-</div>
-
+:root{color-scheme:dark;--bg:#080914;--p:#121a30;--line:#2c3b5d;--cyan:#5de7ff;--violet:#9b7bff;--muted:#a9b4ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#30235f,#11152b 38%,var(--bg) 75%);color:#f4f6ff;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+button,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{width:min(100%,850px);margin:auto;padding:15px 14px 28px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 14px}.brand{display:flex;align-items:center;gap:10px}.crown{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#5839aa,#142044);border:1px solid #7568d4;font-size:23px;box-shadow:0 0 24px #806cff55}h1{font-size:17px;letter-spacing:1.5px;margin:0}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}.pill{border:1px solid #344263;background:#10182b;border-radius:999px;padding:7px 10px;color:#c8d6f5;font-size:11px}
+.hero{text-align:center;padding:8px 0 12px}.orb-wrap{height:190px;display:grid;place-items:center}.orb{width:140px;height:140px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 28%,#fff 0 2%,#9cf4ff 4%,#42a8ff 17%,#5537c5 43%,#11122e 70%);box-shadow:0 0 22px #65dfff,0 0 65px #7455ff99,inset -15px -15px 28px #08091c;animation:float 4s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-18px;border:2px solid #79ddff99;border-radius:50%;transform:rotateX(65deg);box-shadow:0 0 18px #65dfff66}.orb:after{inset:-29px;border-color:#a88bff88;transform:rotateX(72deg) rotate(55deg)}@keyframes float{50%{transform:translateY(-8px) scale(1.025)}}body.listening .orb{box-shadow:0 0 35px #65ffcc,0 0 90px #3de5bf99}body.thinking .orb{animation:spin 2s linear infinite}body.speaking .orb{animation:pulse .65s ease-in-out infinite alternate}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{transform:scale(1.1);filter:brightness(1.35)}}
+.status{font-size:13px;color:var(--cyan);font-weight:700}.tagline{font-size:12px;color:var(--muted);margin-top:5px}.panel{background:linear-gradient(150deg,#151d34ee,#0e1426f5);border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 12px 35px #0004}.section-title{font-size:12px;color:#c8d4f1;font-weight:700;letter-spacing:1px;margin:0 0 10px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.action{border:1px solid #2c3b5d;background:#131d34;border-radius:13px;padding:11px 5px;min-height:70px;font-size:11px}.action span{display:block;font-size:20px;margin-bottom:5px}
+.chat{height:min(34vh,330px);min-height:190px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px}.msg{max-width:90%;padding:10px 12px;border-radius:15px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{align-self:flex-start;background:#1a2541;border:1px solid #304369;border-bottom-left-radius:4px}.msg.user{align-self:flex-end;background:linear-gradient(130deg,#42318d,#205b85);border:1px solid #6875c5;border-bottom-right-radius:4px}
+.composer{display:flex;gap:8px;align-items:flex-end}.composer textarea{flex:1;resize:none;min-height:46px;max-height:120px;border:1px solid #344566;border-radius:14px;background:#090f20;color:white;padding:12px;outline:none}.send,.mic{border:0;border-radius:14px;padding:0 15px;height:46px;background:linear-gradient(135deg,#6e5ae8,#287ec4);font-weight:750}.mic{background:#172846;border:1px solid #45618c;font-size:18px;padding:0 13px}.mic.active{background:#174d46;border-color:#54e2bd}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.smallbtn{background:#111b31;border:1px solid #344563;border-radius:999px;padding:8px 11px;font-size:11px;color:#dce7ff}.smallbtn.on{border-color:#5be0a0;color:#5be0a0}.note{font-size:10px;line-height:1.5;color:#98a7c4;margin-top:10px}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.feature{background:#101a30;border:1px solid #2a3958;border-radius:13px;padding:11px;font-size:11px;color:#dce6ff}.feature b{display:block;font-size:12px;margin-bottom:4px;color:#fff}.feature small{color:#9eacc9;line-height:1.4}footer{text-align:center;color:#71809f;font-size:10px;padding:12px}@media(min-width:650px){.app{padding-top:22px}.feature-grid{grid-template-columns:repeat(3,1fr)}.chat{height:340px}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="crown">♛</div><div><h1>ALTAF AI</h1><div class="sub">SUPER KING • PERSONAL AI</div></div></div><div class="pill" id="connection">● READY</div></header>
+<section class="hero"><div class="orb-wrap"><div class="orb"></div></div><div class="status" id="status">KING IS READY</div><div class="tagline">आपका स्मार्ट AI साथी • Hindi + English</div></section>
+<section class="panel"><div class="section-title">QUICK COMMANDS</div><div class="actions">
+<button class="action" data-command="YouTube खोलो"><span>▶️</span>YouTube</button><button class="action" data-command="Instagram खोलो"><span>📸</span>Instagram</button><button class="action" data-command="अभी समय क्या है?"><span>🕒</span>समय</button><button class="action" data-command="आज की तारीख बताओ"><span>📅</span>तारीख</button>
+</div></section>
+<section class="panel"><div class="section-title">AI CONVERSATION</div><div class="chat" id="chat" aria-live="polite"><div class="msg ai">नमस्ते! मैं Altaf AI Super King हूँ। मुझसे हिंदी या English में बात करें। नीचे लिखें या माइक्रोफोन दबाएँ।</div></div>
+<div class="composer"><textarea id="prompt" rows="1" placeholder="Altaf AI से कुछ पूछें..."></textarea><button class="mic" id="mic" title="Voice input">🎙️</button><button class="send" id="send">➤</button></div>
+<div class="controls"><button class="smallbtn" id="auto">Auto Voice: OFF</button><button class="smallbtn on" id="speak">🔊 Voice Reply: ON</button><button class="smallbtn" id="clear">Chat साफ करें</button></div>
+<div class="note">Auto Voice चालू होने पर 10 सेकंड तक कोई आवाज़ न आने पर सुनना अपने आप रुक जाएगा। Voice सुविधा ब्राउज़र और माइक्रोफोन अनुमति पर निर्भर है।</div></section>
+<section class="panel"><div class="section-title">SUPER KING MODULES</div><div class="feature-grid">
+<div class="feature"><b>🧠 AI Brain</b><small>Cloud AI chat और हिंदी-अंग्रेज़ी बातचीत।</small></div><div class="feature"><b>🎙️ Voice King</b><small>Speech input और बोलकर जवाब।</small></div><div class="feature"><b>🌐 Internet</b><small>AI से ऑनलाइन जानकारी पूछें।</small></div><div class="feature"><b>📱 App Shortcuts</b><small>YouTube और Instagram खोलने के shortcuts।</small></div><div class="feature"><b>🧮 Calculator</b><small>साधारण गणना सीधे चैट में।</small></div><div class="feature"><b>🔐 Privacy</b><small>माइक अनुमति पर चलता है; hidden recording नहीं।</small></div></div>
+<div class="note">कैमरा विज़न, कॉल, अलार्म, फोन कंट्रोल, फोटो/वीडियो एडिटिंग और APK के लिए अलग Android integrations अभी जोड़ने बाकी हैं।</div></section>
+<footer>ALTAF AI • SUPER KING • आपका डेटा, आपकी अनुमति</footer></div>
 <script>
-(() => {
-'use strict';
-
-// Aapka existing Cloudflare Worker backend URL:
-const BACKEND_URL = 'https://altaf-ai-backend.khanaltaf47884.workers.dev';
-
-const $ = id => document.getElementById(id);
-const chat = $('chat'), input = $('messageInput'), micBtn = $('micBtn');
-const statusDot = $('statusDot'), statusText = $('status');
-const linkBanner = $('linkBanner'), linkLabel = $('linkLabel'), openLink = $('openLink');
-const confirmBox = $('confirmBox'), confirmText = $('confirmText');
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-let recognition = null, listening = false, speaking = false, busy = false;
-let autoMode = false, boostMode = false, listenTimer = null;
-let pendingAction = null, history = [];
-
-function setStatus(label, type='') {
-  statusText.textContent = label;
-  statusDot.className = 'dot' + (type ? ' ' + type : '');
-}
-function addMessage(text, who='bot', url='') {
-  const row = document.createElement('div');
-  row.className = 'message ' + who;
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble';
-  bubble.textContent = String(text);
-  if (url && /^https?:\/\//i.test(url)) {
-    const a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.textContent = '↗ Link open karein';
-    bubble.append(document.createElement('br'), a);
-  }
-  const meta = document.createElement('div');
-  meta.className = 'meta';
-  meta.textContent = (who === 'user' ? 'You' : 'Altaf AI') + ' • ' +
-    new Date().toLocaleTimeString('hi-IN', {hour:'2-digit', minute:'2-digit'});
-  row.append(bubble, meta); chat.append(row); chat.scrollTop = chat.scrollHeight;
-}
-function safeOpen(label, url) {
-  try {
-    const parsed = new URL(url);
-    if (!['https:', 'http:'].includes(parsed.protocol)) return false;
-    linkLabel.textContent = label; openLink.href = parsed.href;
-    linkBanner.classList.add('show');
-    return true;
-  } catch (_) { return false; }
-}
-function say(text) {
-  clearTimeout(listenTimer);
-  if (!('speechSynthesis' in window)) { setStatus('Voice output unavailable','error'); scheduleListen(1200); return; }
-  const phrase = String(text || '').replace(/\s+/g,' ').trim().slice(0,500);
-  if (!phrase) return;
-  try { speechSynthesis.cancel(); } catch (_) {}
-  const utterance = new SpeechSynthesisUtterance(phrase);
-  utterance.lang = /[a-z]/i.test(phrase) && !/[ऀ-ॿ]/.test(phrase) ? 'en-IN' : 'hi-IN';
-  utterance.rate = boostMode ? 1.02 : 0.94;
-  utterance.pitch = 1.05;
-  const voices = speechSynthesis.getVoices();
-  const preferred = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(utterance.lang.toLowerCase()));
-  if (preferred) utterance.voice = preferred;
-  speaking = true; setStatus('Speaking','speaking');
-  let ended = false;
-  const finish = () => {
-    if (ended) return; ended = true; speaking = false; setStatus('Ready');
-    scheduleListen(900);
-  };
-  utterance.onend = finish; utterance.onerror = finish;
-  try { speechSynthesis.speak(utterance); } catch (_) { finish(); }
-  setTimeout(() => { if (speaking) finish(); }, Math.max(7000, phrase.length * 100));
-}
-function clearListenTimer() { if (listenTimer) clearTimeout(listenTimer); listenTimer = null; }
-function scheduleListen(delay=1000) {
-  clearListenTimer();
-  if (!autoMode || busy || listening || speaking || !SR) return;
-  listenTimer = setTimeout(() => { if (autoMode && !busy && !speaking) startListening(); }, delay);
-}
-function makeRecognition() {
-  if (!SR) return null;
-  const r = new SR();
-  r.lang = 'hi-IN'; r.interimResults = true; r.maxAlternatives = 1;
-  r.onstart = () => { listening = true; micBtn.classList.add('recording'); setStatus('Listening'); };
-  r.onresult = event => {
-    let interim = '', finalText = '';
-    for (let i=event.resultIndex; i<event.results.length; i++) {
-      const phrase = event.results[i][0].transcript;
-      if (event.results[i].isFinal) finalText += phrase; else interim += phrase;
-    }
-    if (interim || finalText) input.value = (finalText || interim).trim();
-    if (finalText.trim()) {
-      const command = finalText.trim(); input.value = '';
-      try { r.stop(); } catch (_) {}
-      listening = false; micBtn.classList.remove('recording');
-      sendMessage(command);
-    }
-  };
-  r.onerror = event => {
-    listening = false; micBtn.classList.remove('recording');
-    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-      autoMode = false; updateAutoButton(); setStatus('Mic permission blocked','error');
-    } else { setStatus('Ready'); scheduleListen(1500); }
-  };
-  r.onend = () => {
-    listening = false; micBtn.classList.remove('recording');
-    if (!busy && !speaking) { setStatus('Ready'); scheduleListen(900); }
-  };
-  return r;
-}
-function startListening() {
-  if (!SR) { setStatus('Voice input unsupported','error'); return; }
-  if (listening || busy || speaking) return;
-  clearListenTimer();
-  if (!recognition) recognition = makeRecognition();
-  try { recognition.start(); } catch (_) { scheduleListen(1400); }
-}
-function stopListening() {
-  clearListenTimer();
-  if (recognition && listening) { try { recognition.stop(); } catch (_) {} }
-  listening = false; micBtn.classList.remove('recording'); setStatus('Ready');
-}
-function updateAutoButton() {
-  $('autoBtn').textContent = autoMode ? '🔁 Auto On' : '🔁 Auto Off';
-  $('autoBtn').classList.toggle('active', autoMode);
-}
-function cleanSearchQuery(text) {
-  return String(text).replace(/\b(youtube|yutub|yt|instagram|insta|reels?|reel|par|pe|me|mein|open|kholo|chalao|play|karo|kar|do|suno|dekho|search|song|gaana|video|mujhe|please)\b/gi,' ')
-    .replace(/[^\p{L}\p{N}\s._-]/gu,' ').replace(/\s+/g,' ').trim();
-}
-function directCommand(raw) {
-  const text = raw.trim(), low = text.toLowerCase();
-  if (pendingAction) {
-    if (/^(haan|ha|yes|ok|okay|karo)$/i.test(low)) {
-      const action = pendingAction; pendingAction = null; confirmBox.classList.remove('show');
-      safeOpen('Instagram profile: @' + action.handle, action.url);
-      const reply = 'Theek hai. Instagram profile ka link ready hai. Follow ya unfollow aap Instagram mein confirm karein.';
-      addMessage(reply,'bot',action.url); say(reply); return true;
-    }
-    if (/^(nahi|na|no|cancel)$/i.test(low)) {
-      pendingAction = null; confirmBox.classList.remove('show');
-      const reply = 'Theek hai, cancel kar diya.';
-      addMessage(reply); say(reply); return true;
-    }
-  }
-  const profile = text.match(/(?:instagram|insta)?\s*(?:par|pe)?\s*@?([a-zA-Z0-9._]{2,})\s*(?:ko)?\s*(follow|unfollow)/i);
-  if (profile) {
-    const handle = profile[1], action = profile[2].toLowerCase();
-    pendingAction = {handle, action, url:'https://www.instagram.com/'+encodeURIComponent(handle)+'/'}; 
-    confirmText.textContent = `Instagram par @${handle} ko ${action} karne ke liye profile kholun?`;
-    confirmBox.classList.add('show');
-    const reply = `Kya main @${handle} ki Instagram profile kholun? ${action} aap app mein khud confirm karein.`;
-    addMessage(reply); say(reply); return true;
-  }
-  if (/\b(instagram|insta|reels?|reel)\b/i.test(low)) {
-    const query = cleanSearchQuery(text);
-    const url = /\breels?\b/i.test(low) && !query ? 'https://www.instagram.com/reels/' :
-      query ? 'https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(query) : 'https://www.instagram.com/';
-    safeOpen(query ? 'Instagram search: '+query : 'Instagram',url);
-    const reply = query ? `Instagram par ${query} search ke liye link ready hai.` : 'Instagram ka link ready hai. Open par tap karein.';
-    addMessage(reply,'bot',url); say(reply); return true;
-  }
-  if (/\b(youtube|yutub|yt|song|gaana|gana)\b/i.test(low)) {
-    const query = cleanSearchQuery(text);
-    const url = query ? 'https://www.youtube.com/results?search_query='+encodeURIComponent(query) : 'https://www.youtube.com/';
-    safeOpen(query ? 'YouTube search: '+query : 'YouTube',url);
-    const reply = query ? `YouTube par ${query} search kar diya hai. Open par tap karein.` : 'YouTube ready hai. Song ka naam bataiye.';
-    addMessage(reply,'bot',url); say(reply); return true;
-  }
-  const kva = low.match(/(\d+(?:\.\d+)?)\s*kva/);
-  if (kva) {
-    const value = Number(kva[1]);
-    // Assumes 415 V, 3-phase. Current = kVA*1000/(sqrt(3)*voltage).
-    const amps = value * 1000 / (Math.sqrt(3) * 415);
-    const reply = `${value} kVA transformer, 415V 3-phase par full-load current lagbhag ${amps.toFixed(1)} A hai. 80% load lagbhag ${(amps*.8).toFixed(1)} A. Actual rating/voltage aur power factor ke hisaab se verify karein.`;
-    addMessage(reply); say(reply); return true;
-  }
-  if (/\b(time|samay|kitne baje|waqt)\b/i.test(low)) {
-    const reply = 'Abhi time hai ' + new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
-    addMessage(reply); say(reply); return true;
-  }
-  if (/\b(date|tareekh|aaj ki date)\b/i.test(low)) {
-    const reply = 'Aaj ki tareekh hai ' + new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
-    addMessage(reply); say(reply); return true;
-  }
-  return false;
-}
-async function sendMessage(raw) {
-  const question = String(raw || '').trim();
-  if (!question || busy) return;
-  clearListenTimer(); input.value = ''; addMessage(question,'user');
-  if (directCommand(question)) return;
-  busy = true; setStatus('Thinking','speaking');
-  const contents = [
-    ...history.slice(-10),
-    {role:'user',text:`You are Altaf AI, a helpful, warm, natural Hindi-English voice assistant. Reply in the same language as the user, usually Hinglish. Keep spoken answers concise and useful. Do not claim to perform phone actions you cannot perform. Boost mode: ${boostMode?'ON':'OFF'}. User: ${question}`}
-  ];
-  try {
-    const response = await fetch(BACKEND_URL,{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({contents,thinkingMode:boostMode?'deep':'balanced'})
-    });
-    if (!response.ok) throw new Error('Backend HTTP '+response.status);
-    const data = await response.json();
-    const answer = String(data.reply || data.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
-    if (!answer) throw new Error('Backend returned an empty reply');
-    history.push({role:'user',text:question},{role:'model',text:answer});
-    history = history.slice(-14);
-    busy = false; addMessage(answer); say(answer);
-  } catch (error) {
-    busy = false;
-    const message = 'AI server se connection nahi ho paaya. Internet check karein; agar phir bhi issue ho to Cloudflare Worker/backend ki status aur API configuration check karni hogi.';
-    addMessage(message); say(message); setStatus('Connection issue','error');
-    console.error(error);
-  }
-}
-$('composer').addEventListener('submit',event => { event.preventDefault(); sendMessage(input.value); });
-micBtn.addEventListener('click',() => {
-  if (listening) { stopListening(); return; }
-  // Manual mic tap is a user gesture and may also unlock speech output on Android.
-  try { if ('speechSynthesis' in window) speechSynthesis.getVoices(); } catch (_) {}
-  startListening();
-});
-$('autoBtn').addEventListener('click',() => {
-  autoMode = !autoMode; updateAutoButton();
-  if (autoMode) startListening(); else stopListening();
-});
-$('boostBtn').addEventListener('click',() => {
-  boostMode = !boostMode; document.body.classList.toggle('boost-mode',boostMode);
-  $('boostBtn').classList.toggle('active',boostMode);
-});
-$('clearBtn').addEventListener('click',() => {
-  history = []; chat.innerHTML = ''; linkBanner.classList.remove('show'); confirmBox.classList.remove('show'); pendingAction = null;
-  const welcome = 'Namaste! Main Altaf AI hoon. Aap mujhse Hindi ya English mein baat kar sakte hain. YouTube, Instagram ya koi bhi sawaal poochhein.';
-  addMessage(welcome); say(welcome);
-});
-$('yesBtn').addEventListener('click',() => {
-  if (!pendingAction) return;
-  const action = pendingAction; pendingAction = null; confirmBox.classList.remove('show');
-  safeOpen('Instagram profile: @'+action.handle,action.url);
-  const reply = 'Profile link ready hai. Follow ya unfollow Instagram app mein khud confirm karein.';
-  addMessage(reply,'bot',action.url); say(reply);
-});
-$('noBtn').addEventListener('click',() => {
-  pendingAction = null; confirmBox.classList.remove('show');
-  const reply = 'Theek hai, cancel kar diya.'; addMessage(reply); say(reply);
-});
-document.querySelectorAll('.chip').forEach(button => button.addEventListener('click',() => sendMessage(button.dataset.cmd)));
-setInterval(() => $('clock').textContent = new Date().toLocaleTimeString('en-GB'),1000);
-addMessage('Namaste! Main Altaf AI hoon. Hindi ya English mein likhein ya mic dabakar boliye. Auto voice mode shuru karne ke liye Auto On dabayein.');
-updateAutoButton();
-})();
-</script>
-</body>
-</html>
+"use strict";
+const API_URL="https://altaf-ai-backend.khanaltaf47884.workers.dev";
+const $=id=>document.getElementById(id),chat=$("chat"),promptBox=$("prompt");
+let history=[],voiceReply=true,autoVoice=false,recognition=null,silenceTimer=null,isListening=false,busy=false;
+function setStatus(t,mode=""){ $("status").textContent=t;document.body.classList.remove("listening","thinking","speaking");if(mode)document.body.classList.add(mode); }
+function addMessage(t,who="ai"){const d=document.createElement("div");d.className="msg "+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function speak(t){if(!voiceReply||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.slice(0,1200));u.lang=/[\u0900-\u097F]/.test(t)?"hi-IN":"en-IN";u.onstart=()=>setStatus("KING IS SPEAKING","speaking");u.onend=()=>{setStatus("KING IS READY");if(autoVoice)startListening();};window.speechSynthesis.speak(u);}
+function stopListening(){clearTimeout(silenceTimer);if(recognition&&isListening){try{recognition.stop();}catch(e){}}isListening=false;$("mic").classList.remove("active");}
+function resetSilence(){clearTimeout(silenceTimer);if(autoVoice&&isListening)silenceTimer=setTimeout(()=>{autoVoice=false;$("auto").textContent="Auto Voice: OFF";$("auto").classList.remove("on");stopListening();setStatus("VOICE PAUSED • Auto Voice दबाकर फिर शुरू करें");},10000);}
+function startListening(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addMessage("इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है। HTTPS वेबसाइट और समर्थित ब्राउज़र में कोशिश करें।");autoVoice=false;$("auto").textContent="Auto Voice: OFF";$("auto").classList.remove("on");return;}if(busy||isListening)return;recognition=new SR();recognition.lang="hi-IN";recognition.interimResults=true;recognition.continuous=false;
+recognition.onstart=()=>{isListening=true;$("mic").classList.add("active");setStatus("LISTENING...","listening");resetSilence();};
+recognition.onresult=e=>{let interim="",finalText="";for(let i=e.resultIndex;i<e.results.length;i++){let t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t;}if(interim||finalText)resetSilence();if(finalText.trim()){clearTimeout(silenceTimer);promptBox.value=finalText.trim();stopListening();sendMessage();}};
+recognition.onerror=()=>{stopListening();setStatus("VOICE ERROR • माइक अनुमति जाँचें");};
+recognition.onend=()=>{clearTimeout(silenceTimer);isListening=false;$("mic").classList.remove("active");if(autoVoice&&!busy)setTimeout(startListening,500);else setStatus("KING IS READY");};
+try{recognition.start();}catch(e){setStatus("VOICE START नहीं हुआ");}}
+function localCommand(text){const t=text.trim().toLowerCase();if(t.includes("समय")||t.includes("what time"))return "अभी समय है "+new Date().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"});if(t.includes("तारीख")||t.includes("दिनांक")||t.includes("date"))return "आज की तारीख है "+new Date().toLocaleDateString("hi-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+const m=t.match(/^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)\s*=?\s*$/);if(m){let a=+m[1],b=+m[3],o=m[2];if(o==="/"&&b===0)return "शून्य से भाग नहीं कर सकते।";return "जवाब: "+({"+":a+b,"-":a-b,"*":a*b,"/":a/b}[o]);}
+if(t.includes("youtube खोल")||t==="youtube"||t.includes("open youtube")){window.open("https://www.youtube.com/","_blank","noopener,noreferrer");return "YouTube खोलने की कोशिश कर रहा हूँ।";}
+if(t.includes("instagram खोल")||t==="instagram"||t.includes("open instagram")){window.open("https://www.instagram.com/","_blank","noopener,noreferrer");return "Instagram खोलने की कोशिश कर रहा हूँ।";}
+const y=t.match(/(?:youtube पर|youtube|यूट्यूब पर)\s+(?:search|सर्च|खोजो)?\s*(.+)/i);if(y&&y[1]){window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(y[1]),"_blank","noopener,noreferrer");return "YouTube पर "+y[1]+" खोज रहा हूँ।";}return null;}
+async function sendMessage(){const text=promptBox.value.trim();if(!text||busy)return;stopListening();promptBox.value="";addMessage(text,"user");const local=localCommand(text);if(local){addMessage(local);speak(local);return;}busy=true;setStatus("KING IS THINKING...","thinking");$("connection").textContent="● CONNECTING";history.push({role:"user",content:text});try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-12)}),signal:controller.signal});clearTimeout(timer);const data=await res.json();if(!res.ok||!data.reply)throw new Error(data.error||"Backend response error");const reply=String(data.reply).slice(0,12000);history.push({role:"assistant",content:reply});addMessage(reply);$("connection").textContent="● ONLINE";speak(reply);}catch(err){history.pop();addMessage(err.name==="AbortError"?"जवाब आने में देर हुई। फिर कोशिश करें।":"Backend कनेक्ट नहीं हुआ। Worker Deploy, AI binding और CORS सेटिंग जाँचें।");$("connection").textContent="● OFFLINE";setStatus("CONNECTION CHECK");}finally{busy=false;if(!("speechSynthesis"in window)||!window.speechSynthesis.speaking){setStatus("KING IS READY");if(autoVoice)setTimeout(startListening,500);}}}
+$("send").onclick=sendMessage;promptBox.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}};
+$("mic").onclick=()=>{if(isListening){stopListening();setStatus("VOICE STOPPED");}else startListening();};
+$("auto").onclick=()=>{autoVoice=!autoVoice;$("auto").textContent="Auto Voice: "+(autoVoice?"ON":"OFF");$("auto").classList.toggle("on",autoVoice);if(autoVoice)startListening();else{stopListening();setStatus("AUTO VOICE OFF");}};
+$("speak").onclick=()=>{voiceReply=!voiceReply;$("speak").textContent=voiceReply?"🔊 Voice Reply: ON":"🔇 Voice Reply: OFF";$("speak").classList.toggle("on",voiceReply);if(!voiceReply&&"speechSynthesis"in window)window.speechSynthesis.cancel();};
+$("clear").onclick=()=>{history=[];chat.replaceChildren();addMessage("Chat साफ हो गई। बताइए, आज क्या करना है?");};
+document.querySelectorAll("[data-command]").forEach(b=>b.onclick=()=>{promptBox.value=b.dataset.command;sendMessage();});
+</script></body></html>
