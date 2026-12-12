@@ -3,349 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#030811">
+<meta name="theme-color" content="#02070e">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: data:; connect-src 'self' https://altaf-ai-backend.khanaltaf47884.workers.dev https://nominatim.openstreetmap.org; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; upgrade-insecure-requests">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(self), geolocation=(self), display-capture=(), payment=(), usb=()">
-<title>ALTAF AI // HYPERION APEX v7.0</title>
+<title>ALTAF AI // VORTEX PRIME v13.0</title>
 <style>
 :root{
   color-scheme:dark;
-  --bg:#030811;
-  --card:#06111f;
-  --line:#14314f;
-  --cyan:#18f2e6;
-  --blue:#1c8cff;
+  --bg:#02070e;
+  --panel:#05101c;
+  --line:#11324d;
+  --teal:#14f1d9;
+  --cyan:#26d8ff;
   --amber:#ffbe2e;
-  --pink:#ff4d8d;
-  --emerald:#34d399;
-  --violet:#c084fc;
-  --text:#eef8ff;
-  --muted:#7ea0c2;
-  --accent:var(--cyan);
+  --rose:#ff4d79;
+  --green:#34d399;
+  --text:#effaff;
+  --muted:#7fa4c4;
+  --accent:var(--teal);
 }
-body.mode-jaan{--accent:var(--pink);}
-body.mode-jaanu{--accent:#ff85b3;}
-body.mode-boost{--accent:var(--amber);}
-body.tab-load{--accent:var(--emerald);}
-body.tab-field{--accent:var(--violet);}
+body.dot-amber{--accent:var(--amber);}
+body.dot-rose{--accent:var(--rose);}
+body.dot-green{--accent:var(--green);}
+body.boost-active{--accent:var(--amber);}
 
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(circle at 50% 0%, #091d36 0%, #030811 65%);
+  background:radial-gradient(circle at 50% 0%, #071b2e 0%, #02070e 65%);
   color:var(--text);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   min-height:100vh;
 }
-.app{
+.vortex-app{
   max-width:560px;
   margin:0 auto;
-  padding:10px 12px calc(22px + env(safe-area-inset-bottom));
+  padding:10px 12px calc(24px + env(safe-area-inset-bottom));
   display:flex;
   flex-direction:column;
   gap:10px;
 }
 
-/* Top HUD Card */
-.hud-card{
-  background:linear-gradient(180deg,#071426d9,#040b16eb);
-  border:1px solid #183a5c;
+.v-card{
+  background:linear-gradient(180deg,#061322e8,#030912f5);
+  border:1px solid #133552;
   border-radius:16px;
   padding:11px 12px;
-  box-shadow:0 10px 30px #00000080;
+  box-shadow:0 12px 30px #00000088;
 }
-.hud-top{
-  display:flex;align-items:center;gap:10px;
+.v-top{display:flex;align-items:center;gap:10px}
+.hex-badge{
+  width:40px;height:40px;border-radius:12px;
+  border:1px solid #15556e;background:#051b2c;
+  display:grid;place-items:center;font-size:19px;color:var(--accent);flex-shrink:0;
 }
-.bolt-badge{
-  width:38px;height:38px;border-radius:11px;
-  border:1px solid #1c5578;background:#071c2e;
-  display:grid;place-items:center;font-size:18px;color:var(--cyan);flex-shrink:0;
+.v-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v-brand{font-weight:900;letter-spacing:.7px;font-size:14.5px}
+.live-pill{
+  font-size:10px;font-weight:800;letter-spacing:.7px;
+  color:var(--teal);background:#05262e;border:1px solid #126b73;
+  padding:2px 9px;border-radius:999px;
 }
-.brand-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand-title{font-weight:900;letter-spacing:.8px;font-size:15px}
-.ver-pill{
-  font-size:10px;font-weight:800;letter-spacing:.6px;
-  color:var(--cyan);background:#072433;border:1px solid #156275;
-  padding:2px 8px;border-radius:999px;
-}
-.hud-sub{
-  margin-top:3px;font-size:10.5px;letter-spacing:.5px;
+.live-pill.speaking{color:var(--amber);background:#291f07;border-color:#9e7316}
+.v-sub{
+  margin-top:3px;font-size:10.5px;letter-spacing:.45px;
   color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;
 }
-.hud-sub .lat-val{color:var(--emerald);font-weight:800}
+.v-sub strong{color:#d8eeff;font-weight:800}
 
-.boost-row{
-  margin-top:10px;display:flex;align-items:center;gap:8px;
+.dots-boost-row{
+  margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
 }
-.boost-btn{
-  flex:1;height:40px;border-radius:11px;
-  border:1px solid #8a6419;background:#161412;color:var(--amber);
-  font-weight:800;font-size:11.5px;letter-spacing:.8px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:6px;
+.color-dots{display:flex;align-items:center;gap:8px;padding-right:4px}
+.c-dot{
+  width:20px;height:20px;border-radius:50%;border:2px solid transparent;
+  cursor:pointer;padding:0;
 }
-.boost-btn.on{
-  background:#2d2008;border-color:var(--amber);box-shadow:0 0 16px #ffbe2e33;
-}
-.icon-sq-btn{
-  width:40px;height:40px;border-radius:11px;
-  border:1px solid #1d4063;background:#08182b;color:var(--cyan);
-  font-size:16px;cursor:pointer;display:grid;place-items:center;flex-shrink:0;
-}
-.clear-sq-btn{
-  height:40px;padding:0 13px;border-radius:11px;
-  border:1px solid #1d4063;background:#08182b;color:#b8d4f0;
-  font-size:11px;font-weight:800;letter-spacing:.7px;cursor:pointer;flex-shrink:0;
-}
+.c-dot.active{border-color:#ffffff;transform:scale(1.08)}
+.c-dot.d-teal{background:#14f1d9}
+.c-dot.d-amber{background:#ffbe2e}
+.c-dot.d-rose{background:#ff4d79}
+.c-dot.d-green{background:#34d399}
 
-.surge-wrap{margin-top:10px}
-.surge-meta{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:10.5px;letter-spacing:.8px;color:var(--muted);margin-bottom:5px;font-weight:700;
+.pill-btn{
+  height:32px;padding:0 11px;border-radius:9px;
+  border:1px solid #1b3d5c;background:#071729;color:#d6ecff;
+  font-size:10.5px;font-weight:800;letter-spacing:.6px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;
 }
-.surge-pct{color:var(--cyan);font-weight:800}
-.surge-track{
-  height:7px;border-radius:999px;background:#0c1c30;overflow:hidden;border:1px solid #18324e;
+.pill-btn.boost{border-color:#8a6419;background:#17130b;color:var(--amber)}
+.pill-btn.boost.on{background:#2d2008;border-color:var(--amber)}
+
+.util-row{margin-top:8px;display:flex;align-items:center;gap:8px}
+.export-btn{
+  height:32px;padding:0 12px;border-radius:9px;
+  border:1px solid #146a73;background:#05222c;color:var(--teal);
+  font-size:10.5px;font-weight:800;letter-spacing:.6px;cursor:pointer;
 }
-.surge-fill{
-  height:100%;width:61%;border-radius:999px;
-  background:linear-gradient(90deg,#18f2e6 0%,#28a8ff 58%,#ffbe2e 100%);
-  transition:width .35s ease;
+.clear-btn{
+  height:32px;padding:0 12px;border-radius:9px;
+  border:1px solid #691b33;background:#210912;color:#ff86a8;
+  font-size:10.5px;font-weight:800;letter-spacing:.6px;cursor:pointer;
 }
 
-/* Mode Tabs */
-.mode-tabs{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-}
-.m-tab{
+.mode-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mode-btn{
   padding:10px 8px;border-radius:12px;
-  border:1px solid #173452;background:#06111f;color:#8fb1d4;
-  font-size:11px;font-weight:800;letter-spacing:.7px;cursor:pointer;
-  text-align:center;
+  border:1px solid #153654;background:#05111e;color:#8bb0d0;
+  font-size:11px;font-weight:800;letter-spacing:.6px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:5px;
 }
-.m-tab.active{
-  color:var(--text);border-color:var(--accent);
-  background:#091c30;box-shadow:inset 0 0 14px #18f2e61f;
-}
-
-/* Holographic Core Card */
-.core-card{
-  background:linear-gradient(180deg,#061324e6,#040b16f2);
-  border:1px solid #183a5c;border-radius:18px;padding:13px;
-  display:flex;flex-direction:column;gap:10px;
-}
-.core-head{
-  font-size:11.5px;font-weight:800;letter-spacing:.8px;color:#d6ecff;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-}
-.core-dot{color:var(--cyan)}
-.discharge-btn{
-  align-self:flex-start;
-  padding:8px 14px;border-radius:11px;
-  border:1px solid #177886;background:#062330;color:var(--cyan);
-  font-size:11px;font-weight:800;letter-spacing:.8px;cursor:pointer;
+.mode-btn.active{
+  color:#03131c;background:var(--accent);border-color:var(--accent);
 }
 
-.viz-seg{
+.sphere-card{
+  background:linear-gradient(180deg,#061322eb,#030912f5);
+  border:1px solid #133552;border-radius:18px;padding:12px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.action-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pulse-pill{
+  height:34px;padding:0 12px;border-radius:10px;
+  border:1px solid #7d5b16;background:#1a1409;color:var(--amber);
+  font-size:11px;font-weight:800;letter-spacing:.6px;cursor:pointer;
+}
+.sim-pill{
+  height:34px;padding:0 12px;border-radius:10px;
+  border:1px solid #174969;background:#071b2e;color:#cce8ff;
+  font-size:11px;font-weight:800;letter-spacing:.6px;cursor:pointer;
+}
+
+.view-seg{
   display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
-  padding:4px;border-radius:12px;background:#081629;border:1px solid #162f4d;
+  padding:4px;border-radius:11px;background:#071526;border:1px solid #142d47;
 }
-.viz-btn{
-  border:0;border-radius:9px;padding:7px 6px;background:transparent;
-  color:#89aacb;font-size:10.5px;font-weight:800;letter-spacing:.7px;cursor:pointer;
+.view-btn{
+  border:0;border-radius:8px;padding:7px 6px;background:transparent;
+  color:#85a8c8;font-size:10px;font-weight:800;letter-spacing:.6px;cursor:pointer;
 }
-.viz-btn.active{
-  background:#18f2e6;color:#03121c;
+.view-btn.active{background:#14f1d9;color:#03121b}
+
+.sphere-stage{display:flex;align-items:center;gap:14px;padding:4px 2px}
+.sphere-wrap{width:118px;height:118px;flex-shrink:0;display:grid;place-items:center}
+#vortexCanvas{width:118px;height:118px;display:block;cursor:pointer}
+.sphere-stage.slim .sphere-wrap{width:84px;height:84px}
+.sphere-stage.slim #vortexCanvas{width:84px;height:84px}
+
+.energy-box{flex:1;display:flex;flex-direction:column;gap:6px}
+.energy-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;font-weight:800;letter-spacing:.6px;color:#d9f1ff;
+}
+.energy-pct{color:var(--teal)}
+.energy-track{
+  height:7px;border-radius:999px;background:#0a1a2d;overflow:hidden;border:1px solid #173452;
+}
+.energy-fill{
+  height:100%;width:50%;border-radius:999px;
+  background:linear-gradient(90deg,#14f1d9,#22b8cf);transition:width .35s ease;
+}
+.tap-hint{font-size:11.5px;color:#7da2c2;font-weight:600}
+
+.persona-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:2px}
+.persona-lbl{font-size:10px;font-weight:800;letter-spacing:.7px;color:#7ca1c2}
+.p-chip{
+  height:30px;padding:0 11px;border-radius:9px;
+  border:1px solid #193b5c;background:#071628;color:#cce8ff;
+  font-size:11px;font-weight:800;cursor:pointer;
+}
+.p-chip.active{border-color:var(--teal);background:#082733;color:var(--teal)}
+
+.confirm-box{
+  display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:8px 10px;border-radius:10px;background:#26101c;border:1px solid #ff5c8a;
+  font-size:11.5px;color:#ffe6ee;
+}
+.c-mini{
+  height:28px;padding:0 10px;border-radius:8px;border:1px solid #2b5a7d;
+  background:#092136;color:#e7f6ff;font-size:11px;font-weight:800;cursor:pointer;
 }
 
-.stage-row{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:6px 4px;
+#chatLog{
+  min-height:115px;max-height:210px;overflow-y:auto;
+  border-radius:12px;background:#030a14;border:1px solid #132e49;
+  padding:10px 12px;display:flex;flex-direction:column;gap:8px;
 }
-.ring-box{
-  position:relative;width:128px;height:128px;display:grid;place-items:center;flex-shrink:0;
+.m-wrap{display:flex;flex-direction:column;gap:2px;max-width:92%}
+.m-wrap.bot{align-self:flex-start}
+.m-wrap.user{align-self:flex-end}
+.m-bubble{font-size:13.5px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}
+.m-wrap.user .m-bubble{
+  background:#0b2c47;border:1px solid #1f5a85;border-radius:11px;padding:7px 10px;
 }
-#coreCanvas{width:128px;height:128px;display:block;cursor:pointer}
+.m-bubble a{color:var(--teal);font-weight:700}
+.m-meta{font-size:10px;color:#688bad}
 
-.voice-side{
-  flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+.v-composer{
+  display:flex;align-items:center;gap:8px;
+  background:#05101d;border:1px solid #153756;border-radius:14px;padding:6px 8px;
 }
-.eq-bars{
-  display:flex;align-items:center;gap:4px;height:22px;
+.mic-sq{
+  width:40px;height:40px;border-radius:10px;
+  border:1px solid #146a73;background:#06232c;color:var(--teal);
+  font-size:17px;cursor:pointer;flex-shrink:0;display:grid;place-items:center;
 }
-.eq-bars i{
-  display:block;width:4px;height:6px;border-radius:999px;background:var(--cyan);
-  transition:height .15s ease;
+.mic-sq.live{background:#471121;border-color:#ff5c8a;color:#ffdbe6}
+.v-composer input{
+  flex:1;min-width:0;height:40px;border:0;background:transparent;
+  color:#fff;font-size:13.5px;outline:none;padding:0 4px;
 }
-.eq-bars i:nth-child(2){height:14px;background:#34d399}
-.eq-bars i:nth-child(3){height:20px;background:var(--cyan)}
-.eq-bars i:nth-child(4){height:12px;background:var(--amber)}
-.eq-bars i:nth-child(5){height:7px;background:var(--cyan)}
-.is-speaking .eq-bars i,.is-listening .eq-bars i{animation:eqPulse .7s ease-in-out infinite}
-.is-speaking .eq-bars i:nth-child(2){animation-delay:.1s}
-.is-speaking .eq-bars i:nth-child(3){animation-delay:.2s}
-.is-speaking .eq-bars i:nth-child(4){animation-delay:.3s}
-
-.voice-speak-btn{
-  border:0;border-bottom:2px solid var(--cyan);background:transparent;
-  color:#e9f6ff;font-size:13px;font-weight:800;padding:4px 2px;cursor:pointer;
-  display:inline-flex;align-items:center;gap:6px;
+.send-sq{
+  height:40px;padding:0 14px;border-radius:10px;
+  border:1px solid #167a84;background:#072c36;color:var(--teal);
+  font-size:11.5px;font-weight:800;letter-spacing:.7px;cursor:pointer;flex-shrink:0;
 }
 
-@keyframes eqPulse{0%,100%{height:5px}50%{height:21px}}
-
-/* Chat Box */
-#chat{
-  min-height:132px;max-height:240px;overflow-y:auto;
-  border-radius:13px;background:#040c18;border:1px solid #16314e;
-  padding:11px 12px;display:flex;flex-direction:column;gap:9px;
-}
-.msg-wrap{display:flex;flex-direction:column;gap:2px;max-width:92%}
-.msg-wrap.bot{align-self:flex-start}
-.msg-wrap.user{align-self:flex-end}
-.msg{
-  font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.msg-wrap.bot .msg{color:#e7f4ff}
-.msg-wrap.user .msg{
-  background:#0e2f4d;border:1px solid #225a8a;border-radius:12px;padding:8px 11px;color:#fff;
-}
-.msg a{color:var(--cyan);font-weight:700}
-.msg-meta{font-size:10px;color:#6c8eb0}
-
-/* Action Chips */
-.chip-strip{
-  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;
-}
-.chip-strip::-webkit-scrollbar{display:none}
-.cmd-chip{
-  border:1px solid #193b5c;background:#071527;color:#dff2ff;
-  border-radius:11px;padding:9px 12px;font-size:11.5px;font-weight:800;
-  white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-}
-.cmd-chip .b{color:var(--cyan)}
-.cmd-chip .y{color:var(--amber)}
-
-/* Composer */
-.composer{
-  display:flex;gap:7px;align-items:center;
-}
-.composer input{
-  flex:1;min-width:0;height:44px;border-radius:12px;
-  border:1px solid #1b3d5f;background:#061221;color:#fff;
-  padding:0 13px;font-size:14px;outline:none;
-}
-.composer input:focus{border-color:var(--cyan)}
-.c-btn{
-  height:44px;padding:0 13px;border-radius:12px;
-  border:1px solid #1e456b;background:#08192e;color:#e6f5ff;
-  font-size:13px;font-weight:800;cursor:pointer;flex-shrink:0;
-}
-.c-btn.go{
-  background:linear-gradient(135deg,#18f2e6,#1c8cff);color:#03111c;border:0;
-}
-.c-btn.active-mic{background:#4a1020;border-color:#ff5c8a;color:#ffdbe6}
-
-/* Hidden panels — sab background mein active */
-.hidden-engine{display:none !important}
+.hidden-vault{display:none !important}
 </style>
 </head>
 <body>
-<div class="app" id="appRoot">
-  <!-- Top HUD -->
-  <section class="hud-card">
-    <div class="hud-top">
-      <div class="bolt-badge">⚡</div>
+<div class="vortex-app" id="vortexApp">
+  <section class="v-card">
+    <div class="v-top">
+      <div class="hex-badge">⬢</div>
       <div>
-        <div class="brand-row">
-          <span class="brand-title">ALTAF AI</span>
-          <span class="ver-pill">HYPERION APEX v7.0</span>
+        <div class="v-title-line">
+          <span class="v-brand">ALTAF AI // VORTEX PRIME v13.0</span>
+          <span class="live-pill" id="liveBadge">● LISTENING</span>
         </div>
-        <div class="hud-sub">
-          <span id="gridLocLabel">INDORE GRID</span>
+        <div class="v-sub">
+          <span>STARFIELD: 60FPS</span>
           <span>//</span>
-          <span id="liveClock">15:40:34</span>
+          <span id="clockText">09:19:00</span>
           <span>//</span>
-          <span>LATENCY <span class="lat-val" id="latencyLabel">24ms</span></span>
+          <strong id="personaSubText">FIELD ASSISTANT</strong>
         </div>
       </div>
     </div>
 
-    <div class="boost-row">
-      <button type="button" class="boost-btn" id="hyperBoostBtn">⚡ HYPER-BOOST: OFF</button>
-      <button type="button" class="icon-sq-btn" id="moodCycleBtn" title="Auto / Switch Mood">🎭</button>
-      <button type="button" class="clear-sq-btn" id="clearBtn">CLEAR</button>
+    <div class="dots-boost-row">
+      <div class="color-dots" aria-label="Accent color">
+        <button type="button" class="c-dot d-teal active" data-dot="teal"></button>
+        <button type="button" class="c-dot d-amber" data-dot="amber"></button>
+        <button type="button" class="c-dot d-rose" data-dot="rose"></button>
+        <button type="button" class="c-dot d-green" data-dot="green"></button>
+      </div>
+      <button type="button" class="pill-btn boost" id="boostBtn">⚡ BOOST: OFF</button>
+      <button type="button" class="pill-btn" id="sfxBtn">🔊 SFX</button>
     </div>
 
-    <div class="surge-wrap">
-      <div class="surge-meta">
-        <span>SURGE &amp; LOAD</span>
-        <span class="surge-pct" id="surgePctLabel">61%</span>
-      </div>
-      <div class="surge-track">
-        <div class="surge-fill" id="surgeFill" style="width:61%"></div>
-      </div>
+    <div class="util-row">
+      <button type="button" class="export-btn" id="exportBtn">⬇ EXPORT (.TXT)</button>
+      <button type="button" class="clear-btn" id="clearBtn">CLEAR</button>
     </div>
   </section>
 
-  <!-- 3 Primary Tabs -->
-  <div class="mode-tabs" role="tablist">
-    <button type="button" class="m-tab active" data-tab="core">01 CORE AI</button>
-    <button type="button" class="m-tab" data-tab="load">02 LOAD CALC</button>
-    <button type="button" class="m-tab" data-tab="field">03 FIELD OPS</button>
+  <div class="mode-bar" role="tablist">
+    <button type="button" class="mode-btn active" data-mode="chat">✦ AI CHAT</button>
+    <button type="button" class="mode-btn" data-mode="dtr">⚡ POWER &amp; DTR CALC</button>
+    <button type="button" class="mode-btn" data-mode="vision">◉ VISION</button>
   </div>
 
-  <!-- Holographic Core + Chat -->
-  <section class="core-card" id="coreCard">
-    <div class="core-head">
-      <span><span class="core-dot">●</span> <span id="coreStatusTitle">HOLOGRAPHIC CORE // READY</span></span>
-      <span id="moodTag" style="font-size:10.5px;color:var(--cyan)">MOOD: AUTO</span>
+  <section class="sphere-card">
+    <div class="action-pair">
+      <button type="button" class="pulse-pill" id="pulseBtn">⚡ PULSE</button>
+      <button type="button" class="sim-pill" id="simVoiceBtn">🎙️ MIC / SIMULATE VOICE</button>
     </div>
 
-    <button type="button" class="discharge-btn" id="dischargeBtn">⚡ DISCHARGE</button>
-
-    <div class="viz-seg" role="group" aria-label="Visualizer mode">
-      <button type="button" class="viz-btn active" data-viz="reactor">REACTOR</button>
-      <button type="button" class="viz-btn" data-viz="spectrum">SPECTRUM</button>
-      <button type="button" class="viz-btn" data-viz="minimal">MINIMAL</button>
+    <div class="view-seg">
+      <button type="button" class="view-btn active" data-view="sphere">ORBITAL SPHERE</button>
+      <button type="button" class="view-btn" data-view="wave">DUAL WAVE</button>
+      <button type="button" class="view-btn" data-view="slim">SLIM DOCK</button>
     </div>
 
-    <div class="stage-row">
-      <div class="ring-box">
-        <canvas id="coreCanvas" width="128" height="128" title="Tap to toggle voice"></canvas>
+    <div class="sphere-stage" id="sphereStage">
+      <div class="sphere-wrap">
+        <canvas id="vortexCanvas" width="118" height="118" title="Tap sphere to pulse"></canvas>
       </div>
-      <div class="voice-side">
-        <div class="eq-bars" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i>
+      <div class="energy-box">
+        <div class="energy-head">
+          <span>ENERGY / LOAD:</span>
+          <span class="energy-pct" id="energyPct">50%</span>
         </div>
-        <button type="button" class="voice-speak-btn" id="voiceSpeakBtn">🔊 Voice Speak</button>
+        <div class="energy-track">
+          <div class="energy-fill" id="energyFill" style="width:50%"></div>
+        </div>
+        <div class="tap-hint" id="tapHintText">Tap sphere to pulse</div>
       </div>
     </div>
 
-    <div id="chat" aria-live="polite"></div>
+    <div class="confirm-box" id="igConfirmBox">
+      <span id="igConfirmMsg">Instagram action confirmation</span>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="c-mini" id="igYesBtn">✓ Haan</button>
+        <button type="button" class="c-mini" id="igNoBtn">✕ Nahi</button>
+      </div>
+    </div>
+
+    <div class="persona-row">
+      <span class="persona-lbl">PERSONA:</span>
+      <button type="button" class="p-chip active" data-persona="Field Assistant">⚡ Field Assistant</button>
+      <button type="button" class="p-chip" data-persona="Jarvis Core">● Jarvis Core</button>
+    </div>
+
+    <div id="chatLog" aria-live="polite"></div>
   </section>
 
-  <!-- Quick Command Strip -->
-  <div class="chip-strip">
-    <button type="button" class="cmd-chip" data-cmd="Aaj ka smart plan batao"><span class="y">⚡</span> Aaj ka smart plan batao</button>
-    <button type="button" class="cmd-chip" data-cmd="HYPER-BOOST"><span class="y">⚡</span> HYPER-BOOST</button>
-    <button type="button" class="cmd-chip" data-cmd="YouTube par Arijit Singh song play karo"><span class="b">▶</span> YT Play</button>
-    <button type="button" class="cmd-chip" data-cmd="Instagram reels chalao"><span class="b">📸</span> IG Reels</button>
+  <div class="v-composer">
+    <button type="button" class="mic-sq" id="micBtn" aria-label="Voice mic">🎙️</button>
+    <input id="msgInput" placeholder="Message ALTAF AI // VORTEX PRIME v13.0" autocomplete="off">
+    <button type="button" class="send-sq" id="sendBtn">SEND →</button>
   </div>
 
-  <!-- Composer -->
-  <div class="composer">
-    <button type="button" class="c-btn" id="micBtn" aria-label="Voice input">🎙️</button>
-    <input id="promptInput" placeholder="Bol kar ya likh kar poochein..." autocomplete="off">
-    <button type="button" class="c-btn go" id="sendBtn">➤</button>
-  </div>
-
-  <!-- Hidden background state & toggles -->
-  <div class="hidden-engine" aria-hidden="true">
-    <input id="speakToggle" type="checkbox" checked>
-    <input id="autoListenToggle" type="checkbox" checked>
-    <input id="autoMoodToggle" type="checkbox" checked>
+  <div class="hidden-vault" aria-hidden="true">
+    <input id="autoSpeak" type="checkbox" checked>
+    <input id="autoLoop" type="checkbox" checked>
+    <input id="autoMood" type="checkbox" checked>
   </div>
 </div>
 
@@ -354,52 +329,76 @@ const BACKEND_URL = 'https://altaf-ai-backend.khanaltaf47884.workers.dev';
 const _nativeFetch = window.fetch.bind(window);
 window.fetch = (url, opts) => _nativeFetch(url === '/api/chat' ? BACKEND_URL : url, opts);
 
-const chatEl = document.getElementById('chat');
-const promptEl = document.getElementById('promptInput');
+const chatLog = document.getElementById('chatLog');
+const msgInput = document.getElementById('msgInput');
 const sendBtn = document.getElementById('sendBtn');
 const micBtn = document.getElementById('micBtn');
-const boostBtn = document.getElementById('hyperBoostBtn');
-const surgePctEl = document.getElementById('surgePctLabel');
-const surgeFillEl = document.getElementById('surgeFill');
-const moodTagEl = document.getElementById('moodTag');
-const coreStatusEl = document.getElementById('coreStatusTitle');
-const appRoot = document.getElementById('appRoot');
+const boostBtn = document.getElementById('boostBtn');
+const sfxBtn = document.getElementById('sfxBtn');
+const liveBadge = document.getElementById('liveBadge');
+const energyPct = document.getElementById('energyPct');
+const energyFill = document.getElementById('energyFill');
+const tapHintText = document.getElementById('tapHintText');
+const personaSubText = document.getElementById('personaSubText');
+const sphereStage = document.getElementById('sphereStage');
+const igConfirmBox = document.getElementById('igConfirmBox');
+const igConfirmMsg = document.getElementById('igConfirmMsg');
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-let activeTab = 'core';
-let vizMode = 'reactor';
-let hyperBoostOn = false;
-let currentMood = 'Calm';
+let activeMode = 'chat';
+let activeView = 'sphere';
+let activePersona = 'Field Assistant';
+let boostOn = false;
+let sfxOn = true;
+let pulseBoost = 0;
 let history = [];
 let recognition = null;
 let isListening = false;
 let isSpeaking = false;
 let busy = false;
 let manualStop = false;
-let autoListenTimer = null;
+let loopTimer = null;
 let ytWin = null;
 let igWin = null;
-let pendingConfirm = null;
+let pendingIg = null;
 
-function updateClock() {
-  const now = new Date();
-  document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 8);
+function tickClock() {
+  document.getElementById('clockText').textContent = new Date().toTimeString().slice(0, 8);
 }
-setInterval(updateClock, 1000);
-updateClock();
+setInterval(tickClock, 1000);
+tickClock();
 
-function setSurge(pct) {
-  const v = Math.max(12, Math.min(99, Number(pct) || 61));
-  surgePctEl.textContent = v + '%';
-  surgeFillEl.style.width = v + '%';
+function setEnergy(val) {
+  const n = Math.max(10, Math.min(99, Number(val) || 50));
+  energyPct.textContent = n + '%';
+  energyFill.style.width = n + '%';
 }
 
-function addMsg(text, who = 'bot', linkUrl = '') {
+function playSfx(freq = 640) {
+  if (!sfxOn) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.05, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.13);
+  } catch (e) {}
+}
+
+function pushMsg(text, who = 'bot', linkUrl = '') {
   const wrap = document.createElement('div');
-  wrap.className = 'msg-wrap ' + who;
+  wrap.className = 'm-wrap ' + who;
   const div = document.createElement('div');
-  div.className = 'msg';
+  div.className = 'm-bubble';
   div.textContent = text;
   if (linkUrl) {
     const br = document.createElement('br');
@@ -407,44 +406,45 @@ function addMsg(text, who = 'bot', linkUrl = '') {
     a.href = linkUrl;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.textContent = '↗ Open Direct';
+    a.textContent = '↗ Direct Open';
     div.appendChild(br);
     div.appendChild(a);
   }
   const meta = document.createElement('div');
-  meta.className = 'msg-meta';
-  meta.textContent = (who === 'user' ? 'Altaf' : 'HYPERION') + ' • ' + currentMood;
+  meta.className = 'm-meta';
+  meta.textContent = (who === 'user' ? 'Altaf' : 'VORTEX') + ' • ' + activePersona;
   wrap.appendChild(div);
   wrap.appendChild(meta);
-  chatEl.appendChild(wrap);
-  chatEl.scrollTop = chatEl.scrollHeight;
+  chatLog.appendChild(wrap);
+  chatLog.scrollTop = chatLog.scrollHeight;
 }
 
-function setMood(m, showNotice = false) {
-  currentMood = m;
-  document.body.classList.remove('mode-jaan', 'mode-jaanu', 'mode-boost');
-  if (m === 'Jaan') document.body.classList.add('mode-jaan');
-  else if (m === 'Jaanu') document.body.classList.add('mode-jaanu');
-  else if (hyperBoostOn) document.body.classList.add('mode-boost');
-  moodTagEl.textContent = `MOOD: ${m.toUpperCase()}`;
-  if (showNotice) addMsg(`Mood automatically switched to ${m}.`, 'bot');
+function setPersona(p) {
+  activePersona = p;
+  personaSubText.textContent = p.toUpperCase();
+  document.querySelectorAll('.p-chip').forEach(c => c.classList.toggle('active', c.dataset.persona === p));
 }
 
-function autoMoodFromText(t) {
-  if (!document.getElementById('autoMoodToggle')?.checked) return;
-  const s = String(t || '').toLowerCase();
+function autoMoodAndPersona(txt) {
+  if (!document.getElementById('autoMood')?.checked) return;
+  const s = String(txt || '').toLowerCase();
   const hr = new Date().getHours();
-  if (/jaan\s*mode|sexy|bold|ulti|jhagda|ladai|gaali|gali/.test(s)) return setMood('Jaan');
-  if (/jaanu|nakhra|jealous|gussa|pyari/.test(s)) return setMood('Jaanu');
-  if (/pyaar|mohabbat|dil|romantic|shayari/.test(s)) return setMood('Romantic');
-  if (/sad|dukhi|thak|stress|tension|lonely/.test(s)) return setMood('Low');
-  if (/josh|mast|energy|hype|fire|boost/.test(s)) return setMood('Energetic');
-  if (/load|kva|amp|kw|task|plan|work|focus/.test(s)) return setMood('Focused');
-  if (hr >= 22 || hr < 5) return setMood('Night');
-  setMood('Calm');
+  if (/kva|amp|kw|load|feeder|transformer|meter|line|dtr/.test(s)) {
+    setPersona('Field Assistant');
+    setEnergy(74);
+    return;
+  }
+  if (/jarvis|code|ai|system|plan|auto/.test(s)) {
+    setPersona('Jarvis Core');
+    setEnergy(68);
+    return;
+  }
+  if (hr >= 22 || hr < 5) {
+    setEnergy(38);
+  }
 }
 
-function openDirect(url, winName) {
+function openExternalTarget(url, winName) {
   let clean = '';
   try {
     const u = new URL(url);
@@ -454,148 +454,214 @@ function openDirect(url, winName) {
   const w = window.open(clean, winName, 'noopener,noreferrer');
   if (!w) {
     const a = document.createElement('a');
-    a.href = clean; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    document.body.appendChild(a); a.click(); a.remove();
+    a.href = clean;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
   return w;
 }
 
-function handleDirectAppCommands(raw) {
-  const txt = String(raw || '').trim();
-  const low = txt.toLowerCase();
+function cleanSongOrQuery(str) {
+  return String(str || '')
+    .replace(/\b(youtube|yt|par|pe|se|me|mein|open|kholo|chalao|play|karo|kar|do|de|banao|suno|dekho|search|karke|aur|song|gaana|video|chahiye|mujhe|aata)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
-  if (pendingConfirm) {
-    if (/^(haan|ha|yes|karo|ok|okay)\b/i.test(low)) {
-      const { label, url } = pendingConfirm;
-      pendingConfirm = null;
-      igWin = openDirect(url, 'ig_win');
-      const m = `Instagram par "${label}" (${label}) ke liye direct profile open kar diya hai.`;
-      addMsg(m, 'bot', url);
-      speakText(m, () => scheduleLoop(800));
-      return true;
-    }
-    if (/^(nahi|na|no|cancel|mat karo)\b/i.test(low)) {
-      pendingConfirm = null;
-      const m = 'Instagram action cancel kar diya gaya.';
-      addMsg(m, 'bot');
-      speakText(m, () => scheduleLoop(800));
-      return true;
-    }
-  }
-
-  // YouTube off / exit
-  if (/\b(youtube\s*(se\s*bahar|band|off|close|exit)|yt\s*(se\s*bahar|band|off|close|exit))\b/i.test(low)) {
+function triggerYouTubeExact(query, mode = 'play') {
+  if (mode === 'off') {
     try { if (ytWin && !ytWin.closed) ytWin.close(); } catch (e) {}
     ytWin = null;
     const m = 'YouTube se bahar / off kar diya gaya.';
-    addMsg(m, 'bot');
-    speakText(m, () => scheduleLoop(800));
+    pushMsg(m, 'bot');
+    speakReply(m, () => scheduleLoop(750));
     return true;
   }
+  const q = cleanSongOrQuery(query);
+  if (!q) {
+    const homeUrl = 'https://www.youtube.com/';
+    ytWin = openExternalTarget(homeUrl, 'vortex_yt');
+    const m = 'YouTube open kar diya hai. Jo song ya video chahiye uska naam bolein.';
+    pushMsg(m, 'bot', homeUrl);
+    speakReply(m, () => scheduleLoop(750));
+    return true;
+  }
+  // Exact user query search results on YouTube (no restricted filter)
+  const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+  ytWin = openExternalTarget(ytSearchUrl, 'vortex_yt');
+  const m = `YouTube par "${q}" search karke play ke liye open kar diya hai.`;
+  pushMsg(m, 'bot', ytSearchUrl);
+  speakReply(m, () => scheduleLoop(750));
+  return true;
+}
 
-  // YouTube search & direct play
-  const ytPlay = txt.match(/(?:youtube|yt)\s*(?:par|pe)?\s*(.+?)\s*(?:search\s*(?:karke|karo)?\s*(?:aur\s*)?(?:play|chalao|suno|dekho)|play\s*karo|chalao|search\s*karo)/i)
-    || txt.match(/(.+?)\s+(?:youtube\s*par\s*)?(?:direct\s*)?(?:search\s*(?:karke|karo)?\s*(?:aur\s*)?(?:play|chalao)|play\s*karo|chalao|song|gaana|video)/i);
-  if (ytPlay && ytPlay[1]) {
-    const q = ytPlay[1].replace(/\b(youtube|yt|par|pe|direct|search|karke|karo|aur|play|chalao|suno|dekho|song|gaana|video)\b/gi, '').trim();
-    if (q) {
-      const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=EgIQAQ%253D%253D`;
-      ytWin = openDirect(url, 'yt_win');
-      const m = `YouTube par "${q}" direct search aur play ke saath open kar diya hai.`;
-      addMsg(m, 'bot', url);
-      speakText(m, () => scheduleLoop(800));
+function triggerInstagramExact(rawText, lowText) {
+  // Pending confirmation handling
+  if (pendingIg) {
+    if (/^(haan|ha|yes|karo|ok|okay|bilkul)\b/i.test(lowText)) {
+      const { act, handle, url } = pendingIg;
+      pendingIg = null;
+      igConfirmBox.style.display = 'none';
+      igWin = openExternalTarget(url, 'vortex_ig');
+      const m = `Instagram par @${handle} (${act}) ke liye direct profile open kar diya hai.`;
+      pushMsg(m, 'bot', url);
+      speakReply(m, () => scheduleLoop(750));
+      return true;
+    }
+    if (/^(nahi|na|no|cancel|mat karo|ruk)\b/i.test(lowText)) {
+      const handle = pendingIg.handle || 'user';
+      pendingIg = null;
+      igConfirmBox.style.display = 'none';
+      const m = `Theek hai, @${handle} ka action cancel kar diya gaya.`;
+      pushMsg(m, 'bot');
+      speakReply(m, () => scheduleLoop(750));
       return true;
     }
   }
 
-  // YouTube direct open
-  if (/\b(youtube\s*(kholo|open|chalao)|yt\s*(kholo|open|chalao))\b/i.test(low)) {
-    const url = 'https://www.youtube.com/';
-    ytWin = openDirect(url, 'yt_win');
-    const m = 'YouTube direct open kar diya hai.';
-    addMsg(m, 'bot', url);
-    speakText(m, () => scheduleLoop(800));
-    return true;
-  }
-
-  // Instagram exit / off
-  if (/\b(instagram\s*(se\s*bahar|band|off|close|exit)|insta\s*(se\s*bahar|band|off|close|exit))\b/i.test(low)) {
+  // Exit Instagram
+  if (/\b(instagram\s*(se\s*bahar|band|off|close|exit)|insta\s*(se\s*bahar|band|off|close|exit))\b/i.test(lowText)) {
     try { if (igWin && !igWin.closed) igWin.close(); } catch (e) {}
     igWin = null;
-    const m = 'Instagram se bahar aane ka command execute kar diya gaya hai.';
-    addMsg(m, 'bot');
-    speakText(m, () => scheduleLoop(800));
+    const m = 'Instagram se bahar aane ka command execute kar diya gaya.';
+    pushMsg(m, 'bot');
+    speakReply(m, () => scheduleLoop(750));
     return true;
   }
 
-  // Instagram follow / unfollow (pooch kar)
-  const igActionMatch = txt.match(/(?:instagram|insta)?\s*(?:par|pe)?\s*@?([a-zA-Z0-9._]+)\s*(?:ko|ki id ko)?\s*(unfollow|follow)\s*(?:karo|kar do)?/i)
-    || txt.match(/(unfollow|follow)\s+(?:instagram|insta)?\s*(?:par|pe)?\s*@?([a-zA-Z0-9._]+)/i);
-  if (igActionMatch) {
-    const handle = (igActionMatch[1] && !/^(follow|unfollow)$/i.test(igActionMatch[1]) ? igActionMatch[1] : igActionMatch[2] || '').replace(/^@/, '').trim();
-    const act = /unfollow/i.test(low) ? 'unfollow' : 'follow';
+  // Follow / Unfollow on Instagram (pooch kar)
+  const igFollowMatch = rawText.match(/(?:instagram|insta)?\s*(?:par|pe)?\s*@?([a-zA-Z0-9._]+)\s*(?:ko|ki id ko)?\s*(unfollow|follow)\s*(?:karo|kar do)?/i)
+    || rawText.match(/(unfollow|follow)\s+(?:instagram|insta)?\s*(?:par|pe)?\s*@?([a-zA-Z0-9._]+)/i);
+  if (igFollowMatch) {
+    const handle = (igFollowMatch[1] && !/^(follow|unfollow)$/i.test(igFollowMatch[1]) ? igFollowMatch[1] : igFollowMatch[2] || '').replace(/^@/, '').trim();
+    const act = /unfollow/i.test(lowText) ? 'unfollow' : 'follow';
     if (handle) {
-      pendingConfirm = { label: `${act} @${handle}`, url: `https://www.instagram.com/${encodeURIComponent(handle)}/` };
-      const m = `Instagram par @${handle} ko ${act} karein? "Haan" ya "Nahi" bolein.`;
-      addMsg(m, 'bot');
-      speakText(m, () => scheduleLoop(700));
+      pendingIg = { act, handle, url: `https://www.instagram.com/${encodeURIComponent(handle)}/` };
+      igConfirmMsg.textContent = `Instagram par @${handle} ko ${act} karein?`;
+      igConfirmBox.style.display = 'flex';
+      const m = `Instagram par @${handle} ko ${act} karoon? Haan ya Nahi bolein.`;
+      pushMsg(m, 'bot');
+      speakReply(m, () => scheduleLoop(650));
       return true;
     }
   }
 
-  // Instagram reels play / scroll
-  if (/\b(reels?\s*(play|chalao|open|kholo|scroll|dekho)|instagram\s*reels?|insta\s*reels?)\b/i.test(low)) {
-    const url = 'https://www.instagram.com/reels/';
-    igWin = openDirect(url, 'ig_win');
-    const m = 'Instagram Reels direct open kar diya hai.';
-    addMsg(m, 'bot', url);
-    speakText(m, () => scheduleLoop(800));
+  // Instagram Reels open + user jo bole uski reels/search
+  if (/\b(instagram\s*reels?|insta\s*reels?|reels?\s*(aana|aan|aaye|play|chalao|open|kholo|dekho|scroll))\b/i.test(lowText)) {
+    const afterReels = rawText.replace(/.*?\breels?\s*(aana|aan|aaye|play|chalao|open|kholo|dekho|scroll)?\s*/i, '').trim();
+    const cleanTopic = cleanSongOrQuery(afterReels);
+    const reelsUrl = cleanTopic
+      ? `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(cleanTopic)}`
+      : 'https://www.instagram.com/reels/';
+    igWin = openExternalTarget(reelsUrl, 'vortex_ig');
+    const m = cleanTopic
+      ? `Instagram par "${cleanTopic}" ki reels open kar di gayi hai.`
+      : 'Instagram open karke Reels direct chala di gayi hai.';
+    pushMsg(m, 'bot', reelsUrl);
+    speakReply(m, () => scheduleLoop(750));
     return true;
   }
 
-  // Instagram direct search & play
-  const igSearchMatch = txt.match(/(?:instagram|insta)\s*(?:par|pe)?\s*(.+?)\s*(?:search\s*(?:karke|karo)?\s*(?:aur\s*)?(?:play|chalao|open|kholo)|play\s*karo|chalao|search\s*karo|dhundo)/i);
-  if (igSearchMatch && igSearchMatch[1]) {
-    const q = igSearchMatch[1].replace(/\b(instagram|insta|par|pe|search|karke|karo|aur|play|chalao|open|kholo|dhundo)\b/gi, '').trim();
+  // Instagram search or open directly (never YouTube)
+  if (/\b(instagram|insta)\b/i.test(lowText)) {
+    const afterIg = rawText.replace(/.*?\b(?:instagram|insta)\s*(?:par|pe|karke|kar)?\s*/i, '').trim();
+    const q = cleanSongOrQuery(afterIg);
     if (q) {
-      const url = `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(q)}`;
-      igWin = openDirect(url, 'ig_win');
+      const igSearchUrl = `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(q)}`;
+      igWin = openExternalTarget(igSearchUrl, 'vortex_ig');
       const m = `Instagram par "${q}" direct search karke open kar diya hai.`;
-      addMsg(m, 'bot', url);
-      speakText(m, () => scheduleLoop(800));
+      pushMsg(m, 'bot', igSearchUrl);
+      speakReply(m, () => scheduleLoop(750));
       return true;
     }
-  }
-
-  // Instagram direct open
-  if (/\b(instagram\s*(kholo|open|chalao)|insta\s*(kholo|open|chalao))\b/i.test(low)) {
-    const url = 'https://www.instagram.com/';
-    igWin = openDirect(url, 'ig_win');
-    const m = 'Instagram direct open kar diya hai.';
-    addMsg(m, 'bot', url);
-    speakText(m, () => scheduleLoop(800));
+    const igHome = 'https://www.instagram.com/';
+    igWin = openExternalTarget(igHome, 'vortex_ig');
+    const m = 'Instagram direct open kar diya hai. Jo reels ya naam bolenge woh khul jayega.';
+    pushMsg(m, 'bot', igHome);
+    speakReply(m, () => scheduleLoop(750));
     return true;
   }
 
   return false;
 }
 
+function handleDirectRouting(rawText) {
+  const txt = String(rawText || '').trim();
+  const low = txt.toLowerCase();
+  if (!txt) return false;
+
+  // 1. Pehle Instagram check karein taaki kabhi YouTube par na jaye
+  if (triggerInstagramExact(txt, low)) return true;
+
+  // 2. YouTube off / exit
+  if (/\b(youtube\s*(se\s*bahar|band|off|close|exit)|yt\s*(se\s*bahar|band|off|close|exit))\b/i.test(low)) {
+    return triggerYouTubeExact('', 'off');
+  }
+
+  // 3. YouTube open / song / search / play (user jo bole wahi)
+  if (/\b(youtube|yt)\b/i.test(low)) {
+    const afterYt = txt.replace(/.*?\b(?:youtube|yt)\s*(?:par|pe|karke|kar|open|kholo)?\s*/i, '').trim();
+    return triggerYouTubeExact(afterYt, 'play');
+  }
+
+  // Agar user "song play karo / gaana chalao" bole bina "instagram" ya "reels" ke
+  if (/\b(song|gaana|video)\b/i.test(low) && !/\b(instagram|insta|reels?)\b/i.test(low)) {
+    return triggerYouTubeExact(txt, 'play');
+  }
+
+  return false;
+}
+
+document.getElementById('igYesBtn').onclick = () => {
+  if (!pendingIg) return;
+  const { act, handle, url } = pendingIg;
+  pendingIg = null;
+  igConfirmBox.style.display = 'none';
+  igWin = openExternalTarget(url, 'vortex_ig');
+  const m = `Instagram par @${handle} (${act}) ke liye direct profile open kar diya hai.`;
+  pushMsg(m, 'bot', url);
+  speakReply(m, () => scheduleLoop(750));
+};
+
+document.getElementById('igNoBtn').onclick = () => {
+  pendingIg = null;
+  igConfirmBox.style.display = 'none';
+  const m = 'Instagram action cancel kar diya gaya.';
+  pushMsg(m, 'bot');
+  speakReply(m, () => scheduleLoop(750));
+};
+
 function clearLoop() {
-  if (autoListenTimer) { clearTimeout(autoListenTimer); autoListenTimer = null; }
+  if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
 }
 function scheduleLoop(ms = 750) {
   clearLoop();
-  if (!document.getElementById('autoListenToggle')?.checked || manualStop || busy || isListening || isSpeaking) return;
-  autoListenTimer = setTimeout(() => {
-    if (!manualStop && !busy && !isListening && !isSpeaking) startMic();
+  if (!document.getElementById('autoLoop')?.checked || manualStop || busy || isListening || isSpeaking) return;
+  loopTimer = setTimeout(() => {
+    if (!manualStop && !busy && !isListening && !isSpeaking) startVoice();
   }, ms);
 }
 
-function speakText(text, onDone) {
+function setBadge(state) {
+  liveBadge.classList.remove('speaking');
+  if (state === 'SPEAKING') {
+    liveBadge.textContent = '● SPEAKING';
+    liveBadge.classList.add('speaking');
+  } else if (state === 'THINKING') {
+    liveBadge.textContent = '● THINKING';
+  } else {
+    liveBadge.textContent = '● LISTENING';
+  }
+}
+
+function speakReply(text, onDone) {
   clearLoop();
-  if (!document.getElementById('speakToggle')?.checked || !('speechSynthesis' in window)) {
+  if (!document.getElementById('autoSpeak')?.checked || !('speechSynthesis' in window)) {
     isSpeaking = false;
-    appRoot.classList.remove('is-speaking');
+    setBadge('LISTENING');
     if (onDone) onDone();
     return;
   }
@@ -603,30 +669,28 @@ function speakText(text, onDone) {
   if (!clean) { if (onDone) onDone(); return; }
   try { speechSynthesis.cancel(); } catch (e) {}
   isSpeaking = true;
-  appRoot.classList.add('is-speaking');
-  coreStatusEl.textContent = 'HOLOGRAPHIC CORE // SPEAKING';
+  setBadge('SPEAKING');
 
   const u = new SpeechSynthesisUtterance(clean.slice(0, 420));
   u.lang = 'hi-IN';
-  u.rate = hyperBoostOn ? 1.06 : 0.98;
-  u.pitch = currentMood === 'Jaanu' ? 1.16 : 1.08;
+  u.rate = boostOn ? 1.05 : 0.98;
+  u.pitch = activePersona === 'Jarvis Core' ? 1.02 : 1.08;
 
   let done = false;
   const finish = () => {
     if (done) return;
     done = true;
     isSpeaking = false;
-    appRoot.classList.remove('is-speaking');
-    coreStatusEl.textContent = 'HOLOGRAPHIC CORE // READY';
+    setBadge('LISTENING');
     if (onDone) onDone();
   };
-  const guard = setTimeout(finish, Math.min(18000, Math.max(2200, clean.length * 75)));
+  const guard = setTimeout(finish, Math.min(18000, Math.max(2000, clean.length * 75)));
   u.onend = () => { clearTimeout(guard); finish(); };
   u.onerror = () => { clearTimeout(guard); finish(); };
   try { speechSynthesis.speak(u); } catch (e) { clearTimeout(guard); finish(); }
 }
 
-function startMic() {
+function startVoice() {
   if (!SpeechRecognition || isListening || busy) return;
   clearLoop();
   manualStop = false;
@@ -637,9 +701,9 @@ function startMic() {
     recognition.maxAlternatives = 1;
     recognition.onstart = () => {
       isListening = true;
-      appRoot.classList.add('is-listening');
-      micBtn.classList.add('active-mic');
-      coreStatusEl.textContent = 'HOLOGRAPHIC CORE // LISTENING';
+      micBtn.classList.add('live');
+      setBadge('LISTENING');
+      tapHintText.textContent = 'Listening live... boliye';
     };
     recognition.onresult = (e) => {
       let interim = '', finalT = '';
@@ -647,215 +711,224 @@ function startMic() {
         if (e.results[i].isFinal) finalT += e.results[i][0].transcript;
         else interim += e.results[i][0].transcript;
       }
-      if ((interim || finalT).trim()) promptEl.value = (finalT || interim).trim();
+      if ((interim || finalT).trim()) msgInput.value = (finalT || interim).trim();
       if (finalT.trim()) {
         const clean = finalT.trim();
-        promptEl.value = '';
+        msgInput.value = '';
         try { recognition.stop(); } catch (err) {}
         isListening = false;
-        appRoot.classList.remove('is-listening');
-        micBtn.classList.remove('active-mic');
-        runPrompt(clean);
+        micBtn.classList.remove('live');
+        submitQuery(clean);
       }
     };
     recognition.onerror = () => {
       isListening = false;
-      appRoot.classList.remove('is-listening');
-      micBtn.classList.remove('active-mic');
-      coreStatusEl.textContent = 'HOLOGRAPHIC CORE // READY';
+      micBtn.classList.remove('live');
+      tapHintText.textContent = 'Tap sphere to pulse';
       scheduleLoop(1100);
     };
     recognition.onend = () => {
       isListening = false;
-      appRoot.classList.remove('is-listening');
-      micBtn.classList.remove('active-mic');
-      coreStatusEl.textContent = 'HOLOGRAPHIC CORE // READY';
+      micBtn.classList.remove('live');
+      tapHintText.textContent = 'Tap sphere to pulse';
       scheduleLoop(750);
     };
   }
   try { recognition.start(); } catch (e) {}
 }
 
-function stopMic() {
+function stopVoice() {
   manualStop = true;
   clearLoop();
   if (recognition && isListening) { try { recognition.stop(); } catch (e) {} }
   isListening = false;
-  appRoot.classList.remove('is-listening');
-  micBtn.classList.remove('active-mic');
-  coreStatusEl.textContent = 'HOLOGRAPHIC CORE // READY';
+  micBtn.classList.remove('live');
+  tapHintText.textContent = 'Tap sphere to pulse';
 }
 
-async function runPrompt(rawText) {
-  const q = String(rawText || '').trim();
+async function submitQuery(raw) {
+  const q = String(raw || '').trim();
   if (!q || busy) return;
-  if (/^hyper-?boost$/i.test(q)) {
-    boostBtn.click();
-    return;
-  }
   clearLoop();
   try { speechSynthesis.cancel(); } catch (e) {}
-  promptEl.value = '';
-  autoMoodFromText(q);
-  addMsg(q, 'user');
-  setSurge(hyperBoostOn ? 88 : Math.min(92, 58 + q.length));
+  msgInput.value = '';
+  autoMoodAndPersona(q);
+  pushMsg(q, 'user');
+  playSfx(700);
+  setEnergy(boostOn ? 88 : Math.min(92, 50 + Math.round(q.length / 2)));
 
-  if (handleDirectAppCommands(q)) return;
+  if (handleDirectRouting(q)) return;
 
   busy = true;
   sendBtn.disabled = true;
-  coreStatusEl.textContent = 'HOLOGRAPHIC CORE // THINKING';
-  const t0 = performance.now();
+  setBadge('THINKING');
 
   const contents = [
     ...history.slice(-8),
-    { role: 'user', text: `Mode:${activeTab} | Mood:${currentMood} | HyperBoost:${hyperBoostOn ? 'ON' : 'OFF'}. Reply naturally in Hinglish.\nUser: ${q}` }
+    { role: 'user', text: `Persona:${activePersona} | Mode:${activeMode} | Boost:${boostOn ? 'ON' : 'OFF'}. Reply naturally in Hinglish.\nUser: ${q}` }
   ];
 
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents, thinkingMode: hyperBoostOn ? 'deep' : 'balanced' })
+      body: JSON.stringify({ contents, thinkingMode: boostOn ? 'deep' : 'balanced' })
     });
     const data = await res.json().catch(() => ({}));
-    document.getElementById('latencyLabel').textContent = Math.max(12, Math.round(performance.now() - t0)) + 'ms';
-    const reply = String(data.reply || data.candidates?.[0]?.content?.parts?.[0]?.text || 'Samajh gaya, boliye aage kya karna hai?').trim();
-    addMsg(reply, 'bot');
+    const reply = String(data.reply || data.candidates?.[0]?.content?.parts?.[0]?.text || 'Vortex Prime ready hai, boliye aage kya karna hai?').trim();
+    pushMsg(reply, 'bot');
     history.push({ role: 'user', text: q }, { role: 'model', text: reply });
     history = history.slice(-14);
     busy = false;
     sendBtn.disabled = false;
-    speakText(reply, () => scheduleLoop(750));
+    speakReply(reply, () => scheduleLoop(750));
   } catch (e) {
-    addMsg('Network connection mein thodi dikkat aayi, dobara boliye.', 'bot');
+    pushMsg('Connection thoda slow hai, dobara boliye.', 'bot');
     busy = false;
     sendBtn.disabled = false;
-    coreStatusEl.textContent = 'HOLOGRAPHIC CORE // READY';
+    setBadge('LISTENING');
     scheduleLoop(1000);
   }
 }
 
-function drawHoloCore() {
-  const canvas = document.getElementById('coreCanvas');
+function drawVortexSphere() {
+  const canvas = document.getElementById('vortexCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const cx = canvas.width / 2, cy = canvas.height / 2;
-  const colors = ['#18f2e6', '#ffbe2e', '#ff4d8d', '#34d399', '#c084fc'];
 
-  const render = (t) => {
-    requestAnimationFrame(render);
+  const loop = (t) => {
+    requestAnimationFrame(loop);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const active = isListening || isSpeaking || busy;
-    const pulse = active ? 1 + Math.sin(t / 120) * 0.1 : 1;
+    if (pulseBoost > 0.01) pulseBoost *= 0.92;
+    const active = isListening || isSpeaking || busy || pulseBoost > 0.05;
+    const scale = 1 + (active ? Math.sin(t / 110) * 0.08 : 0) + pulseBoost * 0.16;
 
-    if (vizMode === 'reactor' || vizMode === 'spectrum') {
-      const segs = vizMode === 'spectrum' ? 24 : 18;
-      const rOuter = 54 * pulse;
-      for (let i = 0; i < segs; i++) {
-        const a0 = (i / segs) * Math.PI * 2 + (t / 2400);
-        const arcLen = vizMode === 'spectrum' ? 0.14 : 0.19;
-        const barBoost = vizMode === 'spectrum' && active ? Math.abs(Math.sin(t / 110 + i)) * 6 : 0;
-        ctx.beginPath();
-        ctx.arc(cx, cy, rOuter + barBoost, a0, a0 + arcLen);
-        ctx.strokeStyle = colors[i % colors.length];
-        ctx.lineWidth = 3.2;
-        ctx.stroke();
-      }
+    const segs = activeView === 'wave' ? 24 : 16;
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2 + (t / 2200);
+      const r = (activeView === 'wave' ? 46 + Math.sin(t / 120 + i) * 4 : 48) * scale;
       ctx.beginPath();
-      ctx.arc(cx, cy, 43, 0, Math.PI * 2);
-      ctx.strokeStyle = '#18f2e655';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    } else {
-      ctx.beginPath();
-      ctx.arc(cx, cy, 48 * pulse, 0, Math.PI * 2);
-      ctx.strokeStyle = '#18f2e6aa';
-      ctx.lineWidth = 2;
+      ctx.arc(cx, cy, r, a0, a0 + 0.22);
+      ctx.strokeStyle = boostOn ? '#ffbe2e' : (i % 3 === 0 ? '#14f1d9' : '#26c6da');
+      ctx.lineWidth = 3;
       ctx.stroke();
     }
 
-    // Glowing center core
-    const grad = ctx.createRadialGradient(cx - 5, cy - 5, 2, cx, cy, 24 * pulse);
+    const grad = ctx.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, 28 * scale);
     grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.55, hyperBoostOn ? '#ffbe2e' : '#24f6ff');
-    grad.addColorStop(1, '#0b5ca8');
+    grad.addColorStop(0.5, boostOn ? '#ffbe2e' : '#14f1d9');
+    grad.addColorStop(1, '#085b73');
     ctx.beginPath();
-    ctx.arc(cx, cy, 22 * pulse, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 24 * scale, 0, Math.PI * 2);
     ctx.fillStyle = grad;
     ctx.fill();
   };
-  requestAnimationFrame(render);
+  requestAnimationFrame(loop);
 }
 
-// UI Bindings
+document.querySelectorAll('.c-dot').forEach(dot => {
+  dot.onclick = () => {
+    document.querySelectorAll('.c-dot').forEach(d => d.classList.remove('active'));
+    dot.classList.add('active');
+    document.body.classList.remove('dot-amber', 'dot-rose', 'dot-green');
+    if (dot.dataset.dot !== 'teal') document.body.classList.add('dot-' + dot.dataset.dot);
+    playSfx(780);
+  };
+});
+
 boostBtn.onclick = () => {
-  hyperBoostOn = !hyperBoostOn;
-  boostBtn.classList.toggle('on', hyperBoostOn);
-  boostBtn.textContent = hyperBoostOn ? '⚡ HYPER-BOOST: ON' : '⚡ HYPER-BOOST: OFF';
-  document.body.classList.toggle('mode-boost', hyperBoostOn);
-  setSurge(hyperBoostOn ? 89 : 61);
+  boostOn = !boostOn;
+  boostBtn.classList.toggle('on', boostOn);
+  boostBtn.textContent = boostOn ? '⚡ BOOST: ON' : '⚡ BOOST: OFF';
+  document.body.classList.toggle('boost-active', boostOn);
+  setEnergy(boostOn ? 86 : 50);
+  playSfx(boostOn ? 880 : 520);
 };
 
-document.getElementById('moodCycleBtn').onclick = () => {
-  const order = ['Calm', 'Jaanu', 'Jaan', 'Romantic', 'Energetic', 'Focused', 'Night'];
-  const next = order[(order.indexOf(currentMood) + 1) % order.length];
-  setMood(next, true);
+sfxBtn.onclick = () => {
+  sfxOn = !sfxOn;
+  sfxBtn.textContent = sfxOn ? '🔊 SFX' : '🔇 SFX';
+};
+
+document.getElementById('exportBtn').onclick = () => {
+  const lines = [...chatLog.querySelectorAll('.m-wrap')].map(w => {
+    const who = w.classList.contains('user') ? 'USER' : 'VORTEX';
+    return `[${who}] ${w.querySelector('.m-bubble')?.textContent || ''}`;
+  }).join('\n\n');
+  const blob = new Blob([lines || 'ALTAF AI // VORTEX PRIME v13.0 Log'], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'altaf-ai-vortex-log.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
 };
 
 document.getElementById('clearBtn').onclick = () => {
   history = [];
-  chatEl.innerHTML = '';
-  addMsg('Namaste Altaf bhai! ALTAF AI // HYPERION APEX v7.0 ready hai. Hinglish, Hindi ya English mein poochein—hum turant smart kaam aur baat ke liye tayaar hain.', 'bot');
+  chatLog.innerHTML = '';
+  pushMsg('VORTEX PRIME v13.0 online. Jo song ya reels chahiye uska naam bolein—YouTube aur Instagram ab bilkul alag aur exact chalenge.', 'bot');
 };
 
-document.querySelectorAll('.m-tab').forEach(btn => {
+document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.onclick = () => {
-    document.querySelectorAll('.m-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    activeTab = btn.dataset.tab;
-    document.body.classList.remove('tab-load', 'tab-field');
-    if (activeTab === 'load') { document.body.classList.add('tab-load'); setSurge(74); }
-    else if (activeTab === 'field') { document.body.classList.add('tab-field'); setSurge(82); }
-    else { setSurge(hyperBoostOn ? 89 : 61); }
+    activeMode = btn.dataset.mode;
+    if (activeMode === 'dtr') {
+      setPersona('Field Assistant');
+      setEnergy(74);
+      pushMsg('POWER & DTR CALC active: kVA load ya amp poochein (e.g., "200 kVA load").', 'bot');
+    } else if (activeMode === 'vision') {
+      setEnergy(64);
+      pushMsg('VISION mode ready: koi bhi visual/scene command ya description poochein.', 'bot');
+    } else {
+      setEnergy(boostOn ? 86 : 50);
+    }
   };
 });
 
-document.getElementById('dischargeBtn').onclick = () => {
-  setSurge(18);
-  const m = 'Surge discharge complete — core stabilized at 18%.';
-  addMsg(m, 'bot');
-  speakText(m, () => scheduleLoop(800));
+document.getElementById('pulseBtn').onclick = () => {
+  pulseBoost = 1;
+  playSfx(820);
+  setEnergy(Math.min(95, Number(energyPct.textContent.replace('%', '')) + 12));
 };
 
-document.querySelectorAll('.viz-btn').forEach(btn => {
+document.getElementById('simVoiceBtn').onclick = () => {
+  if (isListening) stopVoice(); else startVoice();
+};
+
+document.querySelectorAll('.view-btn').forEach(btn => {
   btn.onclick = () => {
-    document.querySelectorAll('.viz-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    vizMode = btn.dataset.viz;
+    activeView = btn.dataset.view;
+    sphereStage.classList.toggle('slim', activeView === 'slim');
   };
 });
 
-document.getElementById('coreCanvas').onclick = () => {
-  if (isListening) stopMic(); else startMic();
+document.getElementById('vortexCanvas').onclick = () => {
+  pulseBoost = 1;
+  playSfx(760);
+  if (isListening) stopVoice(); else startVoice();
 };
-document.getElementById('voiceSpeakBtn').onclick = () => {
-  const lastBot = [...chatEl.querySelectorAll('.msg-wrap.bot .msg')].pop()?.textContent || 'ALTAF AI ready hai.';
-  speakText(lastBot, () => scheduleLoop(800));
-};
-document.querySelectorAll('.cmd-chip').forEach(ch => {
-  ch.onclick = () => runPrompt(ch.dataset.cmd);
-});
-micBtn.onclick = () => { if (isListening) stopMic(); else startMic(); };
-sendBtn.onclick = () => runPrompt(promptEl.value);
-promptEl.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') { e.preventDefault(); runPrompt(promptEl.value); }
+
+document.querySelectorAll('.p-chip').forEach(chip => {
+  chip.onclick = () => {
+    setPersona(chip.dataset.persona);
+    playSfx(660);
+  };
 });
 
-// Init
+micBtn.onclick = () => { if (isListening) stopVoice(); else startVoice(); };
+sendBtn.onclick = () => submitQuery(msgInput.value);
+msgInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); submitQuery(msgInput.value); }
+});
+
 document.getElementById('clearBtn').click();
-drawHoloCore();
-setTimeout(() => startMic(), 900);
+drawVortexSphere();
+setTimeout(() => startVoice(), 850);
 </script>
 </body>
 </html>
